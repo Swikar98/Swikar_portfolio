@@ -40,12 +40,12 @@ export default function BlogPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#8b5cf6]">.</span>
+            SWIKAR<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
             <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Projects</Link>
-            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#8b5cf6]">Blog</Link>
+            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#06b6d4]">Blog</Link>
             <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function BlogPage() {
       {/* Header */}
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Articles</p>
+          <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">Articles</p>
           <h1 className="text-5xl md:text-7xl font-black mb-6">
             BLOG<br /><span className="text-stroke">POSTS</span>
           </h1>
@@ -69,7 +69,7 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="w-12 h-12 border-4 border-[#8b5cf6] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-12 h-12 border-4 border-[#06b6d4] border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
             <div className="grid gap-8">
@@ -99,7 +99,7 @@ export default function BlogPage() {
                         )}
                       </div>
 
-                      <h2 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-[#8b5cf6] transition-colors">
+                      <h2 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-[#06b6d4] transition-colors">
                         {post.title}
                       </h2>
 
@@ -119,7 +119,7 @@ export default function BlogPage() {
                         <span className="text-white/40 text-sm">{post.views || 0} views</span>
                         <Link
                           href={`/blog/${post.slug}`}
-                          className="text-[#8b5cf6] font-bold text-sm uppercase tracking-wider hover:underline"
+                          className="text-[#06b6d4] font-bold text-sm uppercase tracking-wider hover:underline"
                         >
                           Read Article →
                         </Link>
@@ -142,19 +142,19 @@ export default function BlogPage() {
       {/* Newsletter Section */}
       <section className="py-20 px-6 bg-[#111]">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Stay Updated</p>
+          <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">Stay Updated</p>
           <h2 className="text-3xl md:text-4xl font-black mb-6">Subscribe to Newsletter</h2>
           <p className="text-white/60 mb-8">Get the latest articles and insights delivered to your inbox.</p>
           <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-6 py-4 bg-white/5 border-2 border-white/20 text-white placeholder-white/40 font-medium focus:outline-none focus:border-[#8b5cf6] transition-colors"
+              className="flex-1 px-6 py-4 bg-white/5 border-2 border-white/20 text-white placeholder-white/40 font-medium focus:outline-none focus:border-[#06b6d4] transition-colors"
               required
             />
             <button
               type="submit"
-              className="px-8 py-4 bg-[#8b5cf6] text-black font-black uppercase tracking-wider hover:bg-[#00ff88] transition-colors"
+              className="px-8 py-4 bg-[#06b6d4] text-black font-black uppercase tracking-wider hover:bg-[#00ff88] transition-colors"
             >
               Subscribe
             </button>
@@ -169,8 +169,8 @@ export default function BlogPage() {
             © 2024 Swikar Singh
           </p>
           <div className="flex gap-8">
-            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
+            <a href="#" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
+            <a href="#" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
           </div>
         </div>
       </footer>

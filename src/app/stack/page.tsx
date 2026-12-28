@@ -38,13 +38,13 @@ export default function StackPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#8b5cf6]">.</span>
+            SWIKAR<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
             <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Projects</Link>
             <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Blog</Link>
-            <Link href="/stack" className="text-sm font-bold uppercase tracking-widest text-[#8b5cf6]">Stack</Link>
+            <Link href="/stack" className="text-sm font-bold uppercase tracking-widest text-[#06b6d4]">Stack</Link>
             <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function StackPage() {
       {/* Hero */}
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Technologies</p>
+          <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">Technologies</p>
           <h1 className="text-6xl md:text-8xl font-black mb-6">
             MY TECH<br />
             <span className="text-stroke">STACK</span>
@@ -74,7 +74,7 @@ export default function StackPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-6 py-3 font-black text-sm uppercase tracking-wider transition-all ${
                   activeCategory === cat
-                    ? 'bg-[#8b5cf6] text-black'
+                    ? 'bg-[#06b6d4] text-black'
                     : 'border-2 border-white/20 text-white/60 hover:border-white hover:text-white'
                 }`}
               >
@@ -90,7 +90,7 @@ export default function StackPage() {
         <div className="max-w-7xl mx-auto">
           {loading ? (
             <div className="text-center py-20">
-              <div className="inline-block w-8 h-8 border-2 border-[#8b5cf6] border-t-transparent animate-spin"></div>
+              <div className="inline-block w-8 h-8 border-2 border-[#06b6d4] border-t-transparent animate-spin"></div>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -106,16 +106,16 @@ export default function StackPage() {
                       {skill.category}
                     </span>
                   </div>
-                  <h3 className="text-xl font-black mb-4 group-hover:text-[#8b5cf6] transition-colors">
+                  <h3 className="text-xl font-black mb-4 group-hover:text-[#06b6d4] transition-colors">
                     {skill.name}
                   </h3>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-white/40 text-sm">Proficiency</span>
-                    <span className="text-[#8b5cf6] font-black">{skill.level}%</span>
+                    <span className="text-[#06b6d4] font-black">{skill.level}%</span>
                   </div>
                   <div className="h-2 bg-white/10 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#8b5cf6] to-[#ff6b35] transition-all duration-1000"
+                      className="h-full bg-gradient-to-r from-[#06b6d4] to-[#ff6b35] transition-all duration-1000"
                       style={{ width: `${skill.level}%` }}
                     ></div>
                   </div>
@@ -137,7 +137,7 @@ export default function StackPage() {
               { value: '∞', label: 'Curiosity' },
             ].map((stat, i) => (
               <div key={i} className="text-center">
-                <p className="text-5xl md:text-6xl font-black text-[#8b5cf6] mb-2">{stat.value}</p>
+                <p className="text-5xl md:text-6xl font-black text-[#06b6d4] mb-2">{stat.value}</p>
                 <p className="text-white/40 font-bold uppercase tracking-widest text-sm">{stat.label}</p>
               </div>
             ))}
@@ -149,7 +149,7 @@ export default function StackPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#8b5cf6]">.</span>
+            SWIKAR<span className="text-[#06b6d4]">.</span>
           </Link>
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
             © 2024 All Rights Reserved
