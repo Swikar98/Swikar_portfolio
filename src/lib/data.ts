@@ -27,8 +27,8 @@ export const educationalTimelineData: TimelineItem[] = [
   },
   {
     date: '2024-07-01',
-    title: 'Frontend Developer Trainee at Merojob',
-    description: 'Developed web applications using Vue.js and Nuxt.js. Built the Merojob browser extension and optimized custom web scrapers.',
+    title: 'Frontend Developer at Merojob & Intern at Rojgari',
+    description: 'Developed web applications using Vue.js and Nuxt.js at Merojob. Simultaneously interned at Rojgari building job portal applications.',
     imageUrl: '/swikar.jpg',
   },
   {
@@ -39,8 +39,8 @@ export const educationalTimelineData: TimelineItem[] = [
   },
   {
     date: '2025-01-01',
-    title: 'Full Stack Developer at Rojgari',
-    description: 'Building and maintaining job portal applications with modern web technologies.',
+    title: 'Full Stack Developer at Job Matchy Nepal',
+    description: 'Developing scalable web applications for job matching platform.',
     imageUrl: '/swikar.jpg',
   },
   {
@@ -111,17 +111,6 @@ export const workExperiences: WorkExperience[] = [
   },
   {
     id: '4',
-    company: 'Rojgari',
-    position: 'Full Stack Developer',
-    location: 'Kathmandu, Nepal',
-    startDate: '2025-01',
-    endDate: '2025-06',
-    current: false,
-    description: 'Built and maintained job portal applications with modern web technologies.',
-    technologies: ['Vue.js', 'Node.js', 'PostgreSQL'],
-  },
-  {
-    id: '5',
     company: 'Himaberry',
     position: 'Freelance Full Stack Developer',
     location: 'Remote',
@@ -132,7 +121,7 @@ export const workExperiences: WorkExperience[] = [
     technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django'],
   },
   {
-    id: '6',
+    id: '5',
     company: 'Soil Energy',
     position: 'Freelance Full Stack Developer',
     location: 'Remote',
@@ -143,15 +132,26 @@ export const workExperiences: WorkExperience[] = [
     technologies: ['Vue.js', 'Python', 'Django', 'PostgreSQL'],
   },
   {
-    id: '7',
+    id: '6',
     company: 'Merojob',
     position: 'Frontend Developer Trainee',
     location: 'Kathmandu, Nepal',
     startDate: '2024-07',
-    endDate: '2024-09',
+    endDate: '2024-12',
     current: false,
     description: 'Developed web applications using Vue.js and Nuxt.js. Built the Merojob browser extension.',
     technologies: ['Vue.js', 'Nuxt.js', 'JavaScript'],
+  },
+  {
+    id: '7',
+    company: 'Rojgari',
+    position: 'Intern',
+    location: 'Kathmandu, Nepal',
+    startDate: '2024-07',
+    endDate: '2024-12',
+    current: false,
+    description: 'Internship while working at Merojob. Built and maintained job portal applications.',
+    technologies: ['Vue.js', 'Node.js', 'PostgreSQL'],
   },
   {
     id: '8',
