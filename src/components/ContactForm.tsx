@@ -13,20 +13,12 @@ import 'react-quill-new/dist/quill.snow.css';
 
 const quillModules = {
   toolbar: [
-    [{ 'header': [1, 2, 3, false] }],
-    ['bold', 'italic', 'underline', 'strike'],
-    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+    [{ 'header': [1, 2, false] }],
+    ['bold', 'italic', 'underline'],
     ['link'],
     ['clean']
   ],
 };
-
-const quillFormats = [
-  'header',
-  'bold', 'italic', 'underline', 'strike',
-  'list', 'bullet',
-  'link'
-];
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -131,7 +123,6 @@ export default function ContactForm() {
             value={message}
             onChange={setMessage}
             modules={quillModules}
-            formats={quillFormats}
             placeholder="Write your message here..."
             className="bg-white/5"
           />
