@@ -1,37 +1,53 @@
-'use client';
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { stackItems, workExperiences } from '@/lib/data';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+// Sample projects data
+const projects = [
+  {
+    id: '1',
+    title: 'Job Matchy Platform',
+    description: 'A comprehensive job matching platform connecting job seekers with employers in Nepal and Japan.',
+    image: '/swikar.jpg',
+    technologies: ['Vue.js', 'Nuxt.js', 'Django', 'PostgreSQL'],
+    category: 'Web Application',
+    featured: true,
+    liveUrl: 'https://jobmatchy.com',
+  },
+  {
+    id: '2',
+    title: 'Merojob Browser Extension',
+    description: 'Chrome extension to enhance user experience on the Merojob platform with quick access features.',
+    technologies: ['JavaScript', 'Chrome API', 'Vue.js'],
+    category: 'Browser Extension',
+    featured: true,
+  },
+  {
+    id: '3',
+    title: 'Data Scraping System',
+    description: 'Automated web scraping system for collecting and analyzing job market data.',
+    technologies: ['Python', 'Scrapy', 'PostgreSQL'],
+    category: 'Data Engineering',
+    featured: false,
+  },
+  {
+    id: '4',
+    title: 'Energy Management Dashboard',
+    description: 'Dashboard for monitoring and managing soil energy systems at Himaberry.',
+    technologies: ['Vue.js', 'Django', 'Chart.js'],
+    category: 'Web Application',
+    featured: false,
+  },
+];
+
+// Sample skills with levels
+const skills = stackItems.slice(0, 8).map((item, index) => ({
+  id: String(index + 1),
+  name: item.name,
+  icon: item.icon,
+  level: 85 + Math.floor(Math.random() * 15),
+}));
 
 export default function Home() {
-  const [projects, setProjects] = useState([]);
-  const [skills, setSkills] = useState([]);
-  const [experience, setExperience] = useState([]);
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
-    try {
-      const [projRes, skillRes, expRes] = await Promise.all([
-        fetch(`${API_URL}/projects`),
-        fetch(`${API_URL}/skills`),
-        fetch(`${API_URL}/experience`),
-      ]);
-      const projData = await projRes.json();
-      const skillData = await skillRes.json();
-      const expData = await expRes.json();
-
-      setProjects(projData.projects || []);
-      setSkills(skillData.skills || []);
-      setExperience(Array.isArray(expData) ? expData : []);
-    } catch (error) {
-      console.error('Error:', error);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
       {/* Noise Overlay */}
@@ -66,7 +82,7 @@ export default function Home() {
                 <span className="text-stroke">DEVELOPER</span>
               </h1>
               <p className="text-xl text-white/60 max-w-lg mb-12 leading-relaxed">
-                CTO at Job Matchy Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
+                Full Stack Developer at Job Matchy. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a href="#work" className="btn-bold px-8 py-4 text-sm">
@@ -164,11 +180,6 @@ export default function Home() {
                         Live →
                       </a>
                     )}
-                    {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-white/60 text-sm font-bold uppercase hover:text-white">
-                        Code
-                      </a>
-                    )}
                   </div>
                 </div>
               </div>
@@ -188,10 +199,10 @@ export default function Home() {
                 <span className="text-stroke">THINGS</span>
               </h2>
               <p className="text-xl text-white/60 leading-relaxed mb-8">
-                Chief Technology Officer at Job Matchy Nepal and full-stack developer skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
+                Full Stack Developer at Job Matchy Nepal & Japan, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
               </p>
               <p className="text-white/40 leading-relaxed mb-12">
-                Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work on the Merojob platform. I transform complex problems into simple, beautiful solutions.
+                Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.
               </p>
               <a href="#contact" className="inline-block px-8 py-4 bg-white text-black font-black text-sm uppercase tracking-wider hover:bg-[#ff3d00] transition-colors">
                 Let&apos;s Talk
@@ -200,7 +211,7 @@ export default function Home() {
             <div>
               <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-8">Experience</p>
               <div className="space-y-8">
-                {experience.map((exp) => (
+                {workExperiences.map((exp) => (
                   <div key={exp.id} className="border-l-2 border-white/20 pl-6 hover:border-[#ff3d00] transition-colors">
                     <div className="flex items-start justify-between mb-2">
                       <h3 className="text-xl font-black">{exp.position}</h3>
@@ -227,7 +238,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.slice(0, 8).map((skill) => (
+            {skills.map((skill) => (
               <div key={skill.id} className="card-brutal p-6 hover-lift group">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-3xl">{skill.icon}</span>
@@ -277,12 +288,11 @@ export default function Home() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2024 Swikar Singh
+            © 2025 Swikar Singh
           </p>
           <div className="flex gap-8">
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">Twitter</a>
+            <a href="https://github.com/swikar" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
+            <a href="https://www.linkedin.com/in/swikar-singh-a986a3214/" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
           </div>
         </div>
       </footer>
