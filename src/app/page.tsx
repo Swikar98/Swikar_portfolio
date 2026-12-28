@@ -82,7 +82,7 @@ export default function Home() {
                 <span className="text-stroke">DEVELOPER</span>
               </h1>
               <p className="text-xl text-white/60 max-w-lg mb-12 leading-relaxed">
-                Full Stack Developer at Job Matchy. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
+                Full Stack Developer at Carrar Bridge Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a href="#work" className="btn-bold px-8 py-4 text-sm">
@@ -199,7 +199,7 @@ export default function Home() {
                 <span className="text-stroke">THINGS</span>
               </h2>
               <p className="text-xl text-white/60 leading-relaxed mb-8">
-                Full Stack Developer at Job Matchy Nepal & Japan, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
+                Full Stack Developer at Carrar Bridge Nepal, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
               </p>
               <p className="text-white/40 leading-relaxed mb-12">
                 Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.

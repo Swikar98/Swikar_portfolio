@@ -55,6 +55,12 @@ export const educationalTimelineData: TimelineItem[] = [
     description: 'Building and scaling the Japan market platform. Full-stack development with international team collaboration.',
     imageUrl: '/swikar.jpg',
   },
+  {
+    date: '2025-12-01',
+    title: 'Full Stack Developer at Carrar Bridge Nepal',
+    description: 'Full-stack development building modern web applications with Vue.js, Python, Django, and PostgreSQL.',
+    imageUrl: '/swikar.jpg',
+  },
 ];
 
 // Work Experience data
@@ -73,26 +79,38 @@ export interface WorkExperience {
 export const workExperiences: WorkExperience[] = [
   {
     id: '1',
-    company: 'Job Matchy Japan',
+    company: 'Carrar Bridge Nepal',
     position: 'Full Stack Developer',
-    location: 'Remote',
-    startDate: '2025-09',
+    location: 'Kathmandu, Nepal',
+    startDate: '2025-12',
     current: true,
-    description: 'Building and scaling the Japan market platform with international team collaboration.',
+    description: 'Full-stack development building modern web applications.',
     technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django', 'PostgreSQL'],
   },
   {
     id: '2',
-    company: 'Job Matchy Nepal',
+    company: 'Job Matchy Japan',
     position: 'Full Stack Developer',
-    location: 'Kathmandu, Nepal',
-    startDate: '2025-06',
-    current: true,
-    description: 'Developing scalable web applications for job matching platform.',
+    location: 'Remote',
+    startDate: '2025-09',
+    endDate: '2025-12',
+    current: false,
+    description: 'Built and scaled the Japan market platform with international team collaboration.',
     technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django', 'PostgreSQL'],
   },
   {
     id: '3',
+    company: 'Job Matchy Nepal',
+    position: 'Full Stack Developer',
+    location: 'Kathmandu, Nepal',
+    startDate: '2025-06',
+    endDate: '2025-09',
+    current: false,
+    description: 'Developed scalable web applications for job matching platform.',
+    technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django', 'PostgreSQL'],
+  },
+  {
+    id: '4',
     company: 'Rojgari',
     position: 'Full Stack Developer',
     location: 'Kathmandu, Nepal',
@@ -103,7 +121,7 @@ export const workExperiences: WorkExperience[] = [
     technologies: ['Vue.js', 'Node.js', 'PostgreSQL'],
   },
   {
-    id: '4',
+    id: '5',
     company: 'Himaberry Soil Energy',
     position: 'Full Stack Developer Intern',
     location: 'Kathmandu, Nepal',
@@ -114,7 +132,7 @@ export const workExperiences: WorkExperience[] = [
     technologies: ['Vue.js', 'Python', 'Django'],
   },
   {
-    id: '5',
+    id: '6',
     company: 'Merojob',
     position: 'Frontend Developer Trainee',
     location: 'Kathmandu, Nepal',
@@ -125,7 +143,7 @@ export const workExperiences: WorkExperience[] = [
     technologies: ['Vue.js', 'Nuxt.js', 'JavaScript'],
   },
   {
-    id: '6',
+    id: '7',
     company: 'Merojob',
     position: 'Data Researcher',
     location: 'Kathmandu, Nepal',
