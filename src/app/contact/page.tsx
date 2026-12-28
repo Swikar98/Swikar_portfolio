@@ -68,7 +68,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-white/40 text-sm">WhatsApp</p>
-                    <a href="https://wa.me/9779815266383" target="_blank" rel="noopener noreferrer" className="text-white hover:text-green-400 transition-colors">
+                    <a href="https://api.whatsapp.com/send/?phone=9779815266383&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-white hover:text-green-400 transition-colors">
                       +977 9815266383
                     </a>
                   </div>
@@ -131,7 +131,7 @@ export default function ContactPage() {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/9779815266383"
+        href="https://api.whatsapp.com/send/?phone=9779815266383&text&type=phone_number&app_absent=0"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-8 right-8 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all duration-300"
