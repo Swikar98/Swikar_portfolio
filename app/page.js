@@ -61,12 +61,12 @@ export default function Home() {
                 Available for work
               </div>
               <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.85] mb-8">
-                FRONTEND
+                FULL-STACK
                 <br />
                 <span className="text-stroke">DEVELOPER</span>
               </h1>
               <p className="text-xl text-white/60 max-w-lg mb-12 leading-relaxed">
-                I build bold digital experiences that make an impact. Clean code, striking design, zero compromises.
+                CTO at Job Matchy Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a href="#work" className="btn-bold px-8 py-4 text-sm">
@@ -79,12 +79,14 @@ export default function Home() {
             </div>
             <div className="relative">
               <div className="aspect-square bg-[#111] border-2 border-white/20 relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-[200px] font-black text-white/5">SS</span>
-                </div>
+                <img
+                  src="/swikar.jpg"
+                  alt="Swikar Singh"
+                  className="w-full h-full object-cover"
+                />
                 <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black">
                   <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
-                  <p className="text-white/60 text-sm">Kathmandu, Nepal</p>
+                  <p className="text-white/60 text-sm">Siphal, Kathmandu, Nepal</p>
                 </div>
               </div>
               {/* Stats */}
@@ -108,7 +110,7 @@ export default function Home() {
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="text-black font-black text-2xl uppercase tracking-widest mx-8">
-              React • Next.js • TypeScript • Node.js • Tailwind • MongoDB •
+              Vue.js • Nuxt.js • Next.js • Python • Django • PostgreSQL • Tailwind •
             </span>
           ))}
         </div>
@@ -186,10 +188,10 @@ export default function Home() {
                 <span className="text-stroke">THINGS</span>
               </h2>
               <p className="text-xl text-white/60 leading-relaxed mb-8">
-                I&apos;m a passionate frontend developer based in Kathmandu, Nepal. I specialize in building modern, performant web applications with React and Next.js.
+                Chief Technology Officer at Job Matchy Nepal and full-stack developer skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
               </p>
               <p className="text-white/40 leading-relaxed mb-12">
-                With a BCA degree and hands-on experience, I transform complex problems into simple, beautiful solutions. I believe in clean code, bold design, and creating experiences that matter.
+                Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work on the Merojob platform. I transform complex problems into simple, beautiful solutions.
               </p>
               <a href="#contact" className="inline-block px-8 py-4 bg-white text-black font-black text-sm uppercase tracking-wider hover:bg-[#ff3d00] transition-colors">
                 Let&apos;s Talk
@@ -263,7 +265,7 @@ export default function Home() {
             Have a project in mind? I&apos;d love to hear about it. Let&apos;s create something bold together.
           </p>
           <a
-            href="mailto:swikar@example.com"
+            href="mailto:swikarsingh123@gmail.com"
             className="inline-block px-12 py-6 bg-black text-white font-black text-lg uppercase tracking-wider hover:bg-white hover:text-black transition-all"
           >
             Say Hello

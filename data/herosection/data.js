@@ -25,8 +25,8 @@ export const socialMediaLinks = [
 
 export const popupData = {
     title: "More Information",
-    fullText: "Hello, it's me, Swikar! I recently completed my BCA and am passionate about building user-friendly and efficient web applications. Currently, I am working as a frontend developer in Kathmandu, Nepal.",
-    contactInfo: "You can reach me at: your-email@example.com" // Add your actual email or contact information here
+    fullText: "Hello, it's me, Swikar! I am the Chief Technology Officer at Job Matchy Nepal and a full-stack developer skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL. Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers.",
+    contactInfo: "You can reach me at: swikarsingh123@gmail.com | 9815266383"
 };
 
 
