@@ -32,10 +32,108 @@ export const educationalTimelineData: TimelineItem[] = [
     imageUrl: '/swikar.jpg',
   },
   {
-    date: '2025-06-01',
-    title: 'Chief Technology Officer at Job Matchy Nepal',
-    description: 'Leading technical direction and full-stack development. Making decisions on technology stack, architecture, and development priorities.',
+    date: '2024-10-01',
+    title: 'Intern at Himaberry Soil Energy',
+    description: 'Full-stack development intern working on web applications and energy management systems.',
     imageUrl: '/swikar.jpg',
+  },
+  {
+    date: '2025-01-01',
+    title: 'Full Stack Developer at Rojgari',
+    description: 'Building and maintaining job portal applications with modern web technologies.',
+    imageUrl: '/swikar.jpg',
+  },
+  {
+    date: '2025-06-01',
+    title: 'Full Stack Developer at Job Matchy Nepal',
+    description: 'Developing scalable web applications for job matching platform. Working with Vue.js, Nuxt.js, Python, Django, and PostgreSQL.',
+    imageUrl: '/swikar.jpg',
+  },
+  {
+    date: '2025-09-01',
+    title: 'Full Stack Developer at Job Matchy Japan',
+    description: 'Building and scaling the Japan market platform. Full-stack development with international team collaboration.',
+    imageUrl: '/swikar.jpg',
+  },
+];
+
+// Work Experience data
+export interface WorkExperience {
+  id: string;
+  company: string;
+  position: string;
+  location: string;
+  startDate: string;
+  endDate?: string;
+  current: boolean;
+  description: string;
+  technologies: string[];
+}
+
+export const workExperiences: WorkExperience[] = [
+  {
+    id: '1',
+    company: 'Job Matchy Japan',
+    position: 'Full Stack Developer',
+    location: 'Remote',
+    startDate: '2025-09',
+    current: true,
+    description: 'Building and scaling the Japan market platform with international team collaboration.',
+    technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django', 'PostgreSQL'],
+  },
+  {
+    id: '2',
+    company: 'Job Matchy Nepal',
+    position: 'Full Stack Developer',
+    location: 'Kathmandu, Nepal',
+    startDate: '2025-06',
+    current: true,
+    description: 'Developing scalable web applications for job matching platform.',
+    technologies: ['Vue.js', 'Nuxt.js', 'Python', 'Django', 'PostgreSQL'],
+  },
+  {
+    id: '3',
+    company: 'Rojgari',
+    position: 'Full Stack Developer',
+    location: 'Kathmandu, Nepal',
+    startDate: '2025-01',
+    endDate: '2025-06',
+    current: false,
+    description: 'Built and maintained job portal applications with modern web technologies.',
+    technologies: ['Vue.js', 'Node.js', 'PostgreSQL'],
+  },
+  {
+    id: '4',
+    company: 'Himaberry Soil Energy',
+    position: 'Full Stack Developer Intern',
+    location: 'Kathmandu, Nepal',
+    startDate: '2024-10',
+    endDate: '2024-12',
+    current: false,
+    description: 'Full-stack development intern working on web applications and energy management systems.',
+    technologies: ['Vue.js', 'Python', 'Django'],
+  },
+  {
+    id: '5',
+    company: 'Merojob',
+    position: 'Frontend Developer Trainee',
+    location: 'Kathmandu, Nepal',
+    startDate: '2024-07',
+    endDate: '2024-12',
+    current: false,
+    description: 'Developed web applications using Vue.js and Nuxt.js. Built the Merojob browser extension.',
+    technologies: ['Vue.js', 'Nuxt.js', 'JavaScript'],
+  },
+  {
+    id: '6',
+    company: 'Merojob',
+    position: 'Data Researcher',
+    location: 'Kathmandu, Nepal',
+    startDate: '2024-04',
+    endDate: '2024-06',
+    current: false,
+    description: 'Designed and implemented custom scrapers for data collection and analysis.',
+    technologies: ['Python', 'Web Scraping', 'Data Analysis'],
   },
 ];
 
