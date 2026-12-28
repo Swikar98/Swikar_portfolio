@@ -52,9 +52,9 @@ export default function Home() {
       {/* Noise Overlay */}
       <div className="noise"></div>
 
-      {/* Animated Orbs */}
-      <div className="orb w-[500px] h-[500px] bg-cyan-500/20 top-[-200px] left-[-200px]"></div>
-      <div className="orb w-[400px] h-[400px] bg-cyan-400/15 bottom-[20%] right-[-150px]"></div>
+      {/* Animated Orbs - Hidden on mobile */}
+      <div className="hidden lg:block orb w-[500px] h-[500px] bg-cyan-500/20 fixed top-[-200px] left-[-200px] pointer-events-none"></div>
+      <div className="hidden lg:block orb w-[400px] h-[400px] bg-cyan-400/15 fixed bottom-[20%] right-[-150px] pointer-events-none"></div>
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
@@ -86,20 +86,19 @@ export default function Home() {
       <section className="min-h-screen pt-32 pb-20 px-6 mesh-gradient relative">
         <div className="max-w-7xl mx-auto">
           {/* Main Bento Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Hero Card */}
-            <div className="lg:col-span-7 bento-card p-8 md:p-12 relative overflow-hidden">
+            <div className="col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative overflow-hidden">
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
                   <span className="text-cyan-400 text-sm font-medium">Available for work</span>
                 </div>
 
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-6 font-display">
-                  FULL-STACK
-                  <br />
-                  <span className="text-gradient">DEVELOPER</span>
+                <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6 font-display">
+                  <span className="block">FULL-STACK</span>
+                  <span className="block text-gradient">DEVELOPER</span>
                 </h1>
 
                 <p className="text-lg text-white/50 max-w-md mb-10 leading-relaxed">
@@ -137,8 +136,8 @@ export default function Home() {
             </div>
 
             {/* Profile Image Card */}
-            <div className="lg:col-span-5 bento-card p-6 relative group">
-              <div className="relative h-full min-h-[400px] lg:min-h-0 rounded-2xl overflow-hidden">
+            <div className="col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-4 sm:p-6 relative group">
+              <div className="relative h-full min-h-[300px] sm:min-h-[400px] lg:min-h-0 rounded-2xl overflow-hidden">
                 <img
                   src="/swikar.jpg"
                   alt="Swikar Singh"
@@ -153,19 +152,19 @@ export default function Home() {
             </div>
 
             {/* Stats Cards */}
-            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
-              <span className="text-6xl md:text-7xl font-black text-gradient font-display">2+</span>
-              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Years Experience</span>
+            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">2+</span>
+              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Years Experience</span>
             </div>
 
-            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
-              <span className="text-6xl md:text-7xl font-black text-gradient font-display">10+</span>
-              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Projects Completed</span>
+            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">10+</span>
+              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Projects Completed</span>
             </div>
 
-            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
-              <span className="text-6xl md:text-7xl font-black text-gradient font-display">5+</span>
-              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Companies Worked</span>
+            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">5+</span>
+              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Companies Worked</span>
             </div>
           </div>
 
