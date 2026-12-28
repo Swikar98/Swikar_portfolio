@@ -73,7 +73,7 @@ export default function Home() {
           <Link href="/" className="text-2xl font-black tracking-tighter font-display">
             SWIKAR<span className="text-gradient">.</span>
           </Link>
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-8">
             <a href="#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
               Work
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
@@ -82,10 +82,26 @@ export default function Home() {
               About
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="#skills" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
-              Skills
+            <Link href="/blog" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
+              Blog
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
-            </a>
+            </Link>
+            <div className="relative group">
+              <button className="text-sm font-medium text-white/50 hover:text-white transition-colors flex items-center gap-1">
+                Tools
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </button>
+              <div className="absolute top-full left-0 mt-2 w-48 py-2 bg-[#111] border border-white/10 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <Link href="/tools/cv-generator" className="block px-4 py-2 text-sm text-white/70 hover:text-cyan-400 hover:bg-white/5 transition-colors">
+                  CV Generator
+                </Link>
+                <Link href="/tools/np-domain-generator" className="block px-4 py-2 text-sm text-white/70 hover:text-cyan-400 hover:bg-white/5 transition-colors">
+                  NP Domain Letter
+                </Link>
+              </div>
+            </div>
             <a href="#contact" className="btn-creative text-xs py-3 px-6">
               Let&apos;s Talk
             </a>
