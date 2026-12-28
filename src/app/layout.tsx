@@ -5,11 +5,11 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   metadataBase: new URL('https://swikarsingh.com.np'),
   title: {
-    default: 'Swikar Singh | CTO & Full-Stack Developer',
+    default: 'Swikar Singh | Full-Stack Developer & Tech Speaker',
     template: '%s | Swikar Singh',
   },
-  description: 'Chief Technology Officer at Job Matchy Nepal. Full-stack developer skilled in Vue.js, Nuxt.js, Next.js, Python, Django, and PostgreSQL. Building scalable web applications in Kathmandu, Nepal.',
-  keywords: ['Swikar Singh', 'CTO', 'Full-Stack Developer', 'Vue.js', 'Nuxt.js', 'Next.js', 'Python', 'Django', 'PostgreSQL', 'Web Developer', 'Kathmandu', 'Nepal', 'Job Matchy Nepal'],
+  description: 'Full-Stack Developer at Carrar Bridge Nepal. Expert in Vue.js, Nuxt.js, Next.js, Python, Django, and PostgreSQL. Career mentor and tech speaker helping students start their professional journey. Based in Kathmandu, Nepal.',
+  keywords: ['Swikar Singh', 'Full-Stack Developer', 'Vue.js', 'Nuxt.js', 'Next.js', 'Python', 'Django', 'PostgreSQL', 'React', 'Web Developer', 'Kathmandu', 'Nepal', 'Carrar Bridge Nepal', 'Job Matchy', 'Career Mentor', 'Tech Speaker', 'Caspian College', 'Student Mentorship'],
   authors: [{ name: 'Swikar Singh' }],
   creator: 'Swikar Singh',
   openGraph: {
@@ -17,21 +17,21 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://swikarsingh.com.np',
     siteName: 'Swikar Singh Portfolio',
-    title: 'Swikar Singh | CTO & Full-Stack Developer',
-    description: 'Chief Technology Officer at Job Matchy Nepal. Full-stack developer building scalable web applications with Vue.js, Next.js, Python, and Django.',
+    title: 'Swikar Singh | Full-Stack Developer & Tech Speaker',
+    description: 'Full-Stack Developer at Carrar Bridge Nepal. Building scalable web applications and mentoring students on career development. Expert in Vue.js, Next.js, Python, and Django.',
     images: [
       {
         url: '/swikar.jpg',
         width: 1200,
         height: 630,
-        alt: 'Swikar Singh - CTO & Full-Stack Developer',
+        alt: 'Swikar Singh - Full-Stack Developer & Tech Speaker',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Swikar Singh | CTO & Full-Stack Developer',
-    description: 'Chief Technology Officer at Job Matchy Nepal. Building scalable web applications.',
+    title: 'Swikar Singh | Full-Stack Developer & Tech Speaker',
+    description: 'Full-Stack Developer at Carrar Bridge Nepal. Building web apps & mentoring students on career growth.',
     images: ['/swikar.jpg'],
   },
   robots: {
