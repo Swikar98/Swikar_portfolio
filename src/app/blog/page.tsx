@@ -1,61 +1,15 @@
 import Link from 'next/link';
+import { getBlogPosts } from '@/lib/db';
 
-// Static blog posts data
-const blogPosts = [
-  {
-    id: '1',
-    slug: 'how-to-start-career-while-in-college',
-    title: 'How to Start Your Career While Still in College',
-    excerpt: 'A comprehensive guide for college students on building skills, networking, and landing your first job or freelance gig while balancing academics.',
-    coverImage: '/Presentation.jpeg',
-    tags: ['Career', 'Students', 'Freelancing', 'Tips'],
-    createdAt: '2026-12-28',
-    readTime: '8 min read',
-    published: true,
-  },
-  {
-    id: '2',
-    slug: 'getting-started-with-vue-nuxt',
-    title: 'Getting Started with Vue.js and Nuxt.js in 2026',
-    excerpt: 'Learn how to build modern web applications with Vue.js and Nuxt.js. From setup to deployment, this guide covers everything you need to know.',
-    tags: ['Vue.js', 'Nuxt.js', 'Tutorial', 'Web Development'],
-    createdAt: '2026-12-20',
-    readTime: '12 min read',
-    published: true,
-  },
-  {
-    id: '3',
-    slug: 'django-rest-framework-best-practices',
-    title: 'Django REST Framework Best Practices',
-    excerpt: 'Build robust and scalable APIs with Django REST Framework. Learn about serializers, viewsets, authentication, and performance optimization.',
-    tags: ['Django', 'Python', 'API', 'Backend'],
-    createdAt: '2026-12-15',
-    readTime: '10 min read',
-    published: true,
-  },
-  {
-    id: '4',
-    slug: 'freelancing-in-nepal',
-    title: 'A Complete Guide to Freelancing in Nepal',
-    excerpt: 'Everything you need to know about starting your freelancing career in Nepal. From finding clients to handling payments and taxes.',
-    tags: ['Freelancing', 'Nepal', 'Career', 'Remote Work'],
-    createdAt: '2026-12-10',
-    readTime: '15 min read',
-    published: true,
-  },
-  {
-    id: '5',
-    slug: 'building-chrome-extensions',
-    title: 'Building Chrome Extensions with Vue.js',
-    excerpt: 'Step-by-step tutorial on creating browser extensions using Vue.js. Learn how I built the Merojob extension and tips for publishing.',
-    tags: ['Chrome Extension', 'Vue.js', 'JavaScript', 'Tutorial'],
-    createdAt: '2026-12-05',
-    readTime: '14 min read',
-    published: true,
-  },
-];
+export default async function BlogPage() {
+  // Fetch blog posts from database
+  let blogPosts: any[] = [];
+  try {
+    blogPosts = await getBlogPosts(true);
+  } catch (error) {
+    console.error('Error fetching blog posts:', error);
+  }
 
-export default function BlogPage() {
   const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString('en-US', {
       month: 'long',
@@ -108,67 +62,72 @@ export default function BlogPage() {
       {/* Blog Posts */}
       <section className="px-6 pb-32">
         <div className="max-w-7xl mx-auto">
-          <div className="grid gap-6">
-            {blogPosts.map((post, index) => (
-              <article key={post.id} className="group bento-card p-6 sm:p-8">
-                <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-                  {/* Post Image */}
-                  {post.coverImage && (
-                    <div className="lg:w-1/3">
-                      <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
-                        <img
-                          src={post.coverImage}
-                          alt={post.title}
-                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Post Content */}
-                  <div className={post.coverImage ? 'lg:w-2/3' : 'w-full'}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="text-4xl font-black number-outline font-display">{String(index + 1).padStart(2, '0')}</span>
-                      <span className="text-white/40 text-sm">{formatDate(post.createdAt)}</span>
-                      <span className="text-white/40 text-sm">•</span>
-                      <span className="text-white/40 text-sm">{post.readTime}</span>
-                    </div>
-
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors">
-                      {post.title}
-                    </h2>
-
-                    <p className="text-white/50 mb-6 line-clamp-2">{post.excerpt}</p>
-
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {post.tags.map((tag, i) => (
-                          <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/60">
-                            {tag}
-                          </span>
-                        ))}
+          {blogPosts.length > 0 ? (
+            <div className="grid gap-6">
+              {blogPosts.map((post: any, index: number) => (
+                <article key={post.id} className="group bento-card p-6 sm:p-8">
+                  <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+                    {/* Post Image */}
+                    {post.cover_image && (
+                      <div className="lg:w-1/3">
+                        <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
+                          <img
+                            src={post.cover_image}
+                            alt={post.title}
+                            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                          />
+                        </div>
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                      <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-bold">
-                        Published
-                      </span>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="text-cyan-400 font-bold text-sm hover:underline flex items-center gap-2"
-                      >
-                        Read Article
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                      </Link>
+                    {/* Post Content */}
+                    <div className={post.cover_image ? 'lg:w-2/3' : 'w-full'}>
+                      <div className="flex items-center gap-4 mb-4">
+                        <span className="text-4xl font-black number-outline font-display">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="text-white/40 text-sm">{formatDate(post.created_at)}</span>
+                      </div>
+
+                      <h2 className="text-xl sm:text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors">
+                        {post.title}
+                      </h2>
+
+                      <p className="text-white/50 mb-6 line-clamp-2">{post.excerpt}</p>
+
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {post.tags.map((tag: string, i: number) => (
+                            <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/60">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                        <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-bold">
+                          Published
+                        </span>
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="text-cyan-400 font-bold text-sm hover:underline flex items-center gap-2"
+                        >
+                          Read Article
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                          </svg>
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-20">
+              <p className="text-white/50 text-xl mb-4">No blog posts yet.</p>
+              <a href="/api/seed" className="text-cyan-400 hover:underline">Seed database with sample posts</a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -203,7 +162,7 @@ export default function BlogPage() {
       <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="text-2xl font-black font-display"><img src="/logo.png" alt="Swikar" className="h-10 w-auto" /></span>
+            <img src="/logo.png" alt="Swikar" className="h-8 w-auto" />
             <span className="text-white/30 text-sm">© 2025</span>
           </div>
           <div className="flex gap-8">

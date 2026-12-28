@@ -1,63 +1,26 @@
 import Link from 'next/link';
 import { stackItems, workExperiences, socialMediaLinks } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
+import { getProjects } from '@/lib/db';
 
-// Projects data with detailed descriptions
-const projects = [
-  {
-    id: '0',
-    title: 'Career Awareness Program at Caspian College',
-    description: 'Conducted an interactive awareness session for college students on "How to Start a Job While in College". Engaged with students through Q&A sessions, shared real-world experiences, and provided guidance on building skills, networking, and freelancing opportunities. Interactive student discussions on balancing academics with professional growth.',
-    image: '/Presentation.jpeg',
-    technologies: ['Public Speaking', 'Student Interactions', 'Career Guidance', 'Mentorship'],
-    category: 'Community',
-    featured: true,
-    date: 'December 28, 2026',
-  },
-  {
-    id: '1',
-    title: 'Job Matchy Platform',
-    description: 'A comprehensive job matching platform connecting job seekers with employers across Nepal and Japan. Built a full-stack solution featuring real-time job recommendations, advanced search filters, employer dashboards, applicant tracking system, and multilingual support.',
-    image: '/swikar.jpg',
-    technologies: ['Vue.js', 'Nuxt.js', 'Django', 'PostgreSQL'],
-    category: 'Web Application',
-    featured: true,
-    liveUrl: 'https://jobmatchy.com',
-  },
-  {
-    id: '2',
-    title: 'Merojob Browser Extension',
-    description: 'Developed a Chrome browser extension to enhance user experience on Nepal\'s leading job portal. Features include one-click job applications, saved job alerts, quick profile access, and notification system for new matching positions.',
-    technologies: ['JavaScript', 'Chrome API', 'Vue.js'],
-    category: 'Browser Extension',
-    featured: true,
-  },
-  {
-    id: '3',
-    title: 'Data Scraping System',
-    description: 'Designed and implemented a robust automated web scraping system for collecting and analyzing job market data across multiple platforms. Built custom scrapers using Python and Scrapy framework.',
-    technologies: ['Python', 'Scrapy', 'PostgreSQL'],
-    category: 'Data Engineering',
-    featured: false,
-  },
-  {
-    id: '4',
-    title: 'Energy Management Dashboard',
-    description: 'Built a comprehensive dashboard for monitoring and managing soil energy systems at Himaberry. Features include real-time sensor data visualization and energy consumption analytics.',
-    technologies: ['Vue.js', 'Django', 'Chart.js'],
-    category: 'Web Application',
-    featured: false,
-  },
-];
-
+// Skills from static data
 const skills = stackItems.slice(0, 8).map((item, index) => ({
   id: String(index + 1),
   name: item.name,
   icon: item.icon,
-  level: 85 + Math.floor(Math.random() * 15),
+  level: 85 + (index * 2),
 }));
 
-export default function Home() {
+export default async function Home() {
+  // Fetch projects from database
+  let projects: any[] = [];
+  try {
+    projects = await getProjects();
+  } catch (error) {
+    console.error('Error fetching projects:', error);
+    // Fallback to empty array if database not available
+  }
+
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden">
       {/* Noise Overlay */}
@@ -238,68 +201,74 @@ export default function Home() {
 
           {/* Projects Bento Grid */}
           <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                className={`bento-card p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
-              >
-                <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-8' : ''}`}>
-                  {project.image && index === 0 && (
-                    <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col justify-center">
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="text-5xl font-black number-outline font-display">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      {project.featured && (
-                        <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">
-                          Featured
+            {projects.length > 0 ? (
+              projects.map((project: any, index: number) => (
+                <div
+                  key={project.id}
+                  className={`bento-card p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
+                >
+                  <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-8' : ''}`}>
+                    {project.image && index === 0 && (
+                      <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-col justify-center">
+                      <div className="flex items-center gap-4 mb-4">
+                        <span className="text-5xl font-black number-outline font-display">
+                          {String(index + 1).padStart(2, '0')}
                         </span>
-                      )}
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors font-display">
-                      {project.title}
-                    </h3>
-                    <p className="text-white/50 leading-relaxed mb-6">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.technologies.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/70"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-6 pt-4 border-t border-white/5">
-                      <span className="text-white/30 text-sm">{project.category}</span>
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-cyan-400 text-sm font-bold hover:underline flex items-center gap-2"
-                        >
-                          View Live
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                          </svg>
-                        </a>
-                      )}
+                        {project.featured && (
+                          <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors font-display">
+                        {project.title}
+                      </h3>
+                      <p className="text-white/50 leading-relaxed mb-6">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.technologies?.map((tech: string, i: number) => (
+                          <span
+                            key={i}
+                            className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/70"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center gap-6 pt-4 border-t border-white/5">
+                        <span className="text-white/30 text-sm">{project.category}</span>
+                        {project.live_url && (
+                          <a
+                            href={project.live_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-cyan-400 text-sm font-bold hover:underline flex items-center gap-2"
+                          >
+                            View Live
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                            </svg>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
+              ))
+            ) : (
+              <div className="md:col-span-2 text-center py-20">
+                <p className="text-white/50">No projects found. <a href="/api/seed" className="text-cyan-400 hover:underline">Seed database</a></p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
