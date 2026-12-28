@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { stackItems, workExperiences } from '@/lib/data';
+import { stackItems, workExperiences, socialMediaLinks } from '@/lib/data';
 
-// Sample projects data
+// Projects data with detailed descriptions
 const projects = [
   {
     id: '1',
     title: 'Job Matchy Platform',
-    description: 'A comprehensive job matching platform connecting job seekers with employers in Nepal and Japan.',
+    description: 'A comprehensive job matching platform connecting job seekers with employers across Nepal and Japan. Built a full-stack solution featuring real-time job recommendations, advanced search filters, employer dashboards, applicant tracking system, and multilingual support.',
     image: '/swikar.jpg',
     technologies: ['Vue.js', 'Nuxt.js', 'Django', 'PostgreSQL'],
     category: 'Web Application',
@@ -16,7 +16,7 @@ const projects = [
   {
     id: '2',
     title: 'Merojob Browser Extension',
-    description: 'Chrome extension to enhance user experience on the Merojob platform with quick access features.',
+    description: 'Developed a Chrome browser extension to enhance user experience on Nepal\'s leading job portal. Features include one-click job applications, saved job alerts, quick profile access, and notification system for new matching positions.',
     technologies: ['JavaScript', 'Chrome API', 'Vue.js'],
     category: 'Browser Extension',
     featured: true,
@@ -24,7 +24,7 @@ const projects = [
   {
     id: '3',
     title: 'Data Scraping System',
-    description: 'Automated web scraping system for collecting and analyzing job market data.',
+    description: 'Designed and implemented a robust automated web scraping system for collecting and analyzing job market data across multiple platforms. Built custom scrapers using Python and Scrapy framework.',
     technologies: ['Python', 'Scrapy', 'PostgreSQL'],
     category: 'Data Engineering',
     featured: false,
@@ -32,14 +32,13 @@ const projects = [
   {
     id: '4',
     title: 'Energy Management Dashboard',
-    description: 'Dashboard for monitoring and managing soil energy systems at Himaberry.',
+    description: 'Built a comprehensive dashboard for monitoring and managing soil energy systems at Himaberry. Features include real-time sensor data visualization and energy consumption analytics.',
     technologies: ['Vue.js', 'Django', 'Chart.js'],
     category: 'Web Application',
     featured: false,
   },
 ];
 
-// Sample skills with levels
 const skills = stackItems.slice(0, 8).map((item, index) => ({
   id: String(index + 1),
   name: item.name,
@@ -49,141 +48,228 @@ const skills = stackItems.slice(0, 8).map((item, index) => ({
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden">
       {/* Noise Overlay */}
       <div className="noise"></div>
 
+      {/* Animated Orbs */}
+      <div className="orb w-[500px] h-[500px] bg-cyan-500/20 top-[-200px] left-[-200px]"></div>
+      <div className="orb w-[400px] h-[400px] bg-cyan-400/15 bottom-[20%] right-[-150px]"></div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
+      <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+          <Link href="/" className="text-2xl font-black tracking-tighter font-display">
+            SWIKAR<span className="text-gradient">.</span>
           </Link>
-          <div className="hidden md:flex items-center gap-12">
-            <a href="#work" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Work</a>
-            <a href="#about" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">About</a>
-            <a href="#skills" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Skills</a>
-            <a href="#contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</a>
+          <div className="hidden md:flex items-center gap-10">
+            <a href="#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
+              Work
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a href="#about" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
+              About
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a href="#skills" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
+              Skills
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-cyan-500 group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a href="#contact" className="btn-creative text-xs py-3 px-6">
+              Let&apos;s Talk
+            </a>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="min-h-screen flex items-center relative grid-pattern py-32">
-        <div className="max-w-7xl mx-auto px-6 w-full">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
-            {/* Text Content */}
-            <div className="flex-1 text-center lg:text-left">
-              <div className="inline-block px-4 py-2 border-2 border-[#06b6d4] text-[#06b6d4] text-xs font-black uppercase tracking-widest mb-8">
-                Available for work
+      {/* Hero Section - Bento Style */}
+      <section className="min-h-screen pt-32 pb-20 px-6 mesh-gradient relative">
+        <div className="max-w-7xl mx-auto">
+          {/* Main Bento Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            {/* Main Hero Card */}
+            <div className="lg:col-span-7 bento-card p-8 md:p-12 relative overflow-hidden">
+              <div className="relative z-10">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span className="text-cyan-400 text-sm font-medium">Available for work</span>
+                </div>
+
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-6 font-display">
+                  FULL-STACK
+                  <br />
+                  <span className="text-gradient">DEVELOPER</span>
+                </h1>
+
+                <p className="text-lg text-white/50 max-w-md mb-10 leading-relaxed">
+                  Building scalable web applications with Vue.js, Next.js, Python, and Django. Currently at Carrar Bridge Nepal.
+                </p>
+
+                <div className="flex flex-wrap gap-4">
+                  <a href="#work" className="btn-solid rounded-full">
+                    <span>View Projects</span>
+                  </a>
+                  <a href="#contact" className="btn-creative rounded-full">
+                    Contact Me
+                  </a>
+                </div>
+
+                {/* Social Links */}
+                <div className="flex gap-6 mt-10">
+                  {socialMediaLinks.slice(0, 4).map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
               </div>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.85] mb-8">
-                FULL-STACK
-                <br />
-                <span className="text-stroke">DEVELOPER</span>
-              </h1>
-              <p className="text-lg md:text-xl text-white/60 max-w-lg mx-auto lg:mx-0 mb-12 leading-relaxed">
-                Full Stack Developer at Carrar Bridge Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django.
-              </p>
-              <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-                <a href="#work" className="btn-bold px-8 py-4 text-sm">
-                  <span>View Work</span>
-                </a>
-                <a href="#contact" className="px-8 py-4 border-2 border-white text-sm font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all">
-                  Contact Me
-                </a>
+
+              {/* Decorative Elements */}
+              <div className="absolute top-8 right-8 w-20 h-20 border border-white/5 rounded-full"></div>
+              <div className="absolute bottom-8 right-20 w-32 h-32 border border-cyan-500/10 rounded-full"></div>
+            </div>
+
+            {/* Profile Image Card */}
+            <div className="lg:col-span-5 bento-card p-6 relative group">
+              <div className="relative h-full min-h-[400px] lg:min-h-0 rounded-2xl overflow-hidden">
+                <img
+                  src="/swikar.jpg"
+                  alt="Swikar Singh"
+                  className="w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-cyan-400 font-bold text-sm uppercase tracking-wider mb-1">Swikar Singh</p>
+                  <p className="text-white/60 text-sm">Kathmandu, Nepal</p>
+                </div>
               </div>
             </div>
-            {/* Image */}
-            <div className="flex-1 w-full max-w-md lg:max-w-none">
-              <div className="relative">
-                <div className="aspect-square bg-[#111] border-2 border-white/20 relative overflow-hidden">
-                  <img
-                    src="/swikar.jpg"
-                    alt="Swikar Singh"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black">
-                    <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
-                    <p className="text-white/60 text-sm">Siphal, Kathmandu, Nepal</p>
-                  </div>
-                </div>
-                {/* Stats */}
-                <div className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 bg-white text-black p-4 md:p-6">
-                  <p className="text-3xl md:text-4xl font-black">2+</p>
-                  <p className="text-xs font-bold uppercase">Years Exp</p>
-                </div>
-              </div>
+
+            {/* Stats Cards */}
+            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
+              <span className="text-6xl md:text-7xl font-black text-gradient font-display">2+</span>
+              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Years Experience</span>
+            </div>
+
+            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
+              <span className="text-6xl md:text-7xl font-black text-gradient font-display">10+</span>
+              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Projects Completed</span>
+            </div>
+
+            <div className="lg:col-span-4 bento-card p-8 flex flex-col justify-center">
+              <span className="text-6xl md:text-7xl font-black text-gradient font-display">5+</span>
+              <span className="text-white/40 text-sm uppercase tracking-wider mt-2">Companies Worked</span>
+            </div>
+          </div>
+
+          {/* Scroll Indicator */}
+          <div className="flex justify-center mt-16">
+            <div className="scroll-indicator flex flex-col items-center gap-3 text-white/30">
+              <span className="text-xs uppercase tracking-widest">Scroll</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+              </svg>
             </div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-white/40">Scroll</span>
-          <div className="w-px h-16 bg-gradient-to-b from-white/40 to-transparent"></div>
-        </div>
       </section>
 
-      {/* Marquee */}
-      <div className="py-8 bg-white overflow-hidden">
+      {/* Tech Marquee */}
+      <div className="py-6 bg-[#0a0a0a] border-y border-white/5 overflow-hidden">
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
-            <span key={i} className="text-black font-black text-2xl uppercase tracking-widest mx-8">
-              React 19 • Next.js 16 • Python 3 • Django 4.3 • DRF • Vue.js • PostgreSQL •
+            <span key={i} className="text-white/20 font-bold text-lg uppercase tracking-widest mx-8 flex items-center gap-8">
+              <span className="text-cyan-400">React 19</span> • Next.js 16 • <span className="text-cyan-400">Python</span> • Django 4.3 • <span className="text-cyan-400">Vue.js</span> • PostgreSQL • <span className="text-cyan-400">DRF</span>
             </span>
           ))}
         </div>
       </div>
 
       {/* Projects Section */}
-      <section id="work" className="py-32 px-6">
+      <section id="work" className="py-32 px-6 relative">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-end justify-between mb-16">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
             <div>
-              <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">Portfolio</p>
-              <h2 className="text-5xl md:text-7xl font-black">SELECTED<br />WORKS</h2>
+              <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Portfolio</span>
+              <h2 className="text-5xl md:text-7xl font-black mt-4 font-display">
+                Selected
+                <br />
+                <span className="text-gradient">Works</span>
+              </h2>
             </div>
-            <p className="text-6xl font-black text-white/10">{String(projects.length).padStart(2, '0')}</p>
+            <p className="text-white/40 max-w-md text-lg">
+              A collection of projects that showcase my expertise in full-stack development.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {projects.slice(0, 4).map((project, index) => (
-              <div key={project.id} className="group card-brutal p-6 hover-lift">
-                <div className="flex items-start justify-between mb-6">
-                  <span className="text-5xl font-black text-white/10">{String(index + 1).padStart(2, '0')}</span>
-                  {project.featured && (
-                    <span className="px-3 py-1 bg-[#06b6d4] text-black text-xs font-black uppercase">Featured</span>
+          {/* Projects Bento Grid */}
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                className={`bento-card p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
+              >
+                <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-8' : ''}`}>
+                  {project.image && index === 0 && (
+                    <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                      />
+                    </div>
                   )}
-                </div>
-                {project.image && (
-                  <div className="aspect-video bg-[#1a1a1a] mb-6 overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                    />
-                  </div>
-                )}
-                <h3 className="text-2xl font-black mb-2 group-hover:text-[#06b6d4] transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-white/50 text-sm mb-4 line-clamp-2">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies?.slice(0, 4).map((tech, i) => (
-                    <span key={i} className="px-3 py-1 border border-white/20 text-xs font-bold uppercase">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                  <span className="text-white/40 text-sm">{project.category}</span>
-                  <div className="flex gap-4">
-                    {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[#06b6d4] text-sm font-bold uppercase hover:underline">
-                        Live →
-                      </a>
-                    )}
+                  <div className="flex flex-col justify-center">
+                    <div className="flex items-center gap-4 mb-4">
+                      <span className="text-5xl font-black number-outline font-display">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {project.featured && (
+                        <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">
+                          Featured
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors font-display">
+                      {project.title}
+                    </h3>
+                    <p className="text-white/50 leading-relaxed mb-6">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.technologies.map((tech, i) => (
+                        <span
+                          key={i}
+                          className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/70"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-6 pt-4 border-t border-white/5">
+                      <span className="text-white/30 text-sm">{project.category}</span>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-cyan-400 text-sm font-bold hover:underline flex items-center gap-2"
+                        >
+                          View Live
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                          </svg>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -193,38 +279,54 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-32 px-6 bg-[#111]">
+      <section id="about" className="py-32 px-6 bg-[#0a0a0a] relative">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Content */}
             <div>
-              <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">About</p>
-              <h2 className="text-5xl md:text-7xl font-black mb-8">
-                I BUILD<br />
-                <span className="text-stroke">THINGS</span>
+              <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">About Me</span>
+              <h2 className="text-5xl md:text-7xl font-black mt-4 mb-8 font-display">
+                I Build
+                <br />
+                <span className="text-stroke">Digital</span>
+                <br />
+                <span className="text-gradient">Products</span>
               </h2>
-              <p className="text-xl text-white/60 leading-relaxed mb-8">
+              <p className="text-xl text-white/50 leading-relaxed mb-6">
                 Full Stack Developer at Carrar Bridge Nepal, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
               </p>
-              <p className="text-white/40 leading-relaxed mb-12">
+              <p className="text-white/30 leading-relaxed mb-10">
                 Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.
               </p>
-              <a href="#contact" className="inline-block px-8 py-4 bg-white text-black font-black text-sm uppercase tracking-wider hover:bg-[#06b6d4] transition-colors">
-                Let&apos;s Talk
+              <a href="#contact" className="btn-solid rounded-full inline-block">
+                <span>Get In Touch</span>
               </a>
             </div>
-            <div>
-              <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-8">Experience</p>
-              <div className="space-y-8">
-                {workExperiences.map((exp) => (
-                  <div key={exp.id} className="border-l-2 border-white/20 pl-6 hover:border-[#06b6d4] transition-colors">
+
+            {/* Experience Timeline */}
+            <div className="space-y-6">
+              <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Experience</span>
+              <div className="space-y-4 mt-6">
+                {workExperiences.slice(0, 5).map((exp, index) => (
+                  <div
+                    key={exp.id}
+                    className="bento-card p-6 group"
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-xl font-black">{exp.position}</h3>
+                      <div>
+                        <h3 className="text-lg font-bold group-hover:text-cyan-400 transition-colors">
+                          {exp.position}
+                        </h3>
+                        <p className="text-cyan-400/80 font-medium text-sm">{exp.company}</p>
+                      </div>
                       {exp.current && (
-                        <span className="px-2 py-1 bg-[#00ff88] text-black text-xs font-black">NOW</span>
+                        <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-bold">
+                          Current
+                        </span>
                       )}
                     </div>
-                    <p className="text-[#06b6d4] font-bold mb-2">{exp.company}</p>
-                    <p className="text-white/40 text-sm">{exp.location}</p>
+                    <p className="text-white/30 text-sm">{exp.location}</p>
                   </div>
                 ))}
               </div>
@@ -234,35 +336,39 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-32 px-6">
+      <section id="skills" className="py-32 px-6 relative mesh-gradient">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm mb-4">Expertise</p>
-            <h2 className="text-5xl md:text-7xl font-black">SKILLS</h2>
+          <div className="text-center mb-20">
+            <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Expertise</span>
+            <h2 className="text-5xl md:text-7xl font-black mt-4 font-display">
+              Tech <span className="text-gradient">Stack</span>
+            </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.map((skill) => (
-              <div key={skill.id} className="card-brutal p-6 hover-lift group">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl">{skill.icon}</span>
-                  <span className="text-3xl font-black text-white/10 group-hover:text-[#06b6d4] transition-colors">
-                    {skill.level}%
-                  </span>
-                </div>
-                <h3 className="text-lg font-black mb-2">{skill.name}</h3>
-                <div className="h-1 bg-white/10 overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {skills.map((skill, index) => (
+              <div
+                key={skill.id}
+                className="bento-card p-6 group text-center"
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                <span className="text-4xl mb-4 block">{skill.icon}</span>
+                <h3 className="font-bold text-lg mb-3 group-hover:text-cyan-400 transition-colors">
+                  {skill.name}
+                </h3>
+                <div className="h-1 bg-white/10 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#06b6d4] transition-all duration-1000"
+                    className="h-full bg-gradient-to-r from-cyan-400 to-cyan-500 rounded-full skill-bar"
                     style={{ width: `${skill.level}%` }}
                   ></div>
                 </div>
+                <span className="text-white/30 text-sm mt-2 block">{skill.level}%</span>
               </div>
             ))}
           </div>
 
           <div className="mt-12 text-center">
-            <Link href="/stack" className="inline-block px-8 py-4 border-2 border-white font-black text-sm uppercase tracking-wider hover:bg-white hover:text-black transition-all">
+            <Link href="/stack" className="btn-creative rounded-full inline-block">
               View All Skills
             </Link>
           </div>
@@ -270,33 +376,50 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 bg-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-black/60 font-black uppercase tracking-widest text-sm mb-4">Get in touch</p>
-          <h2 className="text-5xl md:text-8xl font-black text-black mb-8">
-            LET&apos;S WORK<br />TOGETHER
+      <section id="contact" className="py-32 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 mesh-gradient opacity-50"></div>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Get In Touch</span>
+          <h2 className="text-5xl md:text-8xl font-black mt-4 mb-8 font-display">
+            Let&apos;s Create
+            <br />
+            <span className="text-gradient">Together</span>
           </h2>
-          <p className="text-xl text-black/70 max-w-2xl mx-auto mb-12">
-            Have a project in mind? I&apos;d love to hear about it. Let&apos;s create something bold together.
+          <p className="text-xl text-white/50 max-w-2xl mx-auto mb-12">
+            Have a project in mind? I&apos;d love to hear about it. Let&apos;s build something amazing.
           </p>
           <a
             href="mailto:swikarsingh123@gmail.com"
-            className="inline-block px-12 py-6 bg-black text-white font-black text-lg uppercase tracking-wider hover:bg-white hover:text-black transition-all"
+            className="btn-solid rounded-full text-lg px-12 py-5 inline-block"
           >
-            Say Hello
+            <span>swikarsingh123@gmail.com</span>
           </a>
+
+          {/* Decorative Elements */}
+          <div className="absolute top-1/2 left-10 w-32 h-32 border border-cyan-500/20 rounded-full animate-float"></div>
+          <div className="absolute bottom-20 right-10 w-24 h-24 border border-white/10 rounded-full animate-float-delay"></div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/10">
+      <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2025 Swikar Singh
-          </p>
+          <div className="flex items-center gap-4">
+            <span className="text-2xl font-black font-display">SWIKAR<span className="text-gradient">.</span></span>
+            <span className="text-white/30 text-sm">© 2025</span>
+          </div>
           <div className="flex gap-8">
-            <a href="https://github.com/swikar" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="https://www.linkedin.com/in/swikar-singh-a986a3214/" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
+            {socialMediaLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
         </div>
       </footer>
