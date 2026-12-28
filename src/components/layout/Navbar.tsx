@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MdOutlineClose } from 'react-icons/md';
 import { VscThreeBars } from "react-icons/vsc";
-import { Links } from '@/data/nav_data';
+
+const Links = [
+  { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Stack', path: '/stack' },
+  { name: 'Blog', path: '/blog' },
+  { name: 'Academic', path: '/academic' },
+];
 
 const Navbar = () => {
     const [isNavShowing, setIsNavShowing] = useState(false);
