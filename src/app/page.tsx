@@ -69,22 +69,23 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center relative grid-pattern">
-        <div className="max-w-7xl mx-auto px-6 pt-20">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
+      <section className="min-h-screen flex items-center relative grid-pattern py-32">
+        <div className="max-w-7xl mx-auto px-6 w-full">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+            {/* Text Content */}
+            <div className="flex-1 text-center lg:text-left">
               <div className="inline-block px-4 py-2 border-2 border-[#06b6d4] text-[#06b6d4] text-xs font-black uppercase tracking-widest mb-8">
                 Available for work
               </div>
-              <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.85] mb-8">
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.85] mb-8">
                 FULL-STACK
                 <br />
                 <span className="text-stroke">DEVELOPER</span>
               </h1>
-              <p className="text-xl text-white/60 max-w-lg mb-12 leading-relaxed">
-                Full Stack Developer at Carrar Bridge Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django. Clean code, bold design, zero compromises.
+              <p className="text-lg md:text-xl text-white/60 max-w-lg mx-auto lg:mx-0 mb-12 leading-relaxed">
+                Full Stack Developer at Carrar Bridge Nepal. Building scalable web applications with Vue.js, Next.js, Python, and Django.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
                 <a href="#work" className="btn-bold px-8 py-4 text-sm">
                   <span>View Work</span>
                 </a>
@@ -93,22 +94,25 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="relative">
-              <div className="aspect-square bg-[#111] border-2 border-white/20 relative overflow-hidden">
-                <img
-                  src="/swikar.jpg"
-                  alt="Swikar Singh"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black">
-                  <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
-                  <p className="text-white/60 text-sm">Siphal, Kathmandu, Nepal</p>
+            {/* Image */}
+            <div className="flex-1 w-full max-w-md lg:max-w-none">
+              <div className="relative">
+                <div className="aspect-square bg-[#111] border-2 border-white/20 relative overflow-hidden">
+                  <img
+                    src="/swikar.jpg"
+                    alt="Swikar Singh"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black">
+                    <p className="text-[#06b6d4] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
+                    <p className="text-white/60 text-sm">Siphal, Kathmandu, Nepal</p>
+                  </div>
                 </div>
-              </div>
-              {/* Stats */}
-              <div className="absolute -bottom-8 -right-8 bg-white text-black p-6">
-                <p className="text-4xl font-black">2+</p>
-                <p className="text-xs font-bold uppercase">Years Exp</p>
+                {/* Stats */}
+                <div className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 bg-white text-black p-4 md:p-6">
+                  <p className="text-3xl md:text-4xl font-black">2+</p>
+                  <p className="text-xs font-bold uppercase">Years Exp</p>
+                </div>
               </div>
             </div>
           </div>
