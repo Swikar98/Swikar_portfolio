@@ -5,6 +5,16 @@ import ContactForm from '@/components/ContactForm';
 // Projects data with detailed descriptions
 const projects = [
   {
+    id: '0',
+    title: 'Career Awareness Program at Caspian College',
+    description: 'Conducted an interactive awareness session for college students on "How to Start a Job While in College". Engaged with students through Q&A sessions, shared real-world experiences, and provided guidance on building skills, networking, and freelancing opportunities. Interactive student discussions on balancing academics with professional growth.',
+    image: '/Presentation.jpeg',
+    technologies: ['Public Speaking', 'Student Interactions', 'Career Guidance', 'Mentorship'],
+    category: 'Community',
+    featured: true,
+    date: 'December 28, 2026',
+  },
+  {
     id: '1',
     title: 'Job Matchy Platform',
     description: 'A comprehensive job matching platform connecting job seekers with employers across Nepal and Japan. Built a full-stack solution featuring real-time job recommendations, advanced search filters, employer dashboards, applicant tracking system, and multilingual support.',
