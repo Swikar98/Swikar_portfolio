@@ -38,11 +38,11 @@ export default function ProjectsPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#ff3d00]">.</span>
+            SWIKAR<span className="text-[#8b5cf6]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
-            <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-[#ff3d00]">Projects</Link>
+            <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-[#8b5cf6]">Projects</Link>
             <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Blog</Link>
             <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</Link>
           </div>
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
       {/* Header */}
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-4">Portfolio</p>
+          <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Portfolio</p>
           <h1 className="text-5xl md:text-7xl font-black mb-6">
             ALL<br /><span className="text-stroke">PROJECTS</span>
           </h1>
@@ -72,7 +72,7 @@ export default function ProjectsPage() {
                 onClick={() => setFilter(cat)}
                 className={`px-6 py-3 font-bold text-sm uppercase tracking-wider transition-all ${
                   filter === cat
-                    ? 'bg-[#ff3d00] text-black'
+                    ? 'bg-[#8b5cf6] text-black'
                     : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10'
                 }`}
               >
@@ -88,7 +88,7 @@ export default function ProjectsPage() {
         <div className="max-w-7xl mx-auto">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="w-12 h-12 border-4 border-[#ff3d00] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-12 h-12 border-4 border-[#8b5cf6] border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
                   <div className="flex items-start justify-between mb-4">
                     <span className="text-4xl font-black text-white/10">{String(index + 1).padStart(2, '0')}</span>
                     {project.featured && (
-                      <span className="px-3 py-1 bg-[#ff3d00] text-black text-xs font-black uppercase">Featured</span>
+                      <span className="px-3 py-1 bg-[#8b5cf6] text-black text-xs font-black uppercase">Featured</span>
                     )}
                   </div>
 
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
                     </div>
                   )}
 
-                  <h3 className="text-xl font-black mb-2 group-hover:text-[#ff3d00] transition-colors">
+                  <h3 className="text-xl font-black mb-2 group-hover:text-[#8b5cf6] transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-white/50 text-sm mb-4 line-clamp-2">{project.description}</p>
@@ -129,7 +129,7 @@ export default function ProjectsPage() {
                     <div className="flex gap-4">
                       {project.liveUrl && (
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                           className="text-[#ff3d00] text-sm font-bold uppercase hover:underline">
+                           className="text-[#8b5cf6] text-sm font-bold uppercase hover:underline">
                           Live
                         </a>
                       )}
@@ -161,8 +161,8 @@ export default function ProjectsPage() {
             © 2024 Swikar Singh
           </p>
           <div className="flex gap-8">
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
+            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
+            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
           </div>
         </div>
       </footer>

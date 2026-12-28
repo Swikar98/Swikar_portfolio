@@ -57,7 +57,7 @@ export default function Home() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#ff3d00]">.</span>
+            SWIKAR<span className="text-[#8b5cf6]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-12">
             <a href="#work" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Work</a>
@@ -73,7 +73,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 pt-20">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-block px-4 py-2 border-2 border-[#ff3d00] text-[#ff3d00] text-xs font-black uppercase tracking-widest mb-8">
+              <div className="inline-block px-4 py-2 border-2 border-[#8b5cf6] text-[#8b5cf6] text-xs font-black uppercase tracking-widest mb-8">
                 Available for work
               </div>
               <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.85] mb-8">
@@ -101,12 +101,12 @@ export default function Home() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black">
-                  <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
+                  <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm">Swikar Singh</p>
                   <p className="text-white/60 text-sm">Siphal, Kathmandu, Nepal</p>
                 </div>
               </div>
               {/* Stats */}
-              <div className="absolute -bottom-8 -right-8 bg-[#ff3d00] text-black p-6">
+              <div className="absolute -bottom-8 -right-8 bg-[#8b5cf6] text-black p-6">
                 <p className="text-4xl font-black">2+</p>
                 <p className="text-xs font-bold uppercase">Years Exp</p>
               </div>
@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* Marquee */}
-      <div className="py-8 bg-[#ff3d00] overflow-hidden">
+      <div className="py-8 bg-[#8b5cf6] overflow-hidden">
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="text-black font-black text-2xl uppercase tracking-widest mx-8">
@@ -137,7 +137,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-end justify-between mb-16">
             <div>
-              <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-4">Portfolio</p>
+              <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Portfolio</p>
               <h2 className="text-5xl md:text-7xl font-black">SELECTED<br />WORKS</h2>
             </div>
             <p className="text-6xl font-black text-white/10">{String(projects.length).padStart(2, '0')}</p>
@@ -149,7 +149,7 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-6">
                   <span className="text-5xl font-black text-white/10">{String(index + 1).padStart(2, '0')}</span>
                   {project.featured && (
-                    <span className="px-3 py-1 bg-[#ff3d00] text-black text-xs font-black uppercase">Featured</span>
+                    <span className="px-3 py-1 bg-[#8b5cf6] text-black text-xs font-black uppercase">Featured</span>
                   )}
                 </div>
                 {project.image && (
@@ -161,7 +161,7 @@ export default function Home() {
                     />
                   </div>
                 )}
-                <h3 className="text-2xl font-black mb-2 group-hover:text-[#ff3d00] transition-colors">
+                <h3 className="text-2xl font-black mb-2 group-hover:text-[#8b5cf6] transition-colors">
                   {project.title}
                 </h3>
                 <p className="text-white/50 text-sm mb-4 line-clamp-2">{project.description}</p>
@@ -176,7 +176,7 @@ export default function Home() {
                   <span className="text-white/40 text-sm">{project.category}</span>
                   <div className="flex gap-4">
                     {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[#ff3d00] text-sm font-bold uppercase hover:underline">
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[#8b5cf6] text-sm font-bold uppercase hover:underline">
                         Live →
                       </a>
                     )}
@@ -193,7 +193,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-4">About</p>
+              <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">About</p>
               <h2 className="text-5xl md:text-7xl font-black mb-8">
                 I BUILD<br />
                 <span className="text-stroke">THINGS</span>
@@ -204,22 +204,22 @@ export default function Home() {
               <p className="text-white/40 leading-relaxed mb-12">
                 Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.
               </p>
-              <a href="#contact" className="inline-block px-8 py-4 bg-white text-black font-black text-sm uppercase tracking-wider hover:bg-[#ff3d00] transition-colors">
+              <a href="#contact" className="inline-block px-8 py-4 bg-white text-black font-black text-sm uppercase tracking-wider hover:bg-[#8b5cf6] transition-colors">
                 Let&apos;s Talk
               </a>
             </div>
             <div>
-              <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-8">Experience</p>
+              <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-8">Experience</p>
               <div className="space-y-8">
                 {workExperiences.map((exp) => (
-                  <div key={exp.id} className="border-l-2 border-white/20 pl-6 hover:border-[#ff3d00] transition-colors">
+                  <div key={exp.id} className="border-l-2 border-white/20 pl-6 hover:border-[#8b5cf6] transition-colors">
                     <div className="flex items-start justify-between mb-2">
                       <h3 className="text-xl font-black">{exp.position}</h3>
                       {exp.current && (
                         <span className="px-2 py-1 bg-[#00ff88] text-black text-xs font-black">NOW</span>
                       )}
                     </div>
-                    <p className="text-[#ff3d00] font-bold mb-2">{exp.company}</p>
+                    <p className="text-[#8b5cf6] font-bold mb-2">{exp.company}</p>
                     <p className="text-white/40 text-sm">{exp.location}</p>
                   </div>
                 ))}
@@ -233,7 +233,7 @@ export default function Home() {
       <section id="skills" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-4">Expertise</p>
+            <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Expertise</p>
             <h2 className="text-5xl md:text-7xl font-black">SKILLS</h2>
           </div>
 
@@ -242,14 +242,14 @@ export default function Home() {
               <div key={skill.id} className="card-brutal p-6 hover-lift group">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-3xl">{skill.icon}</span>
-                  <span className="text-3xl font-black text-white/10 group-hover:text-[#ff3d00] transition-colors">
+                  <span className="text-3xl font-black text-white/10 group-hover:text-[#8b5cf6] transition-colors">
                     {skill.level}%
                   </span>
                 </div>
                 <h3 className="text-lg font-black mb-2">{skill.name}</h3>
                 <div className="h-1 bg-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-[#ff3d00] transition-all duration-1000"
+                    className="h-full bg-[#8b5cf6] transition-all duration-1000"
                     style={{ width: `${skill.level}%` }}
                   ></div>
                 </div>
@@ -266,7 +266,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 bg-[#ff3d00]">
+      <section id="contact" className="py-32 px-6 bg-[#8b5cf6]">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-black/60 font-black uppercase tracking-widest text-sm mb-4">Get in touch</p>
           <h2 className="text-5xl md:text-8xl font-black text-black mb-8">
@@ -291,8 +291,8 @@ export default function Home() {
             © 2025 Swikar Singh
           </p>
           <div className="flex gap-8">
-            <a href="https://github.com/swikar" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="https://www.linkedin.com/in/swikar-singh-a986a3214/" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
+            <a href="https://github.com/swikar" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
+            <a href="https://www.linkedin.com/in/swikar-singh-a986a3214/" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
           </div>
         </div>
       </footer>

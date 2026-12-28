@@ -44,13 +44,13 @@ export default function AcademicPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#ff3d00]">.</span>
+            SWIKAR<span className="text-[#8b5cf6]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
             <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Projects</Link>
             <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Blog</Link>
-            <Link href="/academic" className="text-sm font-bold uppercase tracking-widest text-[#ff3d00]">Academic</Link>
+            <Link href="/academic" className="text-sm font-bold uppercase tracking-widest text-[#8b5cf6]">Academic</Link>
             <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function AcademicPage() {
       {/* Hero */}
       <section className="pt-32 pb-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-4">Background</p>
+          <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-4">Background</p>
           <h1 className="text-6xl md:text-8xl font-black mb-6">
             ACADEMIC<br />
             <span className="text-stroke">JOURNEY</span>
@@ -72,7 +72,7 @@ export default function AcademicPage() {
 
       {loading ? (
         <div className="text-center py-20">
-          <div className="inline-block w-8 h-8 border-2 border-[#ff3d00] border-t-transparent animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-2 border-[#8b5cf6] border-t-transparent animate-spin"></div>
         </div>
       ) : (
         <>
@@ -109,7 +109,7 @@ export default function AcademicPage() {
                             <h3 className="text-2xl font-black mb-2 group-hover:text-[#00ff88] transition-colors">
                               {edu.degree}
                             </h3>
-                            <p className="text-[#ff3d00] font-bold text-lg">{edu.school}</p>
+                            <p className="text-[#8b5cf6] font-bold text-lg">{edu.school}</p>
                           </div>
                           {edu.current && (
                             <span className="px-3 py-1 bg-[#00ff88] text-black text-xs font-black uppercase">
@@ -136,7 +136,7 @@ export default function AcademicPage() {
             <div className="max-w-7xl mx-auto">
               <div className="flex items-end justify-between mb-12">
                 <div>
-                  <p className="text-[#ff3d00] font-black uppercase tracking-widest text-sm mb-2">Career</p>
+                  <p className="text-[#8b5cf6] font-black uppercase tracking-widest text-sm mb-2">Career</p>
                   <h2 className="text-4xl md:text-5xl font-black">EXPERIENCE</h2>
                 </div>
                 <span className="text-6xl font-black text-white/10">{String(experience.length).padStart(2, '0')}</span>
@@ -150,15 +150,15 @@ export default function AcademicPage() {
                   {experience.map((exp, index) => (
                     <div key={exp.id} className="relative md:pl-20">
                       {/* Timeline Dot */}
-                      <div className="absolute left-6 top-8 w-5 h-5 bg-[#ff3d00] border-4 border-[#111] hidden md:block"></div>
+                      <div className="absolute left-6 top-8 w-5 h-5 bg-[#8b5cf6] border-4 border-[#111] hidden md:block"></div>
 
                       <div className="card-brutal p-8 hover-lift group">
                         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                           <div>
-                            <h3 className="text-2xl font-black mb-2 group-hover:text-[#ff3d00] transition-colors">
+                            <h3 className="text-2xl font-black mb-2 group-hover:text-[#8b5cf6] transition-colors">
                               {exp.position}
                             </h3>
-                            <p className="text-[#ff3d00] font-bold text-lg">{exp.company}</p>
+                            <p className="text-[#8b5cf6] font-bold text-lg">{exp.company}</p>
                             <p className="text-white/40 text-sm">{exp.location}</p>
                           </div>
                           <div className="text-right">
@@ -182,7 +182,7 @@ export default function AcademicPage() {
                             <ul className="space-y-2">
                               {exp.responsibilities.map((resp, i) => (
                                 <li key={i} className="flex items-start gap-3 text-white/60 text-sm">
-                                  <span className="text-[#ff3d00] mt-1">→</span>
+                                  <span className="text-[#8b5cf6] mt-1">→</span>
                                   {resp}
                                 </li>
                               ))}
@@ -214,12 +214,12 @@ export default function AcademicPage() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-6xl font-black mb-6">
             WANT TO<br />
-            <span className="text-[#ff3d00]">COLLABORATE?</span>
+            <span className="text-[#8b5cf6]">COLLABORATE?</span>
           </h2>
           <p className="text-white/50 text-lg mb-12">
             I&apos;m always open to discussing new projects and opportunities.
           </p>
-          <Link href="/#contact" className="inline-block px-12 py-6 bg-[#ff3d00] text-black font-black text-lg uppercase tracking-wider hover:bg-[#00ff88] transition-colors">
+          <Link href="/#contact" className="inline-block px-12 py-6 bg-[#8b5cf6] text-black font-black text-lg uppercase tracking-wider hover:bg-[#00ff88] transition-colors">
             Get In Touch
           </Link>
         </div>
@@ -229,7 +229,7 @@ export default function AcademicPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#ff3d00]">.</span>
+            SWIKAR<span className="text-[#8b5cf6]">.</span>
           </Link>
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
             © 2024 All Rights Reserved

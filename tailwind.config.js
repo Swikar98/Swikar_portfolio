@@ -6,8 +6,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        accent: '#ff3d00',
-        'accent-secondary': '#00ff88',
+        accent: '#8b5cf6',
+        'accent-secondary': '#06b6d4',
         dark: '#0a0a0a',
         'dark-secondary': '#111111',
       },

@@ -32,7 +32,7 @@ export default function TransitionOverlay() {
               left: 0,
               right: 0,
               bottom: 0,
-              background: '#ff3d00',
+              background: '#8b5cf6',
               transformOrigin: 'left',
               zIndex: 9999,
             }}

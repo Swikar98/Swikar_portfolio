@@ -44,7 +44,7 @@ export default function BlogPostPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-white flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#ff3d00] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-[#8b5cf6] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -55,7 +55,7 @@ export default function BlogPostPage() {
         <div className="text-center">
           <h1 className="text-6xl font-black mb-4">404</h1>
           <p className="text-white/60 mb-8">{error || 'Post not found'}</p>
-          <Link href="/blog" className="px-8 py-4 bg-[#ff3d00] text-black font-black uppercase">
+          <Link href="/blog" className="px-8 py-4 bg-[#8b5cf6] text-black font-black uppercase">
             Back to Blog
           </Link>
         </div>
@@ -71,12 +71,12 @@ export default function BlogPostPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#ff3d00]">.</span>
+            SWIKAR<span className="text-[#8b5cf6]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
             <Link href="/projects" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Projects</Link>
-            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#ff3d00]">Blog</Link>
+            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#8b5cf6]">Blog</Link>
             <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function BlogPostPage() {
           <div className="flex items-center gap-2 text-sm mb-8">
             <Link href="/blog" className="text-white/60 hover:text-white transition-colors">Blog</Link>
             <span className="text-white/30">/</span>
-            <span className="text-[#ff3d00]">{post.title}</span>
+            <span className="text-[#8b5cf6]">{post.title}</span>
           </div>
 
           {/* Meta */}
@@ -132,7 +132,7 @@ export default function BlogPostPage() {
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-xl text-white/70 leading-relaxed mb-12 border-l-4 border-[#ff3d00] pl-6">
+            <p className="text-xl text-white/70 leading-relaxed mb-12 border-l-4 border-[#8b5cf6] pl-6">
               {post.excerpt}
             </p>
           )}
@@ -150,7 +150,7 @@ export default function BlogPostPage() {
           {/* Author */}
           <div className="mt-16 pt-8 border-t border-white/10">
             <div className="flex items-center gap-6">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff3d00] to-[#ff6b35] flex items-center justify-center text-2xl font-black text-black">
+              <div className="w-16 h-16 bg-gradient-to-br from-[#8b5cf6] to-[#ff6b35] flex items-center justify-center text-2xl font-black text-black">
                 S
               </div>
               <div>
@@ -164,7 +164,7 @@ export default function BlogPostPage() {
           <div className="mt-16 pt-8 border-t border-white/10 flex justify-between">
             <Link
               href="/blog"
-              className="flex items-center gap-2 text-white/60 hover:text-[#ff3d00] transition-colors font-bold uppercase text-sm"
+              className="flex items-center gap-2 text-white/60 hover:text-[#8b5cf6] transition-colors font-bold uppercase text-sm"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -182,8 +182,8 @@ export default function BlogPostPage() {
             © 2024 Swikar Singh
           </p>
           <div className="flex gap-8">
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
-            <a href="#" className="text-white/40 hover:text-[#ff3d00] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
+            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>
+            <a href="#" className="text-white/40 hover:text-[#8b5cf6] text-sm font-bold uppercase tracking-widest transition-colors">LinkedIn</a>
           </div>
         </div>
       </footer>
