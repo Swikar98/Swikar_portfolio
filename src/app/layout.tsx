@@ -1,7 +1,8 @@
 import './globals.css';
-import TransitionOverlay from '@/components/TransitionOverlay';
+import TransitionOverlay from '@/components/layout/TransitionOverlay';
+import type { Metadata } from 'next';
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL('https://swikarsingh.com.np'),
   title: {
     default: 'Swikar Singh | CTO & Full-Stack Developer',
@@ -44,13 +45,13 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    // Add your verification codes here when available
-    // google: 'your-google-verification-code',
-  },
 };
 
-export default function RootLayout({ children }) {
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className="antialiased">
