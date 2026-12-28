@@ -106,7 +106,7 @@ export default function Home() {
                 </div>
               </div>
               {/* Stats */}
-              <div className="absolute -bottom-8 -right-8 bg-[#06b6d4] text-black p-6">
+              <div className="absolute -bottom-8 -right-8 bg-white text-black p-6">
                 <p className="text-4xl font-black">2+</p>
                 <p className="text-xs font-bold uppercase">Years Exp</p>
               </div>
@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* Marquee */}
-      <div className="py-8 bg-[#06b6d4] overflow-hidden">
+      <div className="py-8 bg-white overflow-hidden">
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="text-black font-black text-2xl uppercase tracking-widest mx-8">
@@ -266,7 +266,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 bg-[#06b6d4]">
+      <section id="contact" className="py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-black/60 font-black uppercase tracking-widest text-sm mb-4">Get in touch</p>
           <h2 className="text-5xl md:text-8xl font-black text-black mb-8">
