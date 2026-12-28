@@ -70,8 +70,8 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-black tracking-tighter font-display">
-            SWIKAR<span className="text-gradient">.</span>
+          <Link href="/" className="flex items-center">
+            <img src="/logo.png" alt="Swikar Singh" className="h-10 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <a href="#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
@@ -453,7 +453,7 @@ export default function Home() {
       <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="text-2xl font-black font-display">SWIKAR<span className="text-gradient">.</span></span>
+            <img src="/logo.png" alt="Swikar" className="h-8 w-auto" />
             <span className="text-white/30 text-sm">© 2025</span>
           </div>
           <div className="flex gap-8">

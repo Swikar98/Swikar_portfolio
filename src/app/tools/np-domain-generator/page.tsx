@@ -92,8 +92,8 @@ Address: ${formData.address || '[Your Address]'}`;
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-black tracking-tighter font-display">
-            SWIKAR<span className="text-gradient">.</span>
+          <Link href="/" className="flex items-center">
+            <img src="/logo.png" alt="Swikar" className="h-10 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-10">
             <Link href="/" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
@@ -306,7 +306,7 @@ Address: ${formData.address || '[Your Address]'}`;
       <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="text-2xl font-black font-display">SWIKAR<span className="text-gradient">.</span></span>
+            <span className="text-2xl font-black font-display"><img src="/logo.png" alt="Swikar" className="h-10 w-auto" /></span>
             <span className="text-white/30 text-sm">© 2025</span>
           </div>
           <Link href="/" className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors">
