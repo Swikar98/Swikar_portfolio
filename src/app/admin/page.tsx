@@ -2,7 +2,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -24,7 +23,7 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/auth/login`, {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -33,7 +32,7 @@ export default function AdminLogin() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || 'Login failed');
+        throw new Error(data.error || 'Login failed');
       }
 
       localStorage.setItem('adminToken', data.token);
@@ -118,12 +117,12 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          {/* Demo Credentials */}
+          {/* Setup Link */}
           <div className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
-            <p className="text-white/50 text-xs text-center">Demo Credentials</p>
-            <p className="text-white/70 text-sm text-center mt-1">
-              <span className="text-purple-400">swikar@admin.com</span> / <span className="text-purple-400">Admin@123</span>
-            </p>
+            <p className="text-white/50 text-xs text-center">First time?</p>
+            <a href="/admin/setup" className="block text-cyan-400 text-sm text-center mt-1 hover:underline">
+              Create Admin Account
+            </a>
           </div>
         </div>
       </div>

@@ -41,6 +41,14 @@ export interface Project {
   created_at?: string;
 }
 
+export interface AdminUser {
+  id?: number;
+  email: string;
+  password: string;
+  name: string;
+  created_at?: string;
+}
+
 // Database functions
 
 // Contact Messages
@@ -109,6 +117,23 @@ export async function createProject(project: Project) {
   return result[0];
 }
 
+// Admin Users
+export async function getAdminByEmail(email: string) {
+  const result = await sql`
+    SELECT * FROM admin_users WHERE email = ${email}
+  `;
+  return result[0];
+}
+
+export async function createAdminUser(user: AdminUser) {
+  const result = await sql`
+    INSERT INTO admin_users (email, password, name)
+    VALUES (${user.email}, ${user.password}, ${user.name})
+    RETURNING id, email, name, created_at
+  `;
+  return result[0];
+}
+
 // Initialize database tables
 export async function initDatabase() {
   await sql`
@@ -148,6 +173,16 @@ export async function initDatabase() {
       featured BOOLEAN DEFAULT false,
       live_url VARCHAR(500),
       github_url VARCHAR(500),
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id SERIAL PRIMARY KEY,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      password VARCHAR(255) NOT NULL,
+      name VARCHAR(255) NOT NULL,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
   `;

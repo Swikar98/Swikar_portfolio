@@ -13,8 +13,10 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
+    "jsonwebtoken": "^9.0.3",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",
@@ -23,6 +25,8 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "eslint": "^9",
