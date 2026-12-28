@@ -248,6 +248,30 @@ export const stackItems: StackItem[] = [
     details: 'RESTful APIs follow architectural principles for building scalable web services.',
     url: 'https://restfulapi.net/',
   },
+  {
+    name: 'shadcn/ui',
+    icon: '🎨',
+    details: 'A collection of beautifully designed, accessible, and customizable React components built with Radix UI and Tailwind CSS.',
+    url: 'https://ui.shadcn.com/',
+  },
+  {
+    name: 'React Hook Form',
+    icon: '📝',
+    details: 'Performant, flexible and extensible forms with easy-to-use validation for React applications.',
+    url: 'https://react-hook-form.com/',
+  },
+  {
+    name: 'Redux',
+    icon: '🔄',
+    details: 'A predictable state container for JavaScript apps, commonly used with React for managing complex application state.',
+    url: 'https://redux.js.org/',
+  },
+  {
+    name: 'Zustand',
+    icon: '🐻',
+    details: 'A small, fast and scalable state management solution for React with a simple API and minimal boilerplate.',
+    url: 'https://zustand-demo.pmnd.rs/',
+  },
 ];
 
 // Hero section data
