@@ -165,9 +165,45 @@ export interface StackItem {
 
 export const stackItems: StackItem[] = [
   {
+    name: 'React 19',
+    icon: '⚛️',
+    details: 'React 19 is the latest version of the popular JavaScript library for building user interfaces with new features like Server Components and improved performance.',
+    url: 'https://react.dev/',
+  },
+  {
+    name: 'React 18',
+    icon: '⚛️',
+    details: 'React 18 introduced concurrent rendering, automatic batching, and new hooks like useTransition and useDeferredValue.',
+    url: 'https://react.dev/',
+  },
+  {
+    name: 'Next.js 16',
+    icon: '⚡',
+    details: 'Next.js 16 is the latest version with App Router, Server Components, and improved performance for building modern web applications.',
+    url: 'https://nextjs.org/',
+  },
+  {
+    name: 'Python 3',
+    icon: '🐍',
+    details: 'Python 3 is a versatile, high-level programming language known for its readability, extensive library ecosystem, and use in web development, data science, and automation.',
+    url: 'https://www.python.org/',
+  },
+  {
+    name: 'Django 4.3',
+    icon: '🎸',
+    details: 'Django 4.3 is a high-level Python web framework with async views, improved ORM, and modern features for rapid development.',
+    url: 'https://www.djangoproject.com/',
+  },
+  {
+    name: 'Django REST Framework',
+    icon: '🔧',
+    details: 'DRF is a powerful toolkit for building Web APIs in Django with serialization, authentication, and viewsets.',
+    url: 'https://www.django-rest-framework.org/',
+  },
+  {
     name: 'Vue.js',
     icon: '💚',
-    details: 'Vue.js is a progressive JavaScript framework for building user interfaces. It features an approachable core library that focuses on the view layer only, with an ecosystem supporting large-scale applications.',
+    details: 'Vue.js is a progressive JavaScript framework for building user interfaces with reactive data binding and component-based architecture.',
     url: 'https://vuejs.org/',
   },
   {
@@ -175,24 +211,6 @@ export const stackItems: StackItem[] = [
     icon: '🌐',
     details: 'Nuxt.js is a powerful framework built on Vue.js, providing server-side rendering, static site generation, and a modular architecture.',
     url: 'https://nuxt.com/',
-  },
-  {
-    name: 'Next.js',
-    icon: '⚡',
-    details: 'Next.js is a powerful framework for building server-side rendered and statically generated web applications.',
-    url: 'https://nextjs.org/',
-  },
-  {
-    name: 'Python',
-    icon: '🐍',
-    details: 'Python is a versatile, high-level programming language known for its readability and extensive library ecosystem.',
-    url: 'https://www.python.org/',
-  },
-  {
-    name: 'Django',
-    icon: '🎸',
-    details: 'Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design.',
-    url: 'https://www.djangoproject.com/',
   },
   {
     name: 'PostgreSQL',
@@ -207,22 +225,16 @@ export const stackItems: StackItem[] = [
     url: 'https://www.mysql.com/',
   },
   {
-    name: 'JavaScript',
-    icon: '🟨',
-    details: 'JavaScript is a versatile programming language that powers both frontend and backend development.',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+    name: 'TypeScript',
+    icon: '🔷',
+    details: 'TypeScript is a strongly typed superset of JavaScript that compiles to plain JavaScript, improving code quality and developer experience.',
+    url: 'https://www.typescriptlang.org/',
   },
   {
     name: 'Tailwind CSS',
     icon: '🌪️',
     details: 'Tailwind CSS is a utility-first CSS framework that enables rapid UI development.',
     url: 'https://tailwindcss.com/',
-  },
-  {
-    name: 'Vuetify',
-    icon: '🎨',
-    details: 'Vuetify is a Vue.js component framework based on Material Design.',
-    url: 'https://vuetifyjs.com/',
   },
   {
     name: 'Git',

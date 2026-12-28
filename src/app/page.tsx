@@ -126,7 +126,7 @@ export default function Home() {
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="text-black font-black text-2xl uppercase tracking-widest mx-8">
-              Vue.js • Nuxt.js • Next.js • Python • Django • PostgreSQL • Tailwind •
+              React 19 • Next.js 16 • Python 3 • Django 4.3 • DRF • Vue.js • PostgreSQL •
             </span>
           ))}
         </div>
