@@ -1,43 +1,110 @@
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[9999] bg-[#050505] flex items-center justify-center overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-cyan-400/5"></div>
-
-      {/* Animated circles */}
-      <div className="absolute w-[400px] h-[400px] rounded-full border border-cyan-500/10 animate-ping" style={{ animationDuration: '3s' }}></div>
-      <div className="absolute w-[300px] h-[300px] rounded-full border border-cyan-500/20 animate-ping" style={{ animationDuration: '2s' }}></div>
-
-      {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center gap-8">
-        {/* Profile Image with glow */}
-        <div className="relative">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-500 blur-2xl opacity-30 animate-pulse"></div>
-          <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-            <img
-              src="/swikar.jpg"
-              alt="Swikar Singh"
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-          </div>
-          {/* Rotating ring */}
-          <div className="absolute inset-[-8px] rounded-full border-2 border-transparent border-t-cyan-400 animate-spin" style={{ animationDuration: '2s' }}></div>
+    <div
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 9999,
+        backgroundColor: '#050505',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        gap: '24px',
+      }}
+    >
+      {/* Profile Image */}
+      <div style={{ position: 'relative' }}>
+        <div
+          style={{
+            width: '120px',
+            height: '120px',
+            borderRadius: '50%',
+            overflow: 'hidden',
+            border: '3px solid rgba(6, 182, 212, 0.5)',
+            boxShadow: '0 0 40px rgba(6, 182, 212, 0.4)',
+          }}
+        >
+          <img
+            src="/swikar.jpg"
+            alt="Swikar Singh"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+          />
         </div>
-
-        {/* Logo */}
-        <img
-          src="/logo.png"
-          alt="Swikar Singh"
-          className="h-8 sm:h-10 w-auto"
-          loading="eager"
+        {/* Spinning ring */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '-10px',
+            left: '-10px',
+            right: '-10px',
+            bottom: '-10px',
+            borderRadius: '50%',
+            border: '3px solid transparent',
+            borderTopColor: '#06b6d4',
+            animation: 'spin 1s linear infinite',
+          }}
         />
-
-        {/* Loading bar */}
-        <div className="w-48 h-1 bg-white/10 rounded-full overflow-hidden">
-          <div className="h-full w-full bg-gradient-to-r from-cyan-400 via-cyan-500 to-cyan-400 rounded-full animate-shimmer"></div>
-        </div>
       </div>
+
+      {/* Logo */}
+      <img
+        src="/logo.png"
+        alt="Logo"
+        style={{
+          height: '40px',
+          width: 'auto',
+        }}
+      />
+
+      {/* Loading dots */}
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <div
+          style={{
+            width: '10px',
+            height: '10px',
+            borderRadius: '50%',
+            backgroundColor: '#06b6d4',
+            animation: 'pulse 1s ease-in-out infinite',
+          }}
+        />
+        <div
+          style={{
+            width: '10px',
+            height: '10px',
+            borderRadius: '50%',
+            backgroundColor: '#06b6d4',
+            animation: 'pulse 1s ease-in-out 0.2s infinite',
+          }}
+        />
+        <div
+          style={{
+            width: '10px',
+            height: '10px',
+            borderRadius: '50%',
+            backgroundColor: '#06b6d4',
+            animation: 'pulse 1s ease-in-out 0.4s infinite',
+          }}
+        />
+      </div>
+
+      <style jsx>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+          0%, 100% { opacity: 0.3; transform: scale(0.8); }
+          50% { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
     </div>
   );
 }
