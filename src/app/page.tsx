@@ -178,8 +178,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Tech Marquee */}
-      <div className="py-6 bg-[#0a0a0a] border-y border-white/5 overflow-hidden">
+      {/* Tech Marquee - Hidden on mobile */}
+      <div className="hidden sm:block py-6 bg-[#0a0a0a] border-y border-white/5 overflow-hidden">
         <div className="animate-marquee whitespace-nowrap flex">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="text-white/20 font-bold text-lg uppercase tracking-widest mx-8 flex items-center gap-8">
