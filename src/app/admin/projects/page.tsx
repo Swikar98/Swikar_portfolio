@@ -28,7 +28,6 @@ export default function ProjectsPage() {
       const data = await res.json();
       setProjects(data.projects || []);
     } catch (error) {
-      console.error('Error fetching projects:', error);
     } finally {
       setLoading(false);
     }
@@ -64,7 +63,6 @@ export default function ProjectsPage() {
         closeModal();
       }
     } catch (error) {
-      console.error('Error saving project:', error);
     }
   };
 
@@ -81,7 +79,6 @@ export default function ProjectsPage() {
         fetchProjects();
       }
     } catch (error) {
-      console.error('Error deleting project:', error);
     }
   };
 

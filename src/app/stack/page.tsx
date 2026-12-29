@@ -20,7 +20,6 @@ export default function StackPage() {
       setSkills(data.skills || []);
       setGrouped(data.grouped || {});
     } catch (error) {
-      console.error('Error:', error);
     } finally {
       setLoading(false);
     }

@@ -23,7 +23,6 @@ export default function MessagesPage() {
         setMessages(data.messages || []);
       }
     } catch (error) {
-      console.error('Error fetching messages:', error);
     } finally {
       setLoading(false);
     }
@@ -42,7 +41,6 @@ export default function MessagesPage() {
         fetchMessages();
       }
     } catch (error) {
-      console.error('Error marking as read:', error);
     }
   };
 
@@ -62,7 +60,6 @@ export default function MessagesPage() {
         }
       }
     } catch (error) {
-      console.error('Error deleting message:', error);
     }
   };
 

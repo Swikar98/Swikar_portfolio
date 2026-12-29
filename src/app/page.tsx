@@ -18,7 +18,6 @@ export default async function Home() {
   try {
     projects = await getProjects();
   } catch (error) {
-    console.error('Error fetching projects:', error);
     // Fallback to empty array if database not available
   }
 

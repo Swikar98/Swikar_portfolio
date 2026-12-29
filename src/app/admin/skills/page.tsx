@@ -26,7 +26,6 @@ export default function SkillsPage() {
       setSkills(data.skills || []);
       setGrouped(data.grouped || {});
     } catch (error) {
-      console.error('Error fetching skills:', error);
     } finally {
       setLoading(false);
     }
@@ -57,7 +56,6 @@ export default function SkillsPage() {
         closeModal();
       }
     } catch (error) {
-      console.error('Error saving skill:', error);
     }
   };
 
@@ -74,7 +72,6 @@ export default function SkillsPage() {
         fetchSkills();
       }
     } catch (error) {
-      console.error('Error deleting skill:', error);
     }
   };
 

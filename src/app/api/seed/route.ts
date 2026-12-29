@@ -32,7 +32,6 @@ export async function GET() {
       message: 'Database seeded successfully with projects and blog posts'
     });
   } catch (error) {
-    console.error('Seed error:', error);
     return NextResponse.json(
       { error: 'Failed to seed database', details: String(error) },
       { status: 500 }

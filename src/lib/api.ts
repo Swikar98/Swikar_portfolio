@@ -13,7 +13,6 @@ async function fetchAPI<T>(endpoint: string): Promise<T | null> {
     if (!res.ok) return null;
     return res.json();
   } catch (error) {
-    console.error(`Error fetching ${endpoint}:`, error);
     return null;
   }
 }

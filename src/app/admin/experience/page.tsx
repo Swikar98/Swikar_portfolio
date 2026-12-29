@@ -29,7 +29,6 @@ export default function ExperiencePage() {
       const data = await res.json();
       setExperiences(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error('Error fetching experiences:', error);
     } finally {
       setLoading(false);
     }
@@ -67,7 +66,6 @@ export default function ExperiencePage() {
         closeModal();
       }
     } catch (error) {
-      console.error('Error saving experience:', error);
     }
   };
 
@@ -84,7 +82,6 @@ export default function ExperiencePage() {
         fetchExperiences();
       }
     } catch (error) {
-      console.error('Error deleting experience:', error);
     }
   };
 

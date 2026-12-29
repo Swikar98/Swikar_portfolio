@@ -61,7 +61,6 @@ export default function AdminDashboard() {
       setRecentProjects(projects.slice(0, 4));
       setRecentMessages(messages.slice(0, 5));
     } catch (error) {
-      console.error('Error fetching data:', error);
     } finally {
       setLoading(false);
     }

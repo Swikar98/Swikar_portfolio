@@ -24,7 +24,6 @@ export default function AcademicPage() {
       setEducation(Array.isArray(eduData) ? eduData : []);
       setExperience(Array.isArray(expData) ? expData : []);
     } catch (error) {
-      console.error('Error:', error);
     } finally {
       setLoading(false);
     }

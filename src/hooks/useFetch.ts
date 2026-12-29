@@ -26,7 +26,6 @@ export function useFetch<T>(endpoint: string): UseFetchReturn<T> {
       setData(result);
     } catch (err: any) {
       setError(err.message);
-      console.error(`Error fetching ${endpoint}:`, err);
     } finally {
       setLoading(false);
     }

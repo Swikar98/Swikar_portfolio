@@ -17,7 +17,6 @@ export default function ProjectsPage() {
       const data = await res.json();
       setProjects(data.projects || []);
     } catch (error) {
-      console.error('Error:', error);
     } finally {
       setLoading(false);
     }

@@ -58,13 +58,11 @@ export async function POST(request: Request) {
     });
 
     if (!response.ok) {
-      console.error('Mailtrap error:', await response.text());
       return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
     }
 
     return NextResponse.json({ message: 'If the email exists, a reset link has been sent.' });
   } catch (error) {
-    console.error('Forgot password error:', error);
     return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
   }
 }

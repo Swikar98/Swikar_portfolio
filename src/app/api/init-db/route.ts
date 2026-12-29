@@ -77,7 +77,6 @@ export async function GET() {
       tables: ['projects', 'blog_posts', 'contact_messages', 'admin_users', 'password_reset_tokens']
     });
   } catch (error) {
-    console.error('Init DB error:', error);
     return NextResponse.json(
       { error: 'Failed to initialize database', details: String(error) },
       { status: 500 }

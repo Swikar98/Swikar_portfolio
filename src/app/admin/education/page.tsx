@@ -27,7 +27,6 @@ export default function EducationPage() {
       const data = await res.json();
       setEducation(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error('Error fetching education:', error);
     } finally {
       setLoading(false);
     }
@@ -63,7 +62,6 @@ export default function EducationPage() {
         closeModal();
       }
     } catch (error) {
-      console.error('Error saving education:', error);
     }
   };
 
@@ -80,7 +78,6 @@ export default function EducationPage() {
         fetchEducation();
       }
     } catch (error) {
-      console.error('Error deleting education:', error);
     }
   };
 

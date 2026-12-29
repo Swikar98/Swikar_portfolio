@@ -17,7 +17,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, data: result });
   } catch (error) {
-    console.error('Error saving contact message:', error);
     return NextResponse.json(
       { error: 'Failed to save message' },
       { status: 500 }

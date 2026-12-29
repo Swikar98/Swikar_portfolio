@@ -29,7 +29,6 @@ export default function BlogPage() {
       const data = await res.json();
       setPosts(data.posts || []);
     } catch (error) {
-      console.error('Error fetching posts:', error);
     } finally {
       setLoading(false);
     }
@@ -65,7 +64,6 @@ export default function BlogPage() {
         closeModal();
       }
     } catch (error) {
-      console.error('Error saving post:', error);
     }
   };
 
@@ -82,7 +80,6 @@ export default function BlogPage() {
         fetchPosts();
       }
     } catch (error) {
-      console.error('Error deleting post:', error);
     }
   };
 

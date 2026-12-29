@@ -6,7 +6,6 @@ export async function GET() {
     const posts = await getBlogPosts(true);
     return NextResponse.json({ posts });
   } catch (error) {
-    console.error('Error fetching blog posts:', error);
     return NextResponse.json(
       { error: 'Failed to fetch blog posts' },
       { status: 500 }
