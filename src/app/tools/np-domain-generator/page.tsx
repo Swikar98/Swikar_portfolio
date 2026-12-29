@@ -154,11 +154,12 @@ Address: ${formData.address || '[Your Address]'}`;
                     name="purpose"
                     value={formData.purpose}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-500 transition-all"
+                    className="w-full px-4 py-3 bg-[#0a0a0a] border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-500 transition-all appearance-none cursor-pointer"
+                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' }}
                   >
-                    <option value="Personal">Personal</option>
-                    <option value="Company">Company / Business</option>
-                    <option value="Organization">Organization (NGO/Non-profit)</option>
+                    <option value="Personal" className="bg-[#0a0a0a] text-white">Personal</option>
+                    <option value="Company" className="bg-[#0a0a0a] text-white">Company / Business</option>
+                    <option value="Organization" className="bg-[#0a0a0a] text-white">Organization (NGO/Non-profit)</option>
                   </select>
                 </div>
 
