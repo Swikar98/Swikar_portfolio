@@ -127,11 +127,11 @@ export default async function Home() {
 
             {/* Profile Image Card */}
             <div className="col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-4 sm:p-6 relative group">
-              <div className="relative h-full min-h-[300px] sm:min-h-[400px] lg:min-h-0 rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/5] sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[400px] rounded-2xl overflow-hidden">
                 <img
                   src="/swikar.jpg"
                   alt="Swikar Singh"
-                  className="w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 right-6">
