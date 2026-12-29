@@ -53,7 +53,20 @@ export async function GET() {
       CREATE TABLE IF NOT EXISTS admin_users (
         id SERIAL PRIMARY KEY,
         email VARCHAR(255) UNIQUE NOT NULL,
+        name VARCHAR(255),
         password_hash VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
+
+    // Create password_reset_tokens table
+    await sql`
+      CREATE TABLE IF NOT EXISTS password_reset_tokens (
+        id SERIAL PRIMARY KEY,
+        email VARCHAR(255) NOT NULL,
+        token VARCHAR(255) UNIQUE NOT NULL,
+        expires_at TIMESTAMP NOT NULL,
+        used BOOLEAN DEFAULT false,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `;
@@ -61,7 +74,7 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       message: 'All database tables created successfully',
-      tables: ['projects', 'blog_posts', 'contact_messages', 'admin_users']
+      tables: ['projects', 'blog_posts', 'contact_messages', 'admin_users', 'password_reset_tokens']
     });
   } catch (error) {
     console.error('Init DB error:', error);
