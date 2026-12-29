@@ -3,7 +3,7 @@ import { stackItems, workExperiences, socialMediaLinks } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
 import MobileNav from '@/components/MobileNav';
 import { getProjects } from '@/lib/db';
-import { ChevronDown, FileText, Code, ArrowRight, ExternalLink, Mail, MapPin, Calendar, ArrowDown, Github, Linkedin, MessageCircle } from 'lucide-react';
+import { ChevronDown, FileText, ExternalLink, Mail, ArrowDown, MessageCircle } from 'lucide-react';
 
 // Skills from static data
 const skills = stackItems.slice(0, 8).map((item, index) => ({
