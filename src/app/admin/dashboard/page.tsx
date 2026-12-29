@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+import { API_URL } from '@/lib/siteConfig';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({

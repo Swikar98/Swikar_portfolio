@@ -2,8 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+import { API_URL } from '@/lib/siteConfig';
 
 const menuItems = [
   { name: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
