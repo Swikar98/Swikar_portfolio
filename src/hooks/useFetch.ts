@@ -3,10 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { API_URL } from '@/lib/siteConfig';
 
-interface UseFetchOptions {
-  immediate?: boolean;
-}
-
 interface UseFetchReturn<T> {
   data: T | null;
   loading: boolean;
@@ -14,11 +10,8 @@ interface UseFetchReturn<T> {
   refetch: () => Promise<void>;
 }
 
-// Generic fetch hook
-export function useFetch<T>(
-  endpoint: string,
-  options: UseFetchOptions = { immediate: true }
-): UseFetchReturn<T> {
+// Generic fetch hook for client-side
+export function useFetch<T>(endpoint: string): UseFetchReturn<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,10 +33,8 @@ export function useFetch<T>(
   }, [endpoint]);
 
   useEffect(() => {
-    if (options.immediate) {
-      fetchData();
-    }
-  }, [fetchData, options.immediate]);
+    fetchData();
+  }, [fetchData]);
 
   return { data, loading, error, refetch: fetchData };
 }
@@ -66,7 +57,6 @@ export function useSkills() {
       setGrouped(data.grouped || {});
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching skills:', err);
     } finally {
       setLoading(false);
     }
@@ -92,10 +82,9 @@ export function useProjects() {
       const res = await fetch(`${API_URL}/projects`);
       if (!res.ok) throw new Error('Failed to fetch projects');
       const data = await res.json();
-      setProjects(data.projects || data || []);
+      setProjects(Array.isArray(data) ? data : data.projects || []);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching projects:', err);
     } finally {
       setLoading(false);
     }
@@ -121,10 +110,9 @@ export function useBlogPosts() {
       const res = await fetch(`${API_URL}/blog`);
       if (!res.ok) throw new Error('Failed to fetch posts');
       const data = await res.json();
-      setPosts(data.posts || data || []);
+      setPosts(Array.isArray(data) ? data : data.posts || []);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching posts:', err);
     } finally {
       setLoading(false);
     }
@@ -154,7 +142,6 @@ export function useBlogPost(slug: string) {
       setPost(data);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching post:', err);
     } finally {
       setLoading(false);
     }
@@ -180,10 +167,9 @@ export function useEducation() {
       const res = await fetch(`${API_URL}/education`);
       if (!res.ok) throw new Error('Failed to fetch education');
       const data = await res.json();
-      setEducation(data.education || data || []);
+      setEducation(Array.isArray(data) ? data : data.education || []);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching education:', err);
     } finally {
       setLoading(false);
     }
@@ -209,10 +195,9 @@ export function useExperience() {
       const res = await fetch(`${API_URL}/experience`);
       if (!res.ok) throw new Error('Failed to fetch experience');
       const data = await res.json();
-      setExperiences(data.experiences || data || []);
+      setExperiences(Array.isArray(data) ? data : data.experiences || []);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching experience:', err);
     } finally {
       setLoading(false);
     }
@@ -238,10 +223,9 @@ export function useMessages() {
       const res = await fetch(`${API_URL}/contact`);
       if (!res.ok) throw new Error('Failed to fetch messages');
       const data = await res.json();
-      setMessages(data.messages || data || []);
+      setMessages(Array.isArray(data) ? data : data.messages || []);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching messages:', err);
     } finally {
       setLoading(false);
     }
@@ -277,7 +261,6 @@ export function useDashboardStats() {
       setStats(data);
     } catch (err: any) {
       setError(err.message);
-      console.error('Error fetching stats:', err);
     } finally {
       setLoading(false);
     }
