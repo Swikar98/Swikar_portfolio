@@ -12,6 +12,16 @@ export const metadata: Metadata = {
   keywords: ['Swikar Singh', 'Full-Stack Developer', 'Vue.js', 'Nuxt.js', 'Next.js', 'Python', 'Django', 'PostgreSQL', 'React', 'Web Developer', 'Kathmandu', 'Nepal', 'Carrar Bridge Nepal', 'Job Matchy', 'Career Mentor', 'Tech Speaker', 'Caspian College', 'Student Mentorship'],
   authors: [{ name: 'Swikar Singh' }],
   creator: 'Swikar Singh',
+  icons: {
+    icon: [
+      { url: '/logo.png', sizes: '32x32', type: 'image/png' },
+      { url: '/logo.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/logo.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/logo.png',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
