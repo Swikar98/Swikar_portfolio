@@ -64,6 +64,22 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Preconnect to external resources */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+        {/* Preload critical assets */}
+        <link rel="preload" href="/logo.png" as="image" />
+        <link rel="preload" href="/swikar.jpg" as="image" />
+
+        {/* DNS prefetch */}
+        <link rel="dns-prefetch" href="https://api.whatsapp.com" />
+
+        {/* Theme color for mobile browsers */}
+        <meta name="theme-color" content="#050505" />
+        <meta name="msapplication-TileColor" content="#050505" />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
         <TransitionOverlay />
         {children}
