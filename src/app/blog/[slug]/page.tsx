@@ -2,7 +2,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { API_URL } from '@/lib/siteConfig';
 
 export default function BlogPostPage() {
   const params = useParams();
@@ -18,7 +17,7 @@ export default function BlogPostPage() {
 
   const fetchPost = async () => {
     try {
-      const res = await fetch(`${API_URL}/blog/${params.slug}`);
+      const res = await fetch(`/api/blog/${params.slug}`);
       if (res.ok) {
         const data = await res.json();
         setPost(data);
