@@ -266,15 +266,26 @@ Address: ${formData.address || '[Your Address]'}`;
                   To confirm availability, please check with the official registrar. We&apos;ve pre-filled this domain in the form below.
                 </p>
 
-                <a
-                  href={`https://register.com.np/whois?domain=${searchResult.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-lg text-sm font-medium hover:bg-cyan-500/30 transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  Check on register.com.np
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={`https://register.com.np/whois?domain=${searchResult.domain}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-lg text-sm font-medium hover:bg-cyan-500/30 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Check Availability
+                  </a>
+                  <a
+                    href="https://register.com.np"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm font-medium hover:bg-green-500/30 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Register Free Domain
+                  </a>
+                </div>
 
                 {/* Suggestions */}
                 <div className="mt-5 pt-5 border-t border-white/10">
@@ -483,8 +494,29 @@ Address: ${formData.address || '[Your Address]'}`;
             </div>
           </div>
 
+          {/* Free Domain Banner */}
+          <div className="mt-12 bento-card p-6 sm:p-8 bg-gradient-to-r from-green-500/10 to-cyan-500/10 border-green-500/30">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Get Your Free .NP Domain</h3>
+                <p className="text-white/60 text-sm">
+                  .np domains are FREE for Nepali citizens. Register your personal or business domain today!
+                </p>
+              </div>
+              <a
+                href="https://register.com.np"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all flex items-center gap-2"
+              >
+                <ExternalLink className="w-5 h-5" />
+                Register Now - Free
+              </a>
+            </div>
+          </div>
+
           {/* Info Section */}
-          <div className="mt-12 bento-card p-6 sm:p-8">
+          <div className="mt-6 bento-card p-6 sm:p-8">
             <h3 className="text-lg font-bold mb-4">About .NP Domain Registration</h3>
             <div className="grid md:grid-cols-3 gap-6 text-sm text-white/60">
               <div>
