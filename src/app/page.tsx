@@ -32,10 +32,19 @@ export default async function Home() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Swikar Singh" className="h-10 w-auto" />
+            <img src="/logo.png" alt="Swikar Singh" className="h-8 sm:h-10 w-auto" />
           </Link>
+
+          {/* Mobile Menu */}
+          <div className="flex md:hidden items-center gap-4">
+            <a href="#contact" className="btn-creative text-xs py-2 px-4">
+              Contact
+            </a>
+          </div>
+
+          {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
             <a href="#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors relative group">
               Work
@@ -73,13 +82,13 @@ export default async function Home() {
       </nav>
 
       {/* Hero Section - Bento Style */}
-      <section className="min-h-screen pt-32 pb-20 px-6 mesh-gradient relative">
+      <section className="min-h-screen pt-24 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 mesh-gradient relative">
         <div className="max-w-7xl mx-auto">
           {/* Main Bento Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Hero Card */}
-            <div className="col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative overflow-hidden">
+            <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative overflow-hidden">
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
@@ -105,14 +114,14 @@ export default async function Home() {
                 </div>
 
                 {/* Social Links */}
-                <div className="flex gap-6 mt-10">
+                <div className="flex flex-wrap gap-4 sm:gap-6 mt-8 sm:mt-10">
                   {socialMediaLinks.slice(0, 4).map((link) => (
                     <a
                       key={link.name}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors"
+                      className="text-white/40 hover:text-cyan-400 text-xs sm:text-sm font-medium transition-colors"
                     >
                       {link.name}
                     </a>
@@ -126,7 +135,7 @@ export default async function Home() {
             </div>
 
             {/* Profile Image Card */}
-            <div className="col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-4 sm:p-6 relative group">
+            <div className="order-1 sm:order-2 col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-4 sm:p-6 relative group">
               <div className="relative aspect-[4/5] sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[400px] rounded-2xl overflow-hidden">
                 <img
                   src="/swikar.jpg"
@@ -142,17 +151,17 @@ export default async function Home() {
             </div>
 
             {/* Stats Cards */}
-            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
               <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">2+</span>
               <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Years Experience</span>
             </div>
 
-            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
               <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">10+</span>
               <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Projects Completed</span>
             </div>
 
-            <div className="col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
+            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
               <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">5+</span>
               <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Companies Worked</span>
             </div>
@@ -182,34 +191,34 @@ export default async function Home() {
       </div>
 
       {/* Projects Section */}
-      <section id="work" className="py-32 px-6 relative">
+      <section id="work" className="py-16 sm:py-32 px-4 sm:px-6 relative">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-20">
             <div>
               <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Portfolio</span>
-              <h2 className="text-5xl md:text-7xl font-black mt-4 font-display">
+              <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mt-4 font-display">
                 Selected
                 <br />
                 <span className="text-gradient">Works</span>
               </h2>
             </div>
-            <p className="text-white/40 max-w-md text-lg">
+            <p className="text-white/40 max-w-md text-base sm:text-lg">
               A collection of projects that showcase my expertise in full-stack development.
             </p>
           </div>
 
           {/* Projects Bento Grid */}
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
             {projects.length > 0 ? (
               projects.map((project: any, index: number) => (
                 <div
                   key={project.id}
-                  className={`bento-card p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
+                  className={`bento-card p-4 sm:p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
                 >
-                  <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-8' : ''}`}>
+                  <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-6 sm:gap-8' : ''}`}>
                     {project.image && index === 0 && (
-                      <div className="aspect-video rounded-xl overflow-hidden bg-[#111]">
+                      <div className="aspect-video rounded-xl overflow-hidden bg-[#111] mb-4 md:mb-0">
                         <img
                           src={project.image}
                           alt={project.title}
@@ -218,40 +227,40 @@ export default async function Home() {
                       </div>
                     )}
                     <div className="flex flex-col justify-center">
-                      <div className="flex items-center gap-4 mb-4">
-                        <span className="text-5xl font-black number-outline font-display">
+                      <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                        <span className="text-3xl sm:text-5xl font-black number-outline font-display">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {project.featured && (
-                          <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">
+                          <span className="px-2 sm:px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold uppercase">
                             Featured
                           </span>
                         )}
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-black mb-4 group-hover:text-cyan-400 transition-colors font-display">
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black mb-3 sm:mb-4 group-hover:text-cyan-400 transition-colors font-display">
                         {project.title}
                       </h3>
-                      <p className="text-white/50 leading-relaxed mb-6">
+                      <p className="text-white/50 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
                         {project.description}
                       </p>
-                      <div className="flex flex-wrap gap-2 mb-6">
+                      <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
                         {project.technologies?.map((tech: string, i: number) => (
                           <span
                             key={i}
-                            className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/70"
+                            className="px-3 sm:px-4 py-1 sm:py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white/70"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
-                      <div className="flex items-center gap-6 pt-4 border-t border-white/5">
-                        <span className="text-white/30 text-sm">{project.category}</span>
+                      <div className="flex items-center gap-4 sm:gap-6 pt-4 border-t border-white/5">
+                        <span className="text-white/30 text-xs sm:text-sm">{project.category}</span>
                         {project.live_url && (
                           <a
                             href={project.live_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-cyan-400 text-sm font-bold hover:underline flex items-center gap-2"
+                            className="text-cyan-400 text-xs sm:text-sm font-bold hover:underline flex items-center gap-2"
                           >
                             View Live
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -265,7 +274,7 @@ export default async function Home() {
                 </div>
               ))
             ) : (
-              <div className="md:col-span-2 text-center py-20">
+              <div className="md:col-span-2 text-center py-12 sm:py-20">
                 <p className="text-white/50">No projects found. <a href="/api/seed" className="text-cyan-400 hover:underline">Seed database</a></p>
               </div>
             )}
@@ -274,23 +283,23 @@ export default async function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-32 px-6 bg-[#0a0a0a] relative">
+      <section id="about" className="py-16 sm:py-32 px-4 sm:px-6 bg-[#0a0a0a] relative">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center">
             {/* Left Content */}
             <div>
               <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">About Me</span>
-              <h2 className="text-5xl md:text-7xl font-black mt-4 mb-8 font-display">
+              <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mt-4 mb-6 sm:mb-8 font-display">
                 I Build
                 <br />
                 <span className="text-stroke">Digital</span>
                 <br />
                 <span className="text-gradient">Products</span>
               </h2>
-              <p className="text-xl text-white/50 leading-relaxed mb-6">
+              <p className="text-base sm:text-xl text-white/50 leading-relaxed mb-4 sm:mb-6">
                 Full Stack Developer at Carrar Bridge Nepal, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
               </p>
-              <p className="text-white/30 leading-relaxed mb-10">
+              <p className="text-sm sm:text-base text-white/30 leading-relaxed mb-8 sm:mb-10">
                 Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.
               </p>
               <a href="#contact" className="btn-solid rounded-full inline-block">
@@ -331,24 +340,24 @@ export default async function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-32 px-6 relative mesh-gradient">
+      <section id="skills" className="py-16 sm:py-32 px-4 sm:px-6 relative mesh-gradient">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
+          <div className="text-center mb-10 sm:mb-20">
             <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Expertise</span>
-            <h2 className="text-5xl md:text-7xl font-black mt-4 font-display">
+            <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mt-4 font-display">
               Tech <span className="text-gradient">Stack</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {skills.map((skill, index) => (
               <div
                 key={skill.id}
-                className="bento-card p-6 group text-center"
+                className="bento-card p-4 sm:p-6 group text-center"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
-                <span className="text-4xl mb-4 block">{skill.icon}</span>
-                <h3 className="font-bold text-lg mb-3 group-hover:text-cyan-400 transition-colors">
+                <span className="text-3xl sm:text-4xl mb-3 sm:mb-4 block">{skill.icon}</span>
+                <h3 className="font-bold text-sm sm:text-lg mb-2 sm:mb-3 group-hover:text-cyan-400 transition-colors">
                   {skill.name}
                 </h3>
                 <div className="h-1 bg-white/10 rounded-full overflow-hidden">
@@ -357,12 +366,12 @@ export default async function Home() {
                     style={{ width: `${skill.level}%` }}
                   ></div>
                 </div>
-                <span className="text-white/30 text-sm mt-2 block">{skill.level}%</span>
+                <span className="text-white/30 text-xs sm:text-sm mt-2 block">{skill.level}%</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-12 text-center">
             <Link href="/stack" className="btn-creative rounded-full inline-block">
               View All Skills
             </Link>
@@ -371,18 +380,18 @@ export default async function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 relative overflow-hidden">
+      <section id="contact" className="py-16 sm:py-32 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute inset-0 mesh-gradient opacity-50"></div>
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
             {/* Left Side - Info */}
             <div className="text-center lg:text-left">
               <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Get In Touch</span>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mt-4 mb-6 font-display">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mt-4 mb-4 sm:mb-6 font-display">
                 <span className="block">Let&apos;s Create</span>
                 <span className="block text-gradient">Together</span>
               </h2>
-              <p className="text-lg text-white/50 mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg text-white/50 mb-6 sm:mb-8 leading-relaxed">
                 Have a project in mind? I&apos;d love to hear about it. Fill out the form and let&apos;s build something amazing.
               </p>
 
@@ -419,20 +428,20 @@ export default async function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="py-8 sm:py-12 px-4 sm:px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Swikar" className="h-8 w-auto" />
-            <span className="text-white/30 text-sm">© 2025</span>
+            <img src="/logo.png" alt="Swikar" className="h-6 sm:h-8 w-auto" />
+            <span className="text-white/30 text-xs sm:text-sm">© 2025</span>
           </div>
-          <div className="flex gap-8">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
             {socialMediaLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors"
+                className="text-white/40 hover:text-cyan-400 text-xs sm:text-sm font-medium transition-colors"
               >
                 {link.name}
               </a>
@@ -446,7 +455,7 @@ export default async function Home() {
         href="https://api.whatsapp.com/send/?phone=9779815266383&text&type=phone_number&app_absent=0"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all duration-300"
+        className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all duration-300"
         aria-label="Chat on WhatsApp"
       >
         <svg
