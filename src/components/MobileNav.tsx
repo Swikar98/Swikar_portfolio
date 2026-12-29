@@ -36,6 +36,13 @@ export default function MobileNav() {
             >
               Work
             </a>
+            <Link
+              href="/projects"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-bold text-white/70 hover:text-cyan-400 transition-colors"
+            >
+              Projects
+            </Link>
             <a
               href="#about"
               onClick={() => setIsOpen(false)}
