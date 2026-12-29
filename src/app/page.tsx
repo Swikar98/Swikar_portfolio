@@ -85,27 +85,27 @@ export default async function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Hero Card */}
-            <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-5 sm:p-8 md:p-12 relative overflow-hidden">
+            <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative">
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-5 sm:mb-8">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4 sm:mb-8">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
                   <span className="text-cyan-400 text-xs sm:text-sm font-medium">Available for work</span>
                 </div>
 
-                <h1 className="font-black leading-tight mb-4 sm:mb-6 font-display">
-                  <span className="block text-3xl sm:text-5xl md:text-5xl lg:text-6xl">FULL-STACK</span>
-                  <span className="block text-3xl sm:text-5xl md:text-5xl lg:text-6xl text-gradient">DEVELOPER</span>
+                <h1 className="font-black leading-tight mb-3 sm:mb-6 font-display">
+                  <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">FULL-STACK</span>
+                  <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-gradient">DEVELOPER</span>
                 </h1>
 
-                <p className="text-sm sm:text-lg text-white/50 max-w-md mb-6 sm:mb-10 leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-white/50 max-w-md mb-5 sm:mb-10 leading-relaxed">
                   Building scalable web applications with Vue.js, Next.js, Python, and Django. Currently at Carrar Bridge Nepal.
                 </p>
 
                 <div className="flex flex-wrap gap-3 sm:gap-4">
-                  <a href="#work" className="btn-solid rounded-full text-sm sm:text-base">
+                  <a href="#work" className="btn-solid rounded-full text-xs sm:text-sm py-3 px-5 sm:py-4 sm:px-8">
                     <span>View Projects</span>
                   </a>
-                  <a href="#contact" className="btn-creative rounded-full text-sm sm:text-base">
+                  <a href="#contact" className="btn-creative rounded-full text-xs sm:text-sm py-3 px-5 sm:py-4 sm:px-8">
                     Contact Me
                   </a>
                 </div>
