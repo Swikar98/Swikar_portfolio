@@ -48,8 +48,8 @@ export default function TransitionOverlay() {
             >
               <div
                 style={{
-                  width: '100px',
-                  height: '100px',
+                  width: '140px',
+                  height: '140px',
                   borderRadius: '50%',
                   overflow: 'hidden',
                   border: '3px solid rgba(6, 182, 212, 0.5)',
@@ -72,10 +72,10 @@ export default function TransitionOverlay() {
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 style={{
                   position: 'absolute',
-                  top: '-10px',
-                  left: '-10px',
-                  right: '-10px',
-                  bottom: '-10px',
+                  top: '-12px',
+                  left: '-12px',
+                  right: '-12px',
+                  bottom: '-12px',
                   borderRadius: '50%',
                   border: '3px solid transparent',
                   borderTopColor: '#06b6d4',

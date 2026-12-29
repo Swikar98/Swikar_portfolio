@@ -3,13 +3,13 @@ export default function Loading() {
     <div className="fixed inset-0 z-[9999] bg-[#050505] flex items-center justify-center flex-col gap-6">
       {/* Profile Image */}
       <div className="relative">
-        <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] border-cyan-500/50 shadow-[0_0_40px_rgba(6,182,212,0.4)]">
+        <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-[3px] border-cyan-500/50 shadow-[0_0_40px_rgba(6,182,212,0.4)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/swikar.jpg"
             alt="Swikar Singh"
-            width={128}
-            height={128}
+            width={160}
+            height={160}
             className="w-full h-full object-cover"
           />
         </div>
