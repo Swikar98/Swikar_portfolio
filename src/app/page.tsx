@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { stackItems, workExperiences, socialMediaLinks } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
+import MobileNav from '@/components/MobileNav';
 import { getProjects } from '@/lib/db';
 
 // Skills from static data
@@ -38,11 +39,7 @@ export default async function Home() {
           </Link>
 
           {/* Mobile Menu */}
-          <div className="flex md:hidden items-center gap-4">
-            <a href="#contact" className="btn-creative text-xs py-2 px-4">
-              Contact
-            </a>
-          </div>
+          <MobileNav />
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
