@@ -88,33 +88,33 @@ export default async function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6">
 
             {/* Main Hero Card */}
-            <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative overflow-hidden">
+            <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-5 sm:p-8 md:p-12 relative overflow-hidden">
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-5 sm:mb-8">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                  <span className="text-cyan-400 text-sm font-medium">Available for work</span>
+                  <span className="text-cyan-400 text-xs sm:text-sm font-medium">Available for work</span>
                 </div>
 
-                <h1 className="font-black leading-tight mb-6 font-display">
-                  <span className="block text-4xl sm:text-5xl md:text-5xl lg:text-6xl">FULL-STACK</span>
-                  <span className="block text-4xl sm:text-5xl md:text-5xl lg:text-6xl text-gradient">DEVELOPER</span>
+                <h1 className="font-black leading-tight mb-4 sm:mb-6 font-display">
+                  <span className="block text-3xl sm:text-5xl md:text-5xl lg:text-6xl">FULL-STACK</span>
+                  <span className="block text-3xl sm:text-5xl md:text-5xl lg:text-6xl text-gradient">DEVELOPER</span>
                 </h1>
 
-                <p className="text-lg text-white/50 max-w-md mb-10 leading-relaxed">
+                <p className="text-sm sm:text-lg text-white/50 max-w-md mb-6 sm:mb-10 leading-relaxed">
                   Building scalable web applications with Vue.js, Next.js, Python, and Django. Currently at Carrar Bridge Nepal.
                 </p>
 
-                <div className="flex flex-wrap gap-4">
-                  <a href="#work" className="btn-solid rounded-full">
+                <div className="flex flex-wrap gap-3 sm:gap-4">
+                  <a href="#work" className="btn-solid rounded-full text-sm sm:text-base">
                     <span>View Projects</span>
                   </a>
-                  <a href="#contact" className="btn-creative rounded-full">
+                  <a href="#contact" className="btn-creative rounded-full text-sm sm:text-base">
                     Contact Me
                   </a>
                 </div>
 
-                {/* Social Links */}
-                <div className="flex flex-wrap gap-4 sm:gap-6 mt-8 sm:mt-10">
+                {/* Social Links - Hidden on mobile */}
+                <div className="hidden sm:flex flex-wrap gap-4 sm:gap-6 mt-8 sm:mt-10">
                   {socialMediaLinks.slice(0, 4).map((link) => (
                     <a
                       key={link.name}
@@ -129,41 +129,43 @@ export default async function Home() {
                 </div>
               </div>
 
-              {/* Decorative Elements */}
-              <div className="absolute top-8 right-8 w-20 h-20 border border-white/5 rounded-full"></div>
-              <div className="absolute bottom-8 right-20 w-32 h-32 border border-cyan-500/10 rounded-full"></div>
+              {/* Decorative Elements - Hidden on mobile */}
+              <div className="hidden sm:block absolute top-8 right-8 w-20 h-20 border border-white/5 rounded-full"></div>
+              <div className="hidden sm:block absolute bottom-8 right-20 w-32 h-32 border border-cyan-500/10 rounded-full"></div>
             </div>
 
             {/* Profile Image Card */}
-            <div className="order-1 sm:order-2 col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-4 sm:p-6 relative group">
-              <div className="relative aspect-[4/5] sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[400px] rounded-2xl overflow-hidden">
+            <div className="order-1 sm:order-2 col-span-1 sm:col-span-3 lg:col-span-5 bento-card p-3 sm:p-6 relative group">
+              <div className="relative aspect-square sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[400px] rounded-xl sm:rounded-2xl overflow-hidden">
                 <img
                   src="/swikar.jpg"
                   alt="Swikar Singh"
-                  className="absolute inset-0 w-full h-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-cyan-400 font-bold text-sm uppercase tracking-wider mb-1">Swikar Singh</p>
-                  <p className="text-white/60 text-sm">Kathmandu, Nepal</p>
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <p className="text-cyan-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">Swikar Singh</p>
+                  <p className="text-white/60 text-xs sm:text-sm">Kathmandu, Nepal</p>
                 </div>
               </div>
             </div>
 
-            {/* Stats Cards */}
-            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">2+</span>
-              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Years Experience</span>
-            </div>
-
-            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">10+</span>
-              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Projects Completed</span>
-            </div>
-
-            <div className="order-3 col-span-1 sm:col-span-1 lg:col-span-4 bento-card p-6 md:p-8 flex flex-col justify-center text-center lg:text-left">
-              <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gradient font-display">5+</span>
-              <span className="text-white/40 text-xs sm:text-sm uppercase tracking-wider mt-2">Companies Worked</span>
+            {/* Stats Cards - Horizontal on mobile */}
+            <div className="order-3 col-span-1 sm:col-span-3 lg:col-span-12">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">2+</span>
+                  <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Years Exp</span>
+                </div>
+                <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">10+</span>
+                  <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Projects</span>
+                </div>
+                <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">5+</span>
+                  <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Companies</span>
+                </div>
+              </div>
             </div>
           </div>
 
