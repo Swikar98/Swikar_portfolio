@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { API_URL } from '@/lib/siteConfig';
+import { X } from 'lucide-react';
 
 export default function ExperiencePage() {
   const [experiences, setExperiences] = useState([]);
@@ -223,9 +224,7 @@ export default function ExperiencePage() {
                 {editingExp ? 'Edit Experience' : 'Add Experience'}
               </h2>
               <button onClick={closeModal} className="p-2 text-white/60 hover:text-white">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
