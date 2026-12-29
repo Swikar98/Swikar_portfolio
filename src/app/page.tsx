@@ -87,8 +87,8 @@ export default async function Home() {
                 </div>
 
                 <h1 className="font-black leading-none mb-6 font-display">
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl whitespace-nowrap">FULL-STACK</span>
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gradient whitespace-nowrap">DEVELOPER</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl whitespace-nowrap">FULL-STACK</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-gradient whitespace-nowrap">DEVELOPER</span>
                 </h1>
 
                 <p className="text-lg text-white/50 max-w-md mb-10 leading-relaxed">
