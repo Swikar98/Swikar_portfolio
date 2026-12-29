@@ -1,5 +1,6 @@
 import './globals.css';
 import TransitionOverlay from '@/components/layout/TransitionOverlay';
+import Providers from '@/providers';
 import { metadata as siteMetadata, siteConfig } from '@/lib/siteConfig';
 
 export const metadata = siteMetadata;
@@ -28,8 +29,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="msapplication-TileColor" content={siteConfig.themeColor} />
       </head>
       <body className="antialiased" suppressHydrationWarning>
-        <TransitionOverlay />
-        {children}
+        <Providers>
+          <TransitionOverlay />
+          {children}
+        </Providers>
       </body>
     </html>
   );
