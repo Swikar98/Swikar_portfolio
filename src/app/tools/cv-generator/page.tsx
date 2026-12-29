@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { workExperiences, stackItems, socialMediaLinks, educationalTimelineData } from '@/lib/data';
+import { FileDown, Printer, Download } from 'lucide-react';
 
 interface Experience {
   company: string;
@@ -35,6 +37,36 @@ const templates = [
   { id: 'creative', name: 'Creative', color: '#8b5cf6' },
   { id: 'minimal', name: 'Minimal', color: '#000000' },
 ];
+
+// Swikar's profile data for auto-fill
+const swikarProfile: CVData = {
+  fullName: 'Swikar Singh',
+  email: 'swikarsingh123@gmail.com',
+  phone: '+977 9815266383',
+  address: 'Kathmandu, Nepal',
+  linkedin: 'linkedin.com/in/swikar-singh-a986a3214',
+  website: 'swikar.com.np',
+  summary: 'Full Stack Developer at Carrar Bridge Nepal, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL. Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, Job Matchy Nepal/Japan, and Himaberry.',
+  skills: stackItems.slice(0, 12).map(s => s.name).join(', '),
+  experiences: workExperiences.slice(0, 6).map(exp => ({
+    company: exp.company,
+    position: exp.position,
+    duration: exp.current ? `${exp.startDate} - Present` : `${exp.startDate} - ${exp.endDate}`,
+    description: exp.description,
+  })),
+  education: [
+    {
+      institution: 'Danfe College',
+      degree: 'Bachelor of Computer Applications (BCA)',
+      year: '2019 - 2023',
+    },
+    {
+      institution: 'Durga Model School',
+      degree: 'Higher Secondary (+2)',
+      year: '2017 - 2019',
+    },
+  ],
+};
 
 export default function CVGenerator() {
   const [selectedTemplate, setSelectedTemplate] = useState('modern');
@@ -92,6 +124,27 @@ export default function CVGenerator() {
   const removeEducation = (index: number) => {
     const newEducation = cvData.education.filter((_, i) => i !== index);
     setCvData({ ...cvData, education: newEducation });
+  };
+
+  // Load Swikar's data from the website
+  const loadSwikarData = () => {
+    setCvData(swikarProfile);
+  };
+
+  // Clear all data
+  const clearData = () => {
+    setCvData({
+      fullName: '',
+      email: '',
+      phone: '',
+      address: '',
+      linkedin: '',
+      website: '',
+      summary: '',
+      skills: '',
+      experiences: [{ company: '', position: '', duration: '', description: '' }],
+      education: [{ institution: '', degree: '', year: '' }],
+    });
   };
 
   const getTemplateStyles = () => {
@@ -188,8 +241,25 @@ export default function CVGenerator() {
             </p>
           </div>
 
+          {/* Quick Actions */}
+          <div className="flex flex-wrap justify-center gap-4 mb-8 print:hidden">
+            <button
+              onClick={loadSwikarData}
+              className="px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all flex items-center gap-2"
+            >
+              <Download className="w-4 h-4" />
+              Load Swikar&apos;s Data
+            </button>
+            <button
+              onClick={clearData}
+              className="px-6 py-3 rounded-xl font-bold text-sm bg-white/10 text-white/70 hover:bg-white/20 transition-all"
+            >
+              Clear All
+            </button>
+          </div>
+
           {/* Template Selector */}
-          <div className="flex justify-center gap-4 mb-8 print:hidden">
+          <div className="flex flex-wrap justify-center gap-4 mb-8 print:hidden">
             {templates.map((template) => (
               <button
                 key={template.id}
@@ -265,6 +335,17 @@ export default function CVGenerator() {
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
                     placeholder="linkedin.com/in/johndoe"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-sm font-medium text-white/60 mb-2">Website (optional)</label>
+                  <input
+                    type="text"
+                    name="website"
+                    value={cvData.website}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
+                    placeholder="yourwebsite.com"
                   />
                 </div>
               </div>
@@ -403,11 +484,7 @@ export default function CVGenerator() {
                 onClick={printCV}
                 className="w-full py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all flex items-center justify-center gap-2"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="6 9 6 2 18 2 18 9"/>
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                  <rect x="6" y="14" width="12" height="8"/>
-                </svg>
+                <Printer className="w-5 h-5" />
                 Print / Download PDF
               </button>
             </div>
@@ -431,9 +508,10 @@ export default function CVGenerator() {
                     {cvData.phone && <span>{cvData.phone}</span>}
                     {cvData.address && <span>{cvData.address}</span>}
                   </div>
-                  {cvData.linkedin && (
-                    <div className="mt-2 text-sm opacity-80">{cvData.linkedin}</div>
-                  )}
+                  <div className="flex flex-wrap gap-4 mt-2 text-sm opacity-80">
+                    {cvData.linkedin && <span>{cvData.linkedin}</span>}
+                    {cvData.website && <span>{cvData.website}</span>}
+                  </div>
                 </div>
 
                 <div className="p-6 print:p-8">
