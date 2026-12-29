@@ -7,6 +7,9 @@ export default function NPDomainGenerator() {
   const [formData, setFormData] = useState({
     purpose: 'Personal',
     organization: '',
+    registrationNo: '',
+    panNo: '',
+    position: '',
     domainName: '',
     fullName: '',
     address: '',
@@ -28,13 +31,27 @@ export default function NPDomainGenerator() {
   });
 
   const generateCoverLetter = () => {
-    const purposeText = formData.purpose === 'Personal'
-      ? 'my personal online presence, including my personal website, portfolio, and other activities related to my professional identity'
-      : `official business purposes of ${formData.organization || '[Organization Name]'}, including our corporate website, email services, and other business-related online activities`;
+    const isPersonal = formData.purpose === 'Personal';
+    const isCompany = formData.purpose === 'Company';
 
-    const verificationText = formData.purpose === 'Personal'
+    const purposeText = isPersonal
+      ? 'my personal online presence, including my personal website, portfolio, and other activities related to my professional identity'
+      : isCompany
+        ? `official business purposes of ${formData.organization || '[Company Name]'}, including our corporate website, email services, and other business-related online activities`
+        : `official purposes of ${formData.organization || '[Organization Name]'}, including our organizational website, communication, and other related activities`;
+
+    const verificationText = isPersonal
       ? 'I have provided the required personal information and attached a scanned copy of my valid citizenship certificate for verification. The information provided in my application and supporting documents is accurate and corresponds to my identity.'
-      : 'I have provided the required organizational information and attached scanned copies of valid registration documents for verification. The information provided in our application and supporting documents is accurate and corresponds to our organization.';
+      : isCompany
+        ? `I have provided the required company information and attached scanned copies of valid registration documents (Company Registration Certificate${formData.panNo ? ', PAN/VAT Certificate' : ''}) for verification. The information provided in our application and supporting documents is accurate and corresponds to our company.`
+        : 'I have provided the required organizational information and attached scanned copies of valid registration documents for verification. The information provided in our application and supporting documents is accurate and corresponds to our organization.';
+
+    const companyDetails = !isPersonal && formData.organization ? `
+Company/Organization: ${formData.organization}${formData.registrationNo ? `\nRegistration No: ${formData.registrationNo}` : ''}${formData.panNo ? `\nPAN/VAT No: ${formData.panNo}` : ''}` : '';
+
+    const signatoryInfo = !isPersonal && formData.position
+      ? `${formData.fullName || '[Your Name]'}\n${formData.position}\n${formData.organization || '[Company Name]'}`
+      : formData.fullName || '[Your Name]';
 
     return `Date: ${currentDate}
 
@@ -47,7 +64,7 @@ Subject: Request for .NP Domain Registration
 
 Dear Sir/Madam,
 
-I am writing to request the registration of the ${formData.domainName || 'https://example.com.np'} domain under ${formData.purpose === 'Personal' ? 'my name' : 'our organization'}. I intend to use this domain for ${purposeText}.
+I am writing to request the registration of the ${formData.domainName || 'https://example.com.np'} domain under ${isPersonal ? 'my name' : 'our ' + (isCompany ? 'company' : 'organization')}. ${!isPersonal ? `I am the ${formData.position || '[Position]'} of ${formData.organization || '[Company/Organization Name]'}. ` : ''}I intend to use this domain for ${purposeText}.
 
 ${verificationText}
 
@@ -56,13 +73,13 @@ I kindly request you to review my application and approve the registration of th
 Thank you for your time and consideration. I look forward to the successful registration of my .np domain.
 
 Domain name: ${formData.domainName || 'https://example.com.np'}
-
+${companyDetails}
 Primary Name Server: ${formData.primaryNS}
 Secondary Name Server: ${formData.secondaryNS}
 
 Sincerely,
 
-Name: ${formData.fullName || '[Your Name]'}
+${signatoryInfo}
 Address: ${formData.address || '[Your Address]'}`;
   };
 
@@ -140,23 +157,65 @@ Address: ${formData.address || '[Your Address]'}`;
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-cyan-500 transition-all"
                   >
                     <option value="Personal">Personal</option>
-                    <option value="Organization">Organization</option>
+                    <option value="Company">Company / Business</option>
+                    <option value="Organization">Organization (NGO/Non-profit)</option>
                   </select>
                 </div>
 
-                {/* Organization (conditional) */}
-                {formData.purpose === 'Organization' && (
-                  <div>
-                    <label className="block text-sm font-medium text-white/60 mb-2">Organization Name</label>
-                    <input
-                      type="text"
-                      name="organization"
-                      value={formData.organization}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
-                      placeholder="Your Company Pvt. Ltd."
-                    />
-                  </div>
+                {/* Company/Organization Fields (conditional) */}
+                {formData.purpose !== 'Personal' && (
+                  <>
+                    <div>
+                      <label className="block text-sm font-medium text-white/60 mb-2">
+                        {formData.purpose === 'Company' ? 'Company Name *' : 'Organization Name *'}
+                      </label>
+                      <input
+                        type="text"
+                        name="organization"
+                        value={formData.organization}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
+                        placeholder={formData.purpose === 'Company' ? 'ABC Company Pvt. Ltd.' : 'Your Organization Name'}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-sm font-medium text-white/60 mb-2">Registration No.</label>
+                        <input
+                          type="text"
+                          name="registrationNo"
+                          value={formData.registrationNo}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
+                          placeholder="12345/67/89"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-white/60 mb-2">PAN/VAT No.</label>
+                        <input
+                          type="text"
+                          name="panNo"
+                          value={formData.panNo}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
+                          placeholder="123456789"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-white/60 mb-2">Your Position *</label>
+                      <input
+                        type="text"
+                        name="position"
+                        value={formData.position}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
+                        placeholder="Managing Director / CEO / Secretary"
+                      />
+                    </div>
+                  </>
                 )}
 
                 {/* Domain Name */}
@@ -175,28 +234,32 @@ Address: ${formData.address || '[Your Address]'}`;
 
                 {/* Full Name */}
                 <div>
-                  <label className="block text-sm font-medium text-white/60 mb-2">Full Name *</label>
+                  <label className="block text-sm font-medium text-white/60 mb-2">
+                    {formData.purpose === 'Personal' ? 'Full Name *' : 'Authorized Person Name *'}
+                  </label>
                   <input
                     type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
-                    placeholder="Your Full Name"
+                    placeholder={formData.purpose === 'Personal' ? 'Your Full Name' : 'Authorized Person Full Name'}
                     required
                   />
                 </div>
 
                 {/* Address */}
                 <div>
-                  <label className="block text-sm font-medium text-white/60 mb-2">Address *</label>
+                  <label className="block text-sm font-medium text-white/60 mb-2">
+                    {formData.purpose === 'Personal' ? 'Address *' : 'Company/Organization Address *'}
+                  </label>
                   <input
                     type="text"
                     name="address"
                     value={formData.address}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
-                    placeholder="Your Address"
+                    placeholder={formData.purpose === 'Personal' ? 'Your Address' : 'Company/Organization Address'}
                     required
                   />
                 </div>
