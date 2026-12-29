@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get('token');
@@ -62,6 +62,86 @@ export default function ResetPasswordPage() {
   };
 
   return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      {error && (
+        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+          {error}
+        </div>
+      )}
+
+      {message && (
+        <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
+          {message}
+        </div>
+      )}
+
+      <div>
+        <label className="block text-sm font-medium text-white/70 mb-2">
+          New Password
+        </label>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          minLength={8}
+          disabled={!token}
+          className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-white/70 mb-2">
+          Confirm Password
+        </label>
+        <input
+          type="password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          required
+          minLength={8}
+          disabled={!token}
+          className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading || !token}
+        className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-black font-bold hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {loading ? 'Resetting...' : 'Reset Password'}
+      </button>
+
+      <p className="text-center text-white/50 text-sm">
+        <Link href="/admin/forgot-password" className="text-cyan-400 hover:underline">
+          Request a new reset link
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+function LoadingForm() {
+  return (
+    <div className="space-y-6">
+      <div className="animate-pulse">
+        <div className="h-4 bg-white/10 rounded w-24 mb-2"></div>
+        <div className="h-12 bg-white/5 rounded-xl"></div>
+      </div>
+      <div className="animate-pulse">
+        <div className="h-4 bg-white/10 rounded w-32 mb-2"></div>
+        <div className="h-12 bg-white/5 rounded-xl"></div>
+      </div>
+      <div className="h-12 bg-white/10 rounded-xl animate-pulse"></div>
+    </div>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
     <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
@@ -72,65 +152,9 @@ export default function ResetPasswordPage() {
           <p className="text-white/50">Enter your new password</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-              {error}
-            </div>
-          )}
-
-          {message && (
-            <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
-              {message}
-            </div>
-          )}
-
-          <div>
-            <label className="block text-sm font-medium text-white/70 mb-2">
-              New Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={8}
-              disabled={!token}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-white/70 mb-2">
-              Confirm Password
-            </label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              minLength={8}
-              disabled={!token}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading || !token}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-black font-bold hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Resetting...' : 'Reset Password'}
-          </button>
-
-          <p className="text-center text-white/50 text-sm">
-            <Link href="/admin/forgot-password" className="text-cyan-400 hover:underline">
-              Request a new reset link
-            </Link>
-          </p>
-        </form>
+        <Suspense fallback={<LoadingForm />}>
+          <ResetPasswordForm />
+        </Suspense>
       </div>
     </div>
   );
