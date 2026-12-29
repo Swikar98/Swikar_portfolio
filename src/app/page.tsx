@@ -62,12 +62,12 @@ export default async function Home() {
                   <path d="M6 9l6 6 6-6"/>
                 </svg>
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 py-2 bg-[#0a0a0a] backdrop-blur-xl border border-cyan-500/20 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
-                <Link href="/tools/cv-generator" className="block px-4 py-3 text-sm text-white/70 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors">
+              <div className="absolute top-full right-0 mt-2 w-56 py-2 bg-[#0a0a0a] backdrop-blur-xl border border-cyan-500/30 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+                <Link href="/tools/cv-generator" className="block px-5 py-3 text-sm text-white/70 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors whitespace-nowrap">
                   CV Generator
                 </Link>
-                <Link href="/tools/np-domain-generator" className="block px-4 py-3 text-sm text-white/70 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors">
-                  NP Domain Letter
+                <Link href="/tools/np-domain-generator" className="block px-5 py-3 text-sm text-white/70 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors whitespace-nowrap">
+                  NP Domain Cover Letter
                 </Link>
               </div>
             </div>
