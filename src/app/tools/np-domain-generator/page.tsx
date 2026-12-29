@@ -2,8 +2,18 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Search, Download, Copy, CheckCircle, XCircle, ExternalLink, Loader2 } from 'lucide-react';
 
 export default function NPDomainGenerator() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResult, setSearchResult] = useState<{
+    domain: string;
+    available: boolean | null;
+    checked: boolean;
+    suggestions: string[];
+  } | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
+
   const [formData, setFormData] = useState({
     purpose: 'Personal',
     organization: '',
@@ -22,6 +32,67 @@ export default function NPDomainGenerator() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  // Domain search functionality
+  const searchDomain = async () => {
+    if (!searchQuery.trim()) return;
+
+    setIsSearching(true);
+
+    // Clean and format the domain name
+    let domain = searchQuery.toLowerCase().trim();
+
+    // Remove https:// or http:// if present
+    domain = domain.replace(/^https?:\/\//, '');
+
+    // Remove www. if present
+    domain = domain.replace(/^www\./, '');
+
+    // Check if it already has .np extension
+    const hasNpExtension = /\.(com|org|edu|gov|net|mil|info|name)\.np$/.test(domain) || domain.endsWith('.np');
+
+    // If no .np extension, add .com.np by default
+    if (!hasNpExtension) {
+      domain = `${domain}.com.np`;
+    }
+
+    // Simulate checking (in reality, you'd need to check with the registrar)
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    // Generate suggestions
+    const baseName = domain.replace(/\.(com|org|edu|gov|net)\.np$/, '').replace('.np', '');
+    const suggestions = [
+      `${baseName}.com.np`,
+      `${baseName}.org.np`,
+      `${baseName}.edu.np`,
+      `${baseName}-nepal.com.np`,
+      `my${baseName}.com.np`,
+    ];
+
+    setSearchResult({
+      domain,
+      available: null, // null means we can't determine automatically
+      checked: true,
+      suggestions,
+    });
+
+    // Auto-fill the domain name in the form
+    setFormData(prev => ({ ...prev, domainName: `https://${domain}` }));
+
+    setIsSearching(false);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      searchDomain();
+    }
+  };
+
+  const useSuggestion = (suggestion: string) => {
+    setSearchQuery(suggestion);
+    setFormData(prev => ({ ...prev, domainName: `https://${suggestion}` }));
+    setSearchResult(prev => prev ? { ...prev, domain: suggestion } : null);
   };
 
   const currentDate = new Date().toLocaleDateString('en-GB', {
@@ -116,8 +187,8 @@ Address: ${formData.address || '[Your Address]'}`;
             <Link href="/" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
               Home
             </Link>
-            <Link href="/#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
-              Work
+            <Link href="/tools/cv-generator" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
+              CV Generator
             </Link>
             <Link href="/contact" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
               Contact
@@ -130,21 +201,108 @@ Address: ${formData.address || '[Your Address]'}`;
       <section className="pt-32 pb-20 px-6 mesh-gradient min-h-screen">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <span className="text-cyan-400 text-sm font-bold uppercase tracking-widest">Free Tool</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mt-4 mb-4 font-display">
-              NP Domain Cover Letter
-              <span className="text-gradient"> Generator</span>
+              NP Domain
+              <span className="text-gradient"> Search & Register</span>
             </h1>
             <p className="text-white/50 max-w-2xl mx-auto">
-              Generate a professional .np domain registration cover letter instantly. Required for registering domains under Nepal&apos;s country code TLD.
+              Search for available .np domains and generate a professional cover letter for registration.
             </p>
+          </div>
+
+          {/* Domain Search Box */}
+          <div className="bento-card p-6 sm:p-8 mb-8">
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+              <Search className="w-5 h-5 text-cyan-400" />
+              Search Domain Availability
+            </h2>
+
+            <div className="flex gap-3">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                  className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all text-lg"
+                  placeholder="Enter domain name (e.g., yourname or yourname.com.np)"
+                />
+                {searchQuery && (
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 text-sm">
+                    .com.np
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={searchDomain}
+                disabled={isSearching || !searchQuery.trim()}
+                className="px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSearching ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Search className="w-5 h-5" />
+                )}
+                Search
+              </button>
+            </div>
+
+            {/* Search Results */}
+            {searchResult && (
+              <div className="mt-6 p-5 bg-white/5 rounded-xl border border-white/10">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg font-bold text-white">{searchResult.domain}</span>
+                    <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-xs font-bold flex items-center gap-1">
+                      <ExternalLink className="w-3 h-3" />
+                      Verify at registrar
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-white/60 text-sm mb-4">
+                  To confirm availability, please check with the official registrar. We&apos;ve pre-filled this domain in the form below.
+                </p>
+
+                <a
+                  href={`https://register.com.np/whois?domain=${searchResult.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-lg text-sm font-medium hover:bg-cyan-500/30 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Check on register.com.np
+                </a>
+
+                {/* Suggestions */}
+                <div className="mt-5 pt-5 border-t border-white/10">
+                  <h4 className="text-sm font-medium text-white/60 mb-3">Alternative Suggestions:</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {searchResult.suggestions.map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        onClick={() => useSuggestion(suggestion)}
+                        className={`px-3 py-1.5 rounded-lg text-sm transition-all ${
+                          suggestion === searchResult.domain
+                            ? 'bg-cyan-500 text-black font-medium'
+                            : 'bg-white/5 text-white/70 hover:bg-white/10'
+                        }`}
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Form */}
             <div className="bento-card p-6 sm:p-8">
-              <h2 className="text-xl font-bold mb-6">Registration Details</h2>
+              <h2 className="text-xl font-bold mb-6">Cover Letter Generator</h2>
 
               <div className="space-y-5">
                 {/* Purpose */}
@@ -294,21 +452,14 @@ Address: ${formData.address || '[Your Address]'}`;
                     onClick={downloadCoverLetter}
                     className="flex-1 py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all flex items-center justify-center gap-2"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
+                    <Download className="w-5 h-5" />
                     Download
                   </button>
                   <button
                     onClick={copyToClipboard}
                     className="py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 transition-all flex items-center justify-center gap-2"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                    </svg>
+                    <Copy className="w-5 h-5" />
                     Copy
                   </button>
                 </div>
