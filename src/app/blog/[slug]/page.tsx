@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 
 export default function BlogPostPage() {
   const params = useParams();
@@ -164,9 +165,7 @@ export default function BlogPostPage() {
               href="/blog"
               className="flex items-center gap-2 text-white/60 hover:text-[#06b6d4] transition-colors font-bold uppercase text-sm"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
+              <ArrowLeft className="w-5 h-5" />
               Back to Blog
             </Link>
           </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getBlogPosts } from '@/lib/db';
+import { ArrowRight } from 'lucide-react';
 
 export default async function BlogPage() {
   // Fetch blog posts from database
@@ -111,9 +112,7 @@ export default async function BlogPage() {
                           className="text-cyan-400 font-bold text-sm hover:underline flex items-center gap-2"
                         >
                           Read Article
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                          </svg>
+                          <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
                     </div>
