@@ -17,6 +17,7 @@ const menuItems = [
 
 export default function AdminLayout({ children }) {
   const [user, setUser] = useState(null);
+  const [logoutError, setLogoutError] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
@@ -39,10 +40,21 @@ export default function AdminLayout({ children }) {
     }
   }, [pathname, router]);
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    localStorage.removeItem('adminUser');
-    router.push('/admin');
+  const handleLogout = async () => {
+    setLogoutError('');
+
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!response.ok) {
+        throw new Error('Logout failed');
+      }
+
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminUser');
+      window.location.assign('/admin');
+    } catch {
+      setLogoutError('Unable to log out. Please try again.');
+    }
   };
 
   // Don't show layout on login page
@@ -128,6 +140,11 @@ export default function AdminLayout({ children }) {
                 Logout
               </button>
             </div>
+            {logoutError && (
+              <p role="alert" className="mt-2 text-sm text-red-400">
+                {logoutError}
+              </p>
+            )}
           </div>
         </div>
       </aside>
