@@ -1,11 +1,13 @@
 'use client';
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { API_URL } from '@/lib/siteConfig';
+
+const apiUrl = (endpoint: string) =>
+  endpoint.startsWith('/api/') ? endpoint : `/api${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
 // Generic fetch function
 async function fetchData<T>(endpoint: string): Promise<T> {
-  const res = await fetch(`${API_URL}${endpoint}`);
+  const res = await fetch(apiUrl(endpoint));
   if (!res.ok) throw new Error('Failed to fetch');
   return res.json();
 }
@@ -16,7 +18,7 @@ async function mutateData<T>(
   method: 'POST' | 'PUT' | 'DELETE',
   data?: any
 ): Promise<T> {
-  const res = await fetch(`${API_URL}${endpoint}`, {
+  const res = await fetch(apiUrl(endpoint), {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: data ? JSON.stringify(data) : undefined,
@@ -36,9 +38,9 @@ export function useSkillsQuery() {
 export function useSkillMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { id?: number; skill: any }) =>
+    mutationFn: (data: { id?: string; skill: any }) =>
       data.id
-        ? mutateData(`/skills/${data.id}`, 'PUT', data.skill)
+        ? mutateData(`/skills/${encodeURIComponent(data.id)}`, 'PUT', data.skill)
         : mutateData('/skills', 'POST', data.skill),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['skills'] }),
   });
@@ -47,7 +49,7 @@ export function useSkillMutation() {
 export function useDeleteSkillMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => mutateData(`/skills/${id}`, 'DELETE'),
+    mutationFn: (id: string) => mutateData(`/skills/${encodeURIComponent(id)}`, 'DELETE'),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['skills'] }),
   });
 }
@@ -63,9 +65,9 @@ export function useProjectsQuery() {
 export function useProjectMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { id?: number; project: any }) =>
-      data.id
-        ? mutateData(`/projects/${data.id}`, 'PUT', data.project)
+    mutationFn: (data: { slug?: string; project: any }) =>
+      data.slug
+        ? mutateData(`/projects/${encodeURIComponent(data.slug)}`, 'PUT', data.project)
         : mutateData('/projects', 'POST', data.project),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['projects'] }),
   });
@@ -74,7 +76,7 @@ export function useProjectMutation() {
 export function useDeleteProjectMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => mutateData(`/projects/${id}`, 'DELETE'),
+    mutationFn: (slug: string) => mutateData(`/projects/${encodeURIComponent(slug)}`, 'DELETE'),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['projects'] }),
   });
 }
@@ -98,9 +100,9 @@ export function useBlogPostQuery(slug: string) {
 export function useBlogPostMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { id?: number; post: any }) =>
-      data.id
-        ? mutateData(`/blog/${data.id}`, 'PUT', data.post)
+    mutationFn: (data: { slug?: string; post: any }) =>
+      data.slug
+        ? mutateData(`/blog/${encodeURIComponent(data.slug)}`, 'PUT', data.post)
         : mutateData('/blog', 'POST', data.post),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),
   });
@@ -109,7 +111,7 @@ export function useBlogPostMutation() {
 export function useDeleteBlogPostMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => mutateData(`/blog/${id}`, 'DELETE'),
+    mutationFn: (slug: string) => mutateData(`/blog/${encodeURIComponent(slug)}`, 'DELETE'),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),
   });
 }
@@ -125,7 +127,7 @@ export function useEducationQuery() {
 export function useEducationMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { id?: number; education: any }) =>
+    mutationFn: (data: { id?: string; education: any }) =>
       data.id
         ? mutateData(`/education/${data.id}`, 'PUT', data.education)
         : mutateData('/education', 'POST', data.education),
@@ -136,7 +138,7 @@ export function useEducationMutation() {
 export function useDeleteEducationMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => mutateData(`/education/${id}`, 'DELETE'),
+    mutationFn: (id: string) => mutateData(`/education/${id}`, 'DELETE'),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['education'] }),
   });
 }
@@ -152,7 +154,7 @@ export function useExperienceQuery() {
 export function useExperienceMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: { id?: number; experience: any }) =>
+    mutationFn: (data: { id?: string; experience: any }) =>
       data.id
         ? mutateData(`/experience/${data.id}`, 'PUT', data.experience)
         : mutateData('/experience', 'POST', data.experience),
@@ -163,7 +165,7 @@ export function useExperienceMutation() {
 export function useDeleteExperienceMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => mutateData(`/experience/${id}`, 'DELETE'),
+    mutationFn: (id: string) => mutateData(`/experience/${id}`, 'DELETE'),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['experience'] }),
   });
 }

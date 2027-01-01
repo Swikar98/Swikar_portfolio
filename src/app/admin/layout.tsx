@@ -2,7 +2,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { API_URL } from '@/lib/siteConfig';
 import { Menu, Bell } from 'lucide-react';
 
 const menuItems = [

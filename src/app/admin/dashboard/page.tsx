@@ -1,6 +1,5 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -15,6 +14,7 @@ export default function AdminDashboard() {
   const [recentProjects, setRecentProjects] = useState([]);
   const [recentMessages, setRecentMessages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetchData();
@@ -26,13 +26,19 @@ export default function AdminDashboard() {
 
     try {
       const [projectsRes, skillsRes, expRes, eduRes, blogRes, msgRes] = await Promise.all([
-        fetch(`${API_URL}/projects`),
-        fetch(`${API_URL}/skills`),
-        fetch(`${API_URL}/experience`),
-        fetch(`${API_URL}/education`),
-        fetch(`${API_URL}/blog`, { headers }),
-        fetch(`${API_URL}/contact`, { headers }),
+        fetch('/api/projects'),
+        fetch('/api/skills'),
+        fetch('/api/experience'),
+        fetch('/api/education'),
+        fetch('/api/blog', { headers }),
+        fetch('/api/contact', { headers }),
       ]);
+
+      const failedResponse = [projectsRes, skillsRes, expRes, eduRes, blogRes, msgRes]
+        .find((response) => !response.ok);
+      if (failedResponse) {
+        throw new Error(`Unable to load dashboard data (${failedResponse.status})`);
+      }
 
       const projectsData = await projectsRes.json();
       const skillsData = await skillsRes.json();
@@ -60,7 +66,9 @@ export default function AdminDashboard() {
 
       setRecentProjects(projects.slice(0, 4));
       setRecentMessages(messages.slice(0, 5));
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load dashboard data');
     } finally {
       setLoading(false);
     }
@@ -85,6 +93,7 @@ export default function AdminDashboard() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Welcome */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white mb-2">Welcome back! 👋</h1>
@@ -128,7 +137,7 @@ export default function AdminDashboard() {
           <div className="space-y-4">
             {recentProjects.map((project) => (
               <div
-                key={project.id}
+                key={project.slug}
                 className="flex items-center gap-4 p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"
               >
                 {project.image ? (

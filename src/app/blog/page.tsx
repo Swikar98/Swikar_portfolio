@@ -123,7 +123,6 @@ export default async function BlogPage() {
           ) : (
             <div className="text-center py-20">
               <p className="text-white/50 text-xl mb-4">No blog posts yet.</p>
-              <a href="/api/seed" className="text-cyan-400 hover:underline">Seed database with sample posts</a>
             </div>
           )}
         </div>

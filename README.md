@@ -30,7 +30,8 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 Set `DATABASE_URL` in `.env.local` and in the deployment environment. The homepage,
 contact page, and CV generator read portfolio content from Neon at request time.
 Builds do not seed or overwrite content; the database is the source of truth.
-The portfolio content tables must be initialized and populated before deploying.
+Run `npm run db:migrate` once per database to prepare the tables used by the admin
+API. This migration preserves existing rows and can be safely rerun.
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 

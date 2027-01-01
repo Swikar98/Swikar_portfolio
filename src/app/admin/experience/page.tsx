@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 import { X } from 'lucide-react';
 
 export default function ExperiencePage() {
   const [experiences, setExperiences] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingExp, setEditingExp] = useState(null);
   const [formData, setFormData] = useState({
@@ -26,10 +26,13 @@ export default function ExperiencePage() {
 
   const fetchExperiences = async () => {
     try {
-      const res = await fetch(`${API_URL}/experience`);
+      const res = await fetch('/api/experience');
+      if (!res.ok) throw new Error('Unable to load experience');
       const data = await res.json();
       setExperiences(Array.isArray(data) ? data : []);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load experience');
     } finally {
       setLoading(false);
     }
@@ -50,8 +53,8 @@ export default function ExperiencePage() {
 
     try {
       const url = editingExp
-        ? `${API_URL}/experience/${editingExp.id}`
-        : `${API_URL}/experience`;
+        ? `/api/experience/${editingExp.id}`
+        : '/api/experience';
 
       const res = await fetch(url, {
         method: editingExp ? 'PUT' : 'POST',
@@ -62,11 +65,11 @@ export default function ExperiencePage() {
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
-        fetchExperiences();
-        closeModal();
-      }
+      if (!res.ok) throw new Error('Unable to save experience');
+      await fetchExperiences();
+      closeModal();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to save experience');
     }
   };
 
@@ -74,15 +77,15 @@ export default function ExperiencePage() {
     if (!confirm('Are you sure you want to delete this experience?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/experience/${id}`, {
+      const res = await fetch(`/api/experience/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchExperiences();
-      }
+      if (!res.ok) throw new Error('Unable to delete experience');
+      await fetchExperiences();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete experience');
     }
   };
 
@@ -137,6 +140,7 @@ export default function ExperiencePage() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

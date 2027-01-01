@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 import { X } from 'lucide-react';
 
 export default function EducationPage() {
   const [education, setEducation] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingEdu, setEditingEdu] = useState(null);
   const [formData, setFormData] = useState({
@@ -24,10 +24,13 @@ export default function EducationPage() {
 
   const fetchEducation = async () => {
     try {
-      const res = await fetch(`${API_URL}/education`);
+      const res = await fetch('/api/education');
+      if (!res.ok) throw new Error('Unable to load education');
       const data = await res.json();
       setEducation(Array.isArray(data) ? data : []);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load education');
     } finally {
       setLoading(false);
     }
@@ -46,8 +49,8 @@ export default function EducationPage() {
 
     try {
       const url = editingEdu
-        ? `${API_URL}/education/${editingEdu.id}`
-        : `${API_URL}/education`;
+        ? `/api/education/${editingEdu.id}`
+        : '/api/education';
 
       const res = await fetch(url, {
         method: editingEdu ? 'PUT' : 'POST',
@@ -58,11 +61,11 @@ export default function EducationPage() {
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
-        fetchEducation();
-        closeModal();
-      }
+      if (!res.ok) throw new Error('Unable to save education');
+      await fetchEducation();
+      closeModal();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to save education');
     }
   };
 
@@ -70,15 +73,15 @@ export default function EducationPage() {
     if (!confirm('Are you sure you want to delete this education?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/education/${id}`, {
+      const res = await fetch(`/api/education/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchEducation();
-      }
+      if (!res.ok) throw new Error('Unable to delete education');
+      await fetchEducation();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete education');
     }
   };
 
@@ -129,6 +132,7 @@ export default function EducationPage() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

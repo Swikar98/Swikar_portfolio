@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 import { Pencil, Trash2, Plus, X } from 'lucide-react';
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [formData, setFormData] = useState({
@@ -25,10 +25,13 @@ export default function ProjectsPage() {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch(`${API_URL}/projects?limit=100`);
+      const res = await fetch('/api/projects?limit=100');
+      if (!res.ok) throw new Error('Unable to load projects');
       const data = await res.json();
       setProjects(data.projects || []);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load projects');
     } finally {
       setLoading(false);
     }
@@ -47,8 +50,8 @@ export default function ProjectsPage() {
 
     try {
       const url = editingProject
-        ? `${API_URL}/projects/${editingProject.id}`
-        : `${API_URL}/projects`;
+        ? `/api/projects/${encodeURIComponent(editingProject.slug)}`
+        : '/api/projects';
 
       const res = await fetch(url, {
         method: editingProject ? 'PUT' : 'POST',
@@ -59,11 +62,11 @@ export default function ProjectsPage() {
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
-        fetchProjects();
-        closeModal();
-      }
+      if (!res.ok) throw new Error('Unable to save project');
+      await fetchProjects();
+      closeModal();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to save project');
     }
   };
 
@@ -71,15 +74,15 @@ export default function ProjectsPage() {
     if (!confirm('Are you sure you want to delete this project?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/projects/${id}`, {
+      const res = await fetch(`/api/projects/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchProjects();
-      }
+      if (!res.ok) throw new Error('Unable to delete project');
+      await fetchProjects();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete project');
     }
   };
 
@@ -127,6 +130,7 @@ export default function ProjectsPage() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -145,7 +149,7 @@ export default function ProjectsPage() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => (
           <div
-            key={project.id}
+            key={project.slug}
             className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-colors"
           >
             {project.image && (
@@ -182,7 +186,7 @@ export default function ProjectsPage() {
                     <Pencil className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => handleDelete(project.id)}
+                    onClick={() => handleDelete(project.slug)}
                     className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />

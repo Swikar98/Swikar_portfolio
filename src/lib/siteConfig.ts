@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
 
-// API Configuration
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || '';
-
 export const siteConfig = {
   name: 'Swikar Singh',
   title: 'Swikar Singh | Full-Stack Developer & Tech Speaker',

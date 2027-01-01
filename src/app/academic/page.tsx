@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { API_URL } from '@/lib/siteConfig';
 
 export default function AcademicPage() {
   const [education, setEducation] = useState([]);
@@ -15,8 +14,8 @@ export default function AcademicPage() {
   const fetchData = async () => {
     try {
       const [eduRes, expRes] = await Promise.all([
-        fetch(`${API_URL}/education`),
-        fetch(`${API_URL}/experience`),
+        fetch('/api/education'),
+        fetch('/api/experience'),
       ]);
       const eduData = await eduRes.json();
       const expData = await expRes.json();

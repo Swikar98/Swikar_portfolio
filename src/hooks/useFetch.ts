@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { API_URL } from '@/lib/siteConfig';
+
+const apiUrl = (endpoint: string) =>
+  endpoint.startsWith('/api/') ? endpoint : `/api${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
 interface UseFetchReturn<T> {
   data: T | null;
@@ -20,7 +22,7 @@ export function useFetch<T>(endpoint: string): UseFetchReturn<T> {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}${endpoint}`);
+      const res = await fetch(apiUrl(endpoint));
       if (!res.ok) throw new Error('Failed to fetch');
       const result = await res.json();
       setData(result);
@@ -49,7 +51,7 @@ export function useSkills() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/skills`);
+      const res = await fetch('/api/skills');
       if (!res.ok) throw new Error('Failed to fetch skills');
       const data = await res.json();
       setSkills(data.skills || []);
@@ -78,7 +80,7 @@ export function useProjects() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/projects`);
+      const res = await fetch('/api/projects');
       if (!res.ok) throw new Error('Failed to fetch projects');
       const data = await res.json();
       setProjects(Array.isArray(data) ? data : data.projects || []);
@@ -106,7 +108,7 @@ export function useBlogPosts() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/blog`);
+      const res = await fetch('/api/blog');
       if (!res.ok) throw new Error('Failed to fetch posts');
       const data = await res.json();
       setPosts(Array.isArray(data) ? data : data.posts || []);
@@ -135,7 +137,7 @@ export function useBlogPost(slug: string) {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/blog/${slug}`);
+      const res = await fetch(`/api/blog/${encodeURIComponent(slug)}`);
       if (!res.ok) throw new Error('Failed to fetch post');
       const data = await res.json();
       setPost(data);
@@ -163,7 +165,7 @@ export function useEducation() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/education`);
+      const res = await fetch('/api/education');
       if (!res.ok) throw new Error('Failed to fetch education');
       const data = await res.json();
       setEducation(Array.isArray(data) ? data : data.education || []);
@@ -191,7 +193,7 @@ export function useExperience() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/experience`);
+      const res = await fetch('/api/experience');
       if (!res.ok) throw new Error('Failed to fetch experience');
       const data = await res.json();
       setExperiences(Array.isArray(data) ? data : data.experiences || []);
@@ -219,7 +221,7 @@ export function useMessages() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/contact`);
+      const res = await fetch('/api/contact');
       if (!res.ok) throw new Error('Failed to fetch messages');
       const data = await res.json();
       setMessages(Array.isArray(data) ? data : data.messages || []);
@@ -254,7 +256,7 @@ export function useDashboardStats() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_URL}/stats`);
+      const res = await fetch('/api/stats');
       if (!res.ok) throw new Error('Failed to fetch stats');
       const data = await res.json();
       setStats(data);

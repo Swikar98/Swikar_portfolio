@@ -1,10 +1,10 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 
 export default function MessagesPage() {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [filter, setFilter] = useState('all');
 
@@ -15,14 +15,15 @@ export default function MessagesPage() {
   const fetchMessages = async () => {
     const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`${API_URL}/contact?limit=100`, {
+      const res = await fetch('/api/contact?limit=100', {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (res.ok) {
-        const data = await res.json();
-        setMessages(data.messages || []);
-      }
+      if (!res.ok) throw new Error('Unable to load messages');
+      const data = await res.json();
+      setMessages(data.messages || []);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load messages');
     } finally {
       setLoading(false);
     }
@@ -32,15 +33,15 @@ export default function MessagesPage() {
 
   const handleMarkRead = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/contact/${id}/read`, {
+      const res = await fetch(`/api/contact/${id}/read`, {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchMessages();
-      }
+      if (!res.ok) throw new Error('Unable to mark message as read');
+      await fetchMessages();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to mark message as read');
     }
   };
 
@@ -48,18 +49,18 @@ export default function MessagesPage() {
     if (!confirm('Are you sure you want to delete this message?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/contact/${id}`, {
+      const res = await fetch(`/api/contact/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchMessages();
-        if (selectedMessage?.id === id) {
-          setSelectedMessage(null);
-        }
+      if (!res.ok) throw new Error('Unable to delete message');
+      await fetchMessages();
+      if (selectedMessage?.id === id) {
+        setSelectedMessage(null);
       }
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete message');
     }
   };
 
@@ -90,6 +91,7 @@ export default function MessagesPage() {
 
   return (
     <div className="h-[calc(100vh-140px)]">
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

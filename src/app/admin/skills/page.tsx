@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 import { Pencil, Trash2, X } from 'lucide-react';
 
 export default function SkillsPage() {
   const [skills, setSkills] = useState([]);
   const [grouped, setGrouped] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingSkill, setEditingSkill] = useState(null);
   const [formData, setFormData] = useState({
@@ -22,11 +22,14 @@ export default function SkillsPage() {
 
   const fetchSkills = async () => {
     try {
-      const res = await fetch(`${API_URL}/skills`);
+      const res = await fetch('/api/skills');
+      if (!res.ok) throw new Error('Unable to load skills');
       const data = await res.json();
       setSkills(data.skills || []);
       setGrouped(data.grouped || {});
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load skills');
     } finally {
       setLoading(false);
     }
@@ -40,8 +43,8 @@ export default function SkillsPage() {
 
     try {
       const url = editingSkill
-        ? `${API_URL}/skills/${editingSkill.id}`
-        : `${API_URL}/skills`;
+        ? `/api/skills/${encodeURIComponent(editingSkill.id)}`
+        : '/api/skills';
 
       const res = await fetch(url, {
         method: editingSkill ? 'PUT' : 'POST',
@@ -52,11 +55,11 @@ export default function SkillsPage() {
         body: JSON.stringify(formData),
       });
 
-      if (res.ok) {
-        fetchSkills();
-        closeModal();
-      }
+      if (!res.ok) throw new Error('Unable to save skill');
+      await fetchSkills();
+      closeModal();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to save skill');
     }
   };
 
@@ -64,15 +67,15 @@ export default function SkillsPage() {
     if (!confirm('Are you sure you want to delete this skill?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/skills/${id}`, {
+      const res = await fetch(`/api/skills/${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchSkills();
-      }
+      if (!res.ok) throw new Error('Unable to delete skill');
+      await fetchSkills();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete skill');
     }
   };
 
@@ -102,7 +105,7 @@ export default function SkillsPage() {
     setEditingSkill(null);
   };
 
-  const categories = ['Frontend', 'Backend', 'Tools'];
+  const categories = Object.keys(grouped);
 
   if (loading) {
     return (
@@ -114,6 +117,7 @@ export default function SkillsPage() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

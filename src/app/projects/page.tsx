@@ -90,7 +90,7 @@ export default function ProjectsPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProjects.map((project, index) => (
-                <div key={project.id} className="group card-brutal p-6 hover-lift">
+                <div key={project.slug} className="group card-brutal p-6 hover-lift">
                   <div className="flex items-start justify-between mb-4">
                     <span className="text-4xl font-black text-white/10">{String(index + 1).padStart(2, '0')}</span>
                     {project.featured && (

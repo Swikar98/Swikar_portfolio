@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { API_URL } from '@/lib/siteConfig';
 import { Pencil, Trash2, X } from 'lucide-react';
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [formData, setFormData] = useState({
@@ -24,12 +24,15 @@ export default function BlogPage() {
   const fetchPosts = async () => {
     const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`${API_URL}/blog?limit=100`, {
+      const res = await fetch('/api/blog?limit=100', {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) throw new Error('Unable to load blog posts');
       const data = await res.json();
       setPosts(data.posts || []);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load blog posts');
     } finally {
       setLoading(false);
     }
@@ -48,8 +51,8 @@ export default function BlogPage() {
 
     try {
       const url = editingPost
-        ? `${API_URL}/blog/${editingPost.slug}`
-        : `${API_URL}/blog`;
+        ? `/api/blog/${editingPost.slug}`
+        : '/api/blog';
 
       const res = await fetch(url, {
         method: editingPost ? 'PUT' : 'POST',
@@ -60,11 +63,11 @@ export default function BlogPage() {
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
-        fetchPosts();
-        closeModal();
-      }
+      if (!res.ok) throw new Error('Unable to save blog post');
+      await fetchPosts();
+      closeModal();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to save blog post');
     }
   };
 
@@ -72,15 +75,15 @@ export default function BlogPage() {
     if (!confirm('Are you sure you want to delete this post?')) return;
 
     try {
-      const res = await fetch(`${API_URL}/blog/${slug}`, {
+      const res = await fetch(`/api/blog/${slug}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` },
       });
 
-      if (res.ok) {
-        fetchPosts();
-      }
+      if (!res.ok) throw new Error('Unable to delete blog post');
+      await fetchPosts();
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to delete blog post');
     }
   };
 
@@ -124,6 +127,7 @@ export default function BlogPage() {
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-red-400">{error}</p>}
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

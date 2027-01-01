@@ -222,7 +222,7 @@ export default async function Home() {
             {projects.length > 0 ? (
               projects.map((project: any, index: number) => (
                 <div
-                  key={project.id}
+                  key={project.slug}
                   className={`bento-card p-4 sm:p-8 group ${index === 0 ? 'md:col-span-2' : ''}`}
                 >
                   <div className={`${index === 0 ? 'grid md:grid-cols-2 gap-6 sm:gap-8' : ''}`}>
@@ -282,7 +282,7 @@ export default async function Home() {
               ))
             ) : (
               <div className="md:col-span-2 text-center py-12 sm:py-20">
-                <p className="text-white/50">No projects found. <a href="/api/seed" className="text-cyan-400 hover:underline">Seed database</a></p>
+                <p className="text-white/50">No projects found yet.</p>
               </div>
             )}
           </div>

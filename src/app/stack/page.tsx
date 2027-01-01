@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { API_URL } from '@/lib/siteConfig';
 
 export default function StackPage() {
   const [skills, setSkills] = useState([]);
@@ -15,7 +14,7 @@ export default function StackPage() {
 
   const fetchSkills = async () => {
     try {
-      const res = await fetch(`${API_URL}/skills`);
+      const res = await fetch('/api/skills');
       const data = await res.json();
       setSkills(data.skills || []);
       setGrouped(data.grouped || {});

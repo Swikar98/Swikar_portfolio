@@ -30,6 +30,7 @@ export interface BlogPost {
 
 export interface Project {
   id?: number;
+  slug?: string;
   title: string;
   description: string;
   image?: string;
@@ -39,6 +40,20 @@ export interface Project {
   live_url?: string;
   github_url?: string;
   created_at?: string;
+}
+
+export interface ProjectRecord extends Project {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  image: string | null;
+  technologies: string[];
+  category: string;
+  featured: boolean;
+  live_url: string | null;
+  github_url: string | null;
+  created_at: string;
 }
 
 export interface AdminUser {
@@ -87,9 +102,53 @@ export interface PortfolioProfile {
 }
 
 export interface CvEducation {
+  id?: string;
   institution: string;
   degree: string;
   year: string;
+  field?: string;
+  start_date?: string | null;
+  end_date?: string | null;
+  current?: boolean;
+  description?: string;
+}
+
+export interface SkillInput {
+  name: string;
+  category: string;
+  level: number;
+  icon: string;
+}
+
+export interface ExperienceInput {
+  company: string;
+  position: string;
+  location: string;
+  startDate: string;
+  endDate: string | null;
+  current: boolean;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
+}
+
+export interface EducationInput {
+  school: string;
+  degree: string;
+  field: string;
+  startDate: string;
+  endDate: string | null;
+  current: boolean;
+  description: string;
+}
+
+export interface BlogPostInput {
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImage: string | null;
+  tags: string[];
+  published: boolean;
 }
 
 // Database functions
@@ -197,6 +256,182 @@ export async function getCvEducation(): Promise<CvEducation[]> {
   }));
 }
 
+export async function updateProjectBySlug(slug: string, project: Project) {
+  const result = await sql`
+    UPDATE projects
+    SET title = ${project.title},
+        description = ${project.description},
+        image = ${project.image ?? null},
+        technologies = ${project.technologies},
+        category = ${project.category},
+        featured = ${project.featured},
+        live_url = ${project.live_url ?? null},
+        github_url = ${project.github_url ?? null}
+    WHERE slug = ${slug}
+    RETURNING *
+  `;
+  return result[0] ? toProjectRecord(result[0]) : undefined;
+}
+
+export async function deleteProjectBySlug(slug: string) {
+  const result = await sql`DELETE FROM projects WHERE slug = ${slug} RETURNING slug`;
+  return result.length > 0;
+}
+
+export async function getAdminSkills() {
+  return sql`
+    SELECT
+      name AS id, name, category, level, icon, details, url
+    FROM stack_items
+    ORDER BY sort_order ASC, name ASC
+  `;
+}
+
+export async function createSkill(skill: SkillInput) {
+  const result = await sql`
+    INSERT INTO stack_items (name, category, level, icon, details, url, sort_order)
+    VALUES (
+      ${skill.name}, ${skill.category}, ${skill.level}, ${skill.icon}, '', '',
+      (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM stack_items)
+    )
+    RETURNING name AS id, name, category, level, icon, details, url
+  `;
+  return result[0];
+}
+
+export async function updateSkill(id: string, skill: SkillInput) {
+  const result = await sql`
+    UPDATE stack_items
+    SET name = ${skill.name},
+        category = ${skill.category},
+        level = ${skill.level},
+        icon = ${skill.icon}
+    WHERE name = ${id}
+    RETURNING name AS id, name, category, level, icon, details, url
+  `;
+  return result[0];
+}
+
+export async function deleteSkill(id: string) {
+  const result = await sql`DELETE FROM stack_items WHERE name = ${id} RETURNING name`;
+  return result.length > 0;
+}
+
+export async function getAdminExperiences() {
+  return sql`
+    SELECT
+      id, company, position, location,
+      start_date AS "startDate", end_date AS "endDate",
+      is_current AS current, description, responsibilities, technologies
+    FROM portfolio_experiences
+    ORDER BY start_date DESC, id ASC
+  `;
+}
+
+export async function createExperience(id: string, experience: ExperienceInput) {
+  const result = await sql`
+    INSERT INTO portfolio_experiences
+      (id, company, position, location, start_date, end_date, is_current,
+       description, responsibilities, technologies)
+    VALUES
+      (${id}, ${experience.company}, ${experience.position}, ${experience.location},
+       ${experience.startDate}, ${experience.endDate}, ${experience.current},
+       ${experience.description}, ${experience.responsibilities}, ${experience.technologies})
+    RETURNING
+      id, company, position, location,
+      start_date AS "startDate", end_date AS "endDate",
+      is_current AS current, description, responsibilities, technologies
+  `;
+  return result[0];
+}
+
+export async function updateExperience(id: string, experience: ExperienceInput) {
+  const result = await sql`
+    UPDATE portfolio_experiences
+    SET company = ${experience.company},
+        position = ${experience.position},
+        location = ${experience.location},
+        start_date = ${experience.startDate},
+        end_date = ${experience.endDate},
+        is_current = ${experience.current},
+        description = ${experience.description},
+        responsibilities = ${experience.responsibilities},
+        technologies = ${experience.technologies}
+    WHERE id = ${id}
+    RETURNING
+      id, company, position, location,
+      start_date AS "startDate", end_date AS "endDate",
+      is_current AS current, description, responsibilities, technologies
+  `;
+  return result[0];
+}
+
+export async function deleteExperience(id: string) {
+  const result = await sql`
+    DELETE FROM portfolio_experiences WHERE id = ${id} RETURNING id
+  `;
+  return result.length > 0;
+}
+
+export async function getAdminEducation() {
+  return sql`
+    SELECT
+      id, institution AS school, degree, field,
+      start_date AS "startDate", end_date AS "endDate",
+      current, description
+    FROM cv_education
+    ORDER BY sort_order ASC, start_date DESC NULLS LAST
+  `;
+}
+
+export async function createEducation(id: string, education: EducationInput) {
+  const year = `${education.startDate.slice(0, 4)} - ${
+    education.current ? 'Present' : education.endDate?.slice(0, 4) ?? ''
+  }`;
+  const result = await sql`
+    INSERT INTO cv_education
+      (id, institution, degree, field, start_date, end_date, current, description, year, sort_order)
+    VALUES
+      (${id}, ${education.school}, ${education.degree}, ${education.field},
+       ${education.startDate}, ${education.endDate}, ${education.current},
+       ${education.description}, ${year},
+       (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM cv_education))
+    RETURNING
+      id, institution AS school, degree, field,
+      start_date AS "startDate", end_date AS "endDate",
+      current, description
+  `;
+  return result[0];
+}
+
+export async function updateEducation(id: string, education: EducationInput) {
+  const year = `${education.startDate.slice(0, 4)} - ${
+    education.current ? 'Present' : education.endDate?.slice(0, 4) ?? ''
+  }`;
+  const result = await sql`
+    UPDATE cv_education
+    SET institution = ${education.school},
+        degree = ${education.degree},
+        field = ${education.field},
+        start_date = ${education.startDate},
+        end_date = ${education.endDate},
+        current = ${education.current},
+        description = ${education.description},
+        year = ${year}
+    WHERE id = ${id}
+    RETURNING
+      id, institution AS school, degree, field,
+      start_date AS "startDate", end_date AS "endDate",
+      current, description
+  `;
+  return result[0];
+}
+
+export async function deleteEducation(id: string) {
+  const result = await sql`DELETE FROM cv_education WHERE id = ${id} RETURNING id`;
+  return result.length > 0;
+}
+
 // Contact Messages
 export async function saveContactMessage(message: ContactMessage) {
   const result = await sql`
@@ -207,11 +442,41 @@ export async function saveContactMessage(message: ContactMessage) {
   return result[0];
 }
 
-export async function getContactMessages() {
+export async function getContactMessages(limit = 100) {
   const result = await sql`
-    SELECT * FROM contact_messages ORDER BY created_at DESC
+    SELECT
+      id, name, email, subject, message, read,
+      created_at AS "createdAt"
+    FROM contact_messages
+    ORDER BY created_at DESC
+    LIMIT ${limit}
   `;
   return result;
+}
+
+export async function markContactMessageRead(id: number) {
+  const result = await sql`
+    UPDATE contact_messages SET read = true WHERE id = ${id} RETURNING id
+  `;
+  return result.length > 0;
+}
+
+export async function deleteContactMessage(id: number) {
+  const result = await sql`DELETE FROM contact_messages WHERE id = ${id} RETURNING id`;
+  return result.length > 0;
+}
+
+export async function getAdminStats() {
+  const [stats] = await sql`
+    SELECT
+      (SELECT count(*)::int FROM projects) AS projects,
+      (SELECT count(*)::int FROM stack_items) AS skills,
+      (SELECT count(*)::int FROM portfolio_experiences) AS experiences,
+      (SELECT count(*)::int FROM cv_education) AS education,
+      (SELECT count(*)::int FROM contact_messages) AS messages,
+      (SELECT count(*)::int FROM blog_posts) AS posts
+  `;
+  return stats;
 }
 
 // Blog Posts
@@ -231,6 +496,16 @@ export async function getBlogPostBySlug(slug: string) {
   return result[0];
 }
 
+export async function getAllBlogPosts() {
+  return sql`
+    SELECT
+      id, slug, title, excerpt, content, cover_image AS "coverImage",
+      tags, published, created_at AS "createdAt", updated_at AS "updatedAt"
+    FROM blog_posts
+    ORDER BY created_at DESC
+  `;
+}
+
 export async function createBlogPost(post: BlogPost) {
   const result = await sql`
     INSERT INTO blog_posts (slug, title, excerpt, content, cover_image, tags, published)
@@ -240,27 +515,69 @@ export async function createBlogPost(post: BlogPost) {
   return result[0];
 }
 
+export async function updateBlogPost(slug: string, post: BlogPostInput) {
+  const result = await sql`
+    UPDATE blog_posts
+    SET title = ${post.title},
+        excerpt = ${post.excerpt},
+        content = ${post.content},
+        cover_image = ${post.coverImage},
+        tags = ${post.tags},
+        published = ${post.published},
+        updated_at = CURRENT_TIMESTAMP
+    WHERE slug = ${slug}
+    RETURNING *
+  `;
+  return result[0];
+}
+
+export async function deleteBlogPost(slug: string) {
+  const result = await sql`DELETE FROM blog_posts WHERE slug = ${slug} RETURNING slug`;
+  return result.length > 0;
+}
+
 // Projects
 export async function getProjects(featured?: boolean) {
+  let result;
   if (featured !== undefined) {
-    const result = await sql`
+    result = await sql`
       SELECT * FROM projects WHERE featured = ${featured} ORDER BY created_at DESC
     `;
-    return result;
+  } else {
+    result = await sql`
+      SELECT * FROM projects ORDER BY created_at DESC
+    `;
   }
-  const result = await sql`
-    SELECT * FROM projects ORDER BY created_at DESC
-  `;
-  return result;
+  return result.map(toProjectRecord);
 }
 
 export async function createProject(project: Project) {
   const result = await sql`
-    INSERT INTO projects (title, description, image, technologies, category, featured, live_url, github_url)
-    VALUES (${project.title}, ${project.description}, ${project.image}, ${project.technologies}, ${project.category}, ${project.featured}, ${project.live_url}, ${project.github_url})
+    INSERT INTO projects
+      (slug, title, description, image, technologies, category, featured, live_url, github_url)
+    VALUES
+      (${project.slug}, ${project.title}, ${project.description}, ${project.image},
+       ${project.technologies}, ${project.category}, ${project.featured},
+       ${project.live_url}, ${project.github_url})
     RETURNING *
   `;
-  return result[0];
+  return result[0] ? toProjectRecord(result[0]) : undefined;
+}
+
+function toProjectRecord(row: Record<string, any>): ProjectRecord {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    description: row.description,
+    image: row.image,
+    technologies: row.technologies,
+    category: row.category,
+    featured: row.featured,
+    live_url: row.live_url,
+    github_url: row.github_url,
+    created_at: row.created_at,
+  };
 }
 
 // Admin Users
@@ -278,60 +595,4 @@ export async function createAdminUser(user: AdminUser) {
     RETURNING id, email, name, created_at
   `;
   return result[0];
-}
-
-// Initialize database tables
-export async function initDatabase() {
-  await sql`
-    CREATE TABLE IF NOT EXISTS contact_messages (
-      id SERIAL PRIMARY KEY,
-      name VARCHAR(255) NOT NULL,
-      email VARCHAR(255) NOT NULL,
-      subject VARCHAR(500),
-      message TEXT NOT NULL,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `;
-
-  await sql`
-    CREATE TABLE IF NOT EXISTS blog_posts (
-      id SERIAL PRIMARY KEY,
-      slug VARCHAR(255) UNIQUE NOT NULL,
-      title VARCHAR(500) NOT NULL,
-      excerpt TEXT,
-      content TEXT,
-      cover_image VARCHAR(500),
-      tags TEXT[],
-      published BOOLEAN DEFAULT false,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `;
-
-  await sql`
-    CREATE TABLE IF NOT EXISTS projects (
-      id SERIAL PRIMARY KEY,
-      title VARCHAR(500) NOT NULL,
-      description TEXT,
-      image VARCHAR(500),
-      technologies TEXT[],
-      category VARCHAR(255),
-      featured BOOLEAN DEFAULT false,
-      live_url VARCHAR(500),
-      github_url VARCHAR(500),
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `;
-
-  await sql`
-    CREATE TABLE IF NOT EXISTS admin_users (
-      id SERIAL PRIMARY KEY,
-      email VARCHAR(255) UNIQUE NOT NULL,
-      password VARCHAR(255) NOT NULL,
-      name VARCHAR(255) NOT NULL,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `;
-
-  return { success: true };
 }
