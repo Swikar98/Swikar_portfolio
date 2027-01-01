@@ -81,6 +81,7 @@ export interface StackItem {
   icon: string;
   details: string;
   url: string;
+  level: number;
 }
 
 export interface SocialMediaLink {
@@ -118,6 +119,8 @@ export interface SkillInput {
   category: string;
   level: number;
   icon: string;
+  details: string;
+  url: string;
 }
 
 export interface ExperienceInput {
@@ -183,7 +186,7 @@ export async function getPortfolioExperiences(): Promise<PortfolioExperience[]> 
 
 export async function getStackItems(): Promise<StackItem[]> {
   const result = await sql`
-    SELECT name, icon, details, url
+    SELECT name, icon, details, url, level
     FROM stack_items
     ORDER BY sort_order ASC
   `;
@@ -192,6 +195,7 @@ export async function getStackItems(): Promise<StackItem[]> {
     icon: row.icon,
     details: row.details,
     url: row.url,
+    level: row.level,
   }));
 }
 
@@ -205,6 +209,36 @@ export async function getSocialMediaLinks(): Promise<SocialMediaLink[]> {
     name: row.name,
     url: row.url,
   }));
+}
+
+export async function createSocialMediaLink(link: SocialMediaLink) {
+  const result = await sql`
+    INSERT INTO social_media_links (name, url, sort_order)
+    VALUES (
+      ${link.name},
+      ${link.url},
+      (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM social_media_links)
+    )
+    RETURNING name, url
+  `;
+  return result[0];
+}
+
+export async function updateSocialMediaLink(name: string, link: SocialMediaLink) {
+  const result = await sql`
+    UPDATE social_media_links
+    SET name = ${link.name}, url = ${link.url}
+    WHERE name = ${name}
+    RETURNING name, url
+  `;
+  return result[0];
+}
+
+export async function deleteSocialMediaLink(name: string) {
+  const result = await sql`
+    DELETE FROM social_media_links WHERE name = ${name} RETURNING name
+  `;
+  return result.length > 0;
 }
 
 export async function getPortfolioProfile(): Promise<PortfolioProfile> {
@@ -241,6 +275,40 @@ export async function getPortfolioProfile(): Promise<PortfolioProfile> {
     website: profile.website,
     cvSummary: profile.cvSummary,
   };
+}
+
+export async function updatePortfolioProfile(profile: PortfolioProfile): Promise<PortfolioProfile> {
+  const result = await sql`
+    UPDATE portfolio_profile
+    SET title = ${profile.title},
+        full_text = ${profile.fullText},
+        contact_info = ${profile.contactInfo},
+        full_name = ${profile.fullName},
+        email = ${profile.email},
+        phone = ${profile.phone},
+        address = ${profile.address},
+        linkedin = ${profile.linkedin},
+        website = ${profile.website},
+        cv_summary = ${profile.cvSummary}
+    WHERE id = 'main'
+    RETURNING
+      title,
+      full_text AS "fullText",
+      contact_info AS "contactInfo",
+      full_name AS "fullName",
+      email,
+      phone,
+      address,
+      linkedin,
+      website,
+      cv_summary AS "cvSummary"
+  `;
+
+  if (!result[0]) {
+    throw new Error('Portfolio profile is missing from the database');
+  }
+
+  return result[0] as PortfolioProfile;
 }
 
 export async function getCvEducation(): Promise<CvEducation[]> {
@@ -291,7 +359,8 @@ export async function createSkill(skill: SkillInput) {
   const result = await sql`
     INSERT INTO stack_items (name, category, level, icon, details, url, sort_order)
     VALUES (
-      ${skill.name}, ${skill.category}, ${skill.level}, ${skill.icon}, '', '',
+      ${skill.name}, ${skill.category}, ${skill.level}, ${skill.icon},
+      ${skill.details}, ${skill.url},
       (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM stack_items)
     )
     RETURNING name AS id, name, category, level, icon, details, url
@@ -305,7 +374,9 @@ export async function updateSkill(id: string, skill: SkillInput) {
     SET name = ${skill.name},
         category = ${skill.category},
         level = ${skill.level},
-        icon = ${skill.icon}
+        icon = ${skill.icon},
+        details = ${skill.details},
+        url = ${skill.url}
     WHERE name = ${id}
     RETURNING name AS id, name, category, level, icon, details, url
   `;

@@ -6,6 +6,7 @@ import { Menu, Bell } from 'lucide-react';
 
 const menuItems = [
   { name: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
+  { name: 'Profile', path: '/admin/profile', icon: '👤' },
   { name: 'Projects', path: '/admin/projects', icon: '📁' },
   { name: 'Skills', path: '/admin/skills', icon: '⚡' },
   { name: 'Experience', path: '/admin/experience', icon: '💼' },
@@ -87,7 +88,7 @@ export default function AdminLayout({ children }) {
                 <span className="text-white font-bold text-lg">S</span>
               </div>
               <div>
-                <h1 className="text-white font-bold">Swikar Admin</h1>
+                <h1 className="text-white font-bold">Portfolio Admin</h1>
                 <p className="text-white/50 text-xs">Portfolio CMS</p>
               </div>
             </Link>

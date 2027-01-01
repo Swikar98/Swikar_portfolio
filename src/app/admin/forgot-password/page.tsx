@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/">
-            <img src="/logo.png" alt="Swikar" className="h-12 w-auto mx-auto mb-6" />
+            <img src="/logo.png" alt="" className="h-12 w-auto mx-auto mb-6" />
           </Link>
           <h1 className="text-3xl font-black mb-2">Forgot Password</h1>
           <p className="text-white/50">Enter your email to receive a reset link</p>

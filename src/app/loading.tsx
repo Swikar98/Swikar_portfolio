@@ -7,7 +7,7 @@ export default function Loading() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/swikar.jpg"
-            alt="Swikar Singh"
+            alt=""
             width={160}
             height={160}
             className="w-full h-full object-cover"

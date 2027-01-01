@@ -5,8 +5,10 @@ import Link from 'next/link';
 export default function StackPage() {
   const [skills, setSkills] = useState([]);
   const [grouped, setGrouped] = useState({});
+  const [profile, setProfile] = useState({ fullName: '' });
   const [activeCategory, setActiveCategory] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetchSkills();
@@ -14,11 +16,23 @@ export default function StackPage() {
 
   const fetchSkills = async () => {
     try {
-      const res = await fetch('/api/skills');
-      const data = await res.json();
-      setSkills(data.skills || []);
-      setGrouped(data.grouped || {});
+      const [skillsResponse, profileResponse] = await Promise.all([
+        fetch('/api/skills'),
+        fetch('/api/profile'),
+      ]);
+      if (!skillsResponse.ok || !profileResponse.ok) {
+        throw new Error('Unable to load portfolio data');
+      }
+      const [skillsData, profileData] = await Promise.all([
+        skillsResponse.json(),
+        profileResponse.json(),
+      ]);
+      setSkills(skillsData.skills || []);
+      setGrouped(skillsData.grouped || {});
+      setProfile(profileData);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load portfolio data');
     } finally {
       setLoading(false);
     }
@@ -35,7 +49,7 @@ export default function StackPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
@@ -85,6 +99,7 @@ export default function StackPage() {
       {/* Skills Grid */}
       <section className="px-6 pb-32">
         <div className="max-w-7xl mx-auto">
+          {error && <p role="alert" className="py-8 text-center text-red-400">{error}</p>}
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-block w-8 h-8 border-2 border-[#06b6d4] border-t-transparent animate-spin"></div>
@@ -106,6 +121,9 @@ export default function StackPage() {
                   <h3 className="text-xl font-black mb-4 group-hover:text-[#06b6d4] transition-colors">
                     {skill.name}
                   </h3>
+                  {skill.details && (
+                    <p className="mb-4 text-sm leading-relaxed text-white/60">{skill.details}</p>
+                  )}
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-white/40 text-sm">Proficiency</span>
                     <span className="text-[#06b6d4] font-black">{skill.level}%</span>
@@ -116,6 +134,16 @@ export default function StackPage() {
                       style={{ width: `${skill.level}%` }}
                     ></div>
                   </div>
+                  {skill.url && (
+                    <a
+                      href={skill.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-block text-xs text-[#06b6d4] hover:underline"
+                    >
+                      Official source
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -126,12 +154,10 @@ export default function StackPage() {
       {/* Stats */}
       <section className="py-20 px-6 bg-[#111] border-y border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 gap-8">
             {[
               { value: skills.length, label: 'Technologies' },
               { value: Object.keys(grouped).length, label: 'Categories' },
-              { value: '2+', label: 'Years Learning' },
-              { value: '∞', label: 'Curiosity' },
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="text-5xl md:text-6xl font-black text-[#06b6d4] mb-2">{stat.value}</p>
@@ -146,10 +172,10 @@ export default function StackPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2024 All Rights Reserved
+            © {new Date().getFullYear()} All Rights Reserved
           </p>
         </div>
       </footer>

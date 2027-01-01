@@ -4,9 +4,15 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
+interface AuthorProfile {
+  fullName: string;
+  title: string;
+}
+
 export default function BlogPostPage() {
   const params = useParams();
   const [post, setPost] = useState(null);
+  const [profile, setProfile] = useState<AuthorProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -18,13 +24,20 @@ export default function BlogPostPage() {
 
   const fetchPost = async () => {
     try {
-      const res = await fetch(`/api/blog/${params.slug}`);
-      if (res.ok) {
-        const data = await res.json();
-        setPost(data);
-      } else {
+      const [postResponse, profileResponse] = await Promise.all([
+        fetch(`/api/blog/${params.slug}`),
+        fetch('/api/profile'),
+      ]);
+      if (!postResponse.ok || !profileResponse.ok) {
         setError('Post not found');
+        return;
       }
+      const [postData, profileData] = await Promise.all([
+        postResponse.json(),
+        profileResponse.json(),
+      ]);
+      setPost(postData);
+      setProfile(profileData);
     } catch (err) {
       setError('Failed to load post');
     } finally {
@@ -70,7 +83,7 @@ export default function BlogPostPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile?.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
@@ -146,18 +159,19 @@ export default function BlogPostPage() {
             </div>
           </div>
 
-          {/* Author */}
-          <div className="mt-16 pt-8 border-t border-white/10">
-            <div className="flex items-center gap-6">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#06b6d4] to-[#ff6b35] flex items-center justify-center text-2xl font-black text-black">
-                S
-              </div>
-              <div>
-                <p className="text-white font-black">Swikar Singh</p>
-                <p className="text-white/60 text-sm">Frontend Developer</p>
+          {profile && (
+            <div className="mt-16 pt-8 border-t border-white/10">
+              <div className="flex items-center gap-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-[#06b6d4] to-[#ff6b35] flex items-center justify-center text-2xl font-black text-black">
+                  {profile.fullName.charAt(0)}
+                </div>
+                <div>
+                  <p className="text-white font-black">{profile.fullName}</p>
+                  <p className="text-white/60 text-sm">{profile.title}</p>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Navigation */}
           <div className="mt-16 pt-8 border-t border-white/10 flex justify-between">
@@ -176,7 +190,7 @@ export default function BlogPostPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2024 Swikar Singh
+            © {new Date().getFullYear()} {profile?.fullName}
           </p>
           <div className="flex gap-8">
             <a href="#" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>

@@ -20,13 +20,9 @@ export default async function Home() {
     getSocialMediaLinks(),
     getPortfolioProfile(),
   ]);
-  const skills = stackItems.slice(0, 8).map((item, index) => ({
-    id: item.name,
-    name: item.name,
-    icon: item.icon,
-    level: 85 + index * 2,
-  }));
+  const skills = stackItems.slice(0, 8);
   const whatsappNumber = profile.phone.replace(/\D/g, '');
+  const companiesCount = new Set(workExperiences.map((experience) => experience.company)).size;
 
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden">
@@ -41,7 +37,7 @@ export default async function Home() {
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Swikar Singh" className="h-8 sm:h-10 w-auto" />
+            <img src="/logo.png" alt="" className="h-8 sm:h-10 w-auto" />
           </Link>
 
           {/* Mobile Menu */}
@@ -95,18 +91,14 @@ export default async function Home() {
             {/* Main Hero Card */}
             <div className="order-2 sm:order-1 col-span-1 sm:col-span-3 lg:col-span-7 bento-card p-6 sm:p-8 md:p-12 relative">
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4 sm:mb-8">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                  <span className="text-cyan-400 text-xs sm:text-sm font-medium">Available for work</span>
-                </div>
-
                 <h1 className="font-black leading-tight mb-3 sm:mb-6 font-display">
-                  <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">FULL-STACK</span>
-                  <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-gradient">DEVELOPER</span>
+                  <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-gradient uppercase">
+                    {profile.title}
+                  </span>
                 </h1>
 
                 <p className="text-sm sm:text-base md:text-lg text-white/50 max-w-md mb-5 sm:mb-10 leading-relaxed">
-                  Building scalable web applications with Vue.js, Next.js, Python, and Django. Currently at Carrar Bridge Nepal.
+                  {profile.cvSummary}
                 </p>
 
                 <div className="flex flex-wrap gap-3 sm:gap-4">
@@ -148,13 +140,13 @@ export default async function Home() {
               <div className="relative aspect-square sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[400px] rounded-xl sm:rounded-2xl overflow-hidden">
                 <img
                   src="/swikar.jpg"
-                  alt="Swikar Singh"
+                  alt={profile.fullName}
                   className="absolute inset-0 w-full h-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                  <p className="text-cyan-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">Swikar Singh</p>
-                  <p className="text-white/60 text-xs sm:text-sm">Kathmandu, Nepal</p>
+                  <p className="text-cyan-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">{profile.fullName}</p>
+                  <p className="text-white/60 text-xs sm:text-sm">{profile.address}</p>
                 </div>
               </div>
             </div>
@@ -163,15 +155,15 @@ export default async function Home() {
             <div className="order-3 col-span-1 sm:col-span-3 lg:col-span-12">
               <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                 <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
-                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">2+</span>
-                  <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Years Exp</span>
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">{workExperiences.length}</span>
+                  <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Roles</span>
                 </div>
                 <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
-                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">10+</span>
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">{projects.length}</span>
                   <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Projects</span>
                 </div>
                 <div className="bento-card p-4 sm:p-6 md:p-8 flex flex-col justify-center text-center">
-                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">5+</span>
+                  <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gradient font-display">{companiesCount}</span>
                   <span className="text-white/40 text-[10px] sm:text-xs md:text-sm uppercase tracking-wider mt-1 sm:mt-2">Companies</span>
                 </div>
               </div>
@@ -356,7 +348,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {skills.map((skill, index) => (
               <div
-                key={skill.id}
+                key={skill.name}
                 className="bento-card p-4 sm:p-6 group text-center"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
@@ -430,8 +422,8 @@ export default async function Home() {
       <footer className="py-8 sm:py-12 px-4 sm:px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Swikar" className="h-6 sm:h-8 w-auto" />
-            <span className="text-white/30 text-xs sm:text-sm">© 2025</span>
+            <img src="/logo.png" alt="" className="h-6 sm:h-8 w-auto" />
+            <span className="text-white/30 text-xs sm:text-sm">© {new Date().getFullYear()}</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
             {socialMediaLinks.map((link) => (

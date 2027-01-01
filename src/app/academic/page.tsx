@@ -5,7 +5,9 @@ import Link from 'next/link';
 export default function AcademicPage() {
   const [education, setEducation] = useState([]);
   const [experience, setExperience] = useState([]);
+  const [profile, setProfile] = useState({ fullName: '' });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetchData();
@@ -13,16 +15,24 @@ export default function AcademicPage() {
 
   const fetchData = async () => {
     try {
-      const [eduRes, expRes] = await Promise.all([
+      const [eduRes, expRes, profileRes] = await Promise.all([
         fetch('/api/education'),
         fetch('/api/experience'),
+        fetch('/api/profile'),
       ]);
+      if (!eduRes.ok || !expRes.ok || !profileRes.ok) {
+        throw new Error('Unable to load portfolio data');
+      }
       const eduData = await eduRes.json();
       const expData = await expRes.json();
+      const profileData = await profileRes.json();
 
       setEducation(Array.isArray(eduData) ? eduData : []);
       setExperience(Array.isArray(expData) ? expData : []);
+      setProfile(profileData);
+      setError('');
     } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to load portfolio data');
     } finally {
       setLoading(false);
     }
@@ -41,7 +51,7 @@ export default function AcademicPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
@@ -73,6 +83,7 @@ export default function AcademicPage() {
         </div>
       ) : (
         <>
+          {error && <p role="alert" className="px-6 pb-8 text-center text-red-400">{error}</p>}
           {/* Education Section */}
           <section className="px-6 pb-24">
             <div className="max-w-7xl mx-auto">
@@ -226,10 +237,10 @@ export default function AcademicPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2024 All Rights Reserved
+            © {new Date().getFullYear()} All Rights Reserved
           </p>
         </div>
       </footer>

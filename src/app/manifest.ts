@@ -1,8 +1,14 @@
-export default function manifest() {
+import { getPortfolioProfile } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
+export default async function manifest() {
+  const profile = await getPortfolioProfile();
+
   return {
-    name: 'Swikar Singh - Full-Stack Developer & Tech Speaker',
-    short_name: 'Swikar Singh',
-    description: 'Full-Stack Developer at Carrar Bridge Nepal. Building scalable web apps & mentoring students on career development.',
+    name: `${profile.fullName} - ${profile.title}`,
+    short_name: profile.fullName,
+    description: profile.cvSummary || profile.fullText,
     start_url: '/',
     display: 'standalone',
     background_color: '#050505',

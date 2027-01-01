@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { Pencil, Trash2, X } from 'lucide-react';
+import { Download, Pencil, Trash2, X } from 'lucide-react';
 
 export default function SkillsPage() {
   const [skills, setSkills] = useState([]);
@@ -14,7 +14,11 @@ export default function SkillsPage() {
     category: 'Frontend',
     level: 80,
     icon: '',
+    details: '',
+    url: '',
   });
+  const [crawlingDescription, setCrawlingDescription] = useState(false);
+  const [descriptionDraftReady, setDescriptionDraftReady] = useState(false);
 
   useEffect(() => {
     fetchSkills();
@@ -36,6 +40,35 @@ export default function SkillsPage() {
   };
 
   const getToken = () => localStorage.getItem('adminToken');
+
+  const fetchDescription = async () => {
+    if (!formData.url.trim()) {
+      setError('Enter the official source URL first');
+      return;
+    }
+
+    setCrawlingDescription(true);
+    setError('');
+    setDescriptionDraftReady(false);
+    try {
+      const response = await fetch('/api/skills/crawl', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${getToken()}`,
+        },
+        body: JSON.stringify({ url: formData.url }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to fetch skill description');
+      setFormData((current) => ({ ...current, details: result.description, url: result.sourceUrl }));
+      setDescriptionDraftReady(true);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to fetch skill description');
+    } finally {
+      setCrawlingDescription(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -87,6 +120,8 @@ export default function SkillsPage() {
         category: skill.category,
         level: skill.level,
         icon: skill.icon || '',
+        details: skill.details || '',
+        url: skill.url || '',
       });
     } else {
       setEditingSkill(null);
@@ -95,8 +130,11 @@ export default function SkillsPage() {
         category: 'Frontend',
         level: 80,
         icon: '',
+        details: '',
+        url: '',
       });
     }
+    setDescriptionDraftReady(false);
     setShowModal(true);
   };
 
@@ -175,6 +213,19 @@ export default function SkillsPage() {
                 <div className="text-right mt-1">
                   <span className="text-white/50 text-sm">{skill.level}%</span>
                 </div>
+                {skill.details && (
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{skill.details}</p>
+                )}
+                {skill.url && (
+                  <a
+                    href={skill.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-xs text-cyan-400 hover:underline"
+                  >
+                    Description source
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -191,7 +242,7 @@ export default function SkillsPage() {
       {showModal && (
         <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closeModal}></div>
-          <div className="relative bg-[#1a1a3e] border border-white/20 rounded-2xl w-full max-w-md">
+          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/20 bg-[#1a1a3e]">
             <div className="border-b border-white/10 p-6 flex items-center justify-between">
               <h2 className="text-xl font-bold text-white">
                 {editingSkill ? 'Edit Skill' : 'Add Skill'}
@@ -202,7 +253,7 @@ export default function SkillsPage() {
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-white/70 text-sm mb-2">Name</label>
+                <label className="block text-white/70 text-sm mb-2">Skill / Version</label>
                 <input
                   type="text"
                   value={formData.name}
@@ -243,6 +294,43 @@ export default function SkillsPage() {
                   className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:border-purple-500"
                   placeholder="🚀"
                 />
+              </div>
+              <div>
+                <label className="block text-white/70 text-sm mb-2">Official source URL</label>
+                <input
+                  type="url"
+                  value={formData.url}
+                  onChange={(e) => setFormData({ ...formData, url: e.target.value })}
+                  className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white focus:border-purple-500 focus:outline-none"
+                  placeholder="https://official-documentation.example"
+                />
+                <button
+                  type="button"
+                  onClick={() => void fetchDescription()}
+                  disabled={crawlingDescription || !formData.url.trim()}
+                  className="mt-3 flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                  {crawlingDescription ? 'Fetching draft...' : 'Fetch description draft'}
+                </button>
+              </div>
+              <div>
+                <label className="block text-white/70 text-sm mb-2">Description</label>
+                <textarea
+                  value={formData.details}
+                  onChange={(e) => {
+                    setFormData({ ...formData, details: e.target.value });
+                    setDescriptionDraftReady(false);
+                  }}
+                  rows={5}
+                  className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white focus:border-purple-500 focus:outline-none"
+                  placeholder="Describe this skill/version"
+                />
+                {descriptionDraftReady && (
+                  <p className="mt-2 text-xs text-amber-300">
+                    Fetched draft loaded. Review or edit it before saving.
+                  </p>
+                )}
               </div>
               <div className="flex gap-3 pt-4">
                 <button

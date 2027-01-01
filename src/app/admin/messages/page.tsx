@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
+import { RefreshCw } from 'lucide-react';
 
 export default function MessagesPage() {
   const [messages, setMessages] = useState([]);
@@ -10,6 +11,8 @@ export default function MessagesPage() {
 
   useEffect(() => {
     fetchMessages();
+    const refreshInterval = window.setInterval(fetchMessages, 15000);
+    return () => window.clearInterval(refreshInterval);
   }, []);
 
   const fetchMessages = async () => {
@@ -101,6 +104,14 @@ export default function MessagesPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => void fetchMessages()}
+            className="flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm text-white/70 hover:bg-white/20"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Refresh
+          </button>
           {['all', 'unread', 'read'].map((f) => (
             <button
               key={f}

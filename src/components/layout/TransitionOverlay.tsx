@@ -58,7 +58,7 @@ export default function TransitionOverlay() {
               >
                 <img
                   src="/swikar.jpg"
-                  alt="Swikar Singh"
+                  alt=""
                   style={{
                     width: '100%',
                     height: '100%',

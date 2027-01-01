@@ -17,7 +17,11 @@ function validSkill(body: unknown): body is SkillInput {
   body.level >= 0 &&
   body.level <= 100 &&
   'icon' in body &&
-    typeof body.icon === 'string';
+    typeof body.icon === 'string' &&
+  'details' in body &&
+    typeof body.details === 'string' &&
+  'url' in body &&
+    typeof body.url === 'string';
 }
 
 export async function PUT(request: NextRequest, { params }: RouteContext) {
@@ -35,6 +39,8 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
       category: body.category.trim(),
       level: Number(body.level),
       icon: body.icon,
+      details: body.details.trim(),
+      url: body.url.trim(),
     });
     if (!skill) return NextResponse.json({ error: 'Skill not found' }, { status: 404 });
     return NextResponse.json(skill);

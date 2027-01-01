@@ -20,7 +20,7 @@ export default async function ContactPage() {
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Swikar" className="h-10 w-auto" />
+            <img src="/logo.png" alt="" className="h-10 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-10">
             <Link href="/#work" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
@@ -128,8 +128,8 @@ export default async function ContactPage() {
       <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Swikar" className="h-8 w-auto" />
-            <span className="text-white/30 text-sm">© 2025</span>
+            <img src="/logo.png" alt="" className="h-8 w-auto" />
+            <span className="text-white/30 text-sm">© {new Date().getFullYear()}</span>
           </div>
           <Link href="/" className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors">
             Back to Home

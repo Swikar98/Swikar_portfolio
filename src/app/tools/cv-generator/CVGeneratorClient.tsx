@@ -95,8 +95,7 @@ export default function CVGeneratorClient({ defaultProfile }: { defaultProfile: 
     setCvData({ ...cvData, education: newEducation });
   };
 
-  // Load Swikar's data from the website
-  const loadSwikarData = () => {
+  const loadPortfolioData = () => {
     setCvData(defaultProfile);
   };
 
@@ -179,7 +178,7 @@ export default function CVGeneratorClient({ defaultProfile }: { defaultProfile: 
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5 print:hidden">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img src="/logo.png" alt="Swikar" className="h-10 w-auto" />
+            <img src="/logo.png" alt="" className="h-10 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-10">
             <Link href="/" className="text-sm font-medium text-white/50 hover:text-white transition-colors">
@@ -213,11 +212,11 @@ export default function CVGeneratorClient({ defaultProfile }: { defaultProfile: 
           {/* Quick Actions */}
           <div className="flex flex-wrap justify-center gap-4 mb-8 print:hidden">
             <button
-              onClick={loadSwikarData}
+              onClick={loadPortfolioData}
               className="px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
-              Load Swikar&apos;s Data
+              Load Portfolio Data
             </button>
             <button
               onClick={clearData}
@@ -292,7 +291,7 @@ export default function CVGeneratorClient({ defaultProfile }: { defaultProfile: 
                     value={cvData.address}
                     onChange={handleInputChange}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyan-500 transition-all"
-                    placeholder="Kathmandu, Nepal"
+                    placeholder="City, Country"
                   />
                 </div>
                 <div>
@@ -573,8 +572,8 @@ export default function CVGeneratorClient({ defaultProfile }: { defaultProfile: 
       <footer className="py-12 px-6 border-t border-white/5 print:hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="text-2xl font-black font-display"><img src="/logo.png" alt="Swikar" className="h-10 w-auto" /></span>
-            <span className="text-white/30 text-sm">© 2025</span>
+            <span className="text-2xl font-black font-display"><img src="/logo.png" alt="" className="h-10 w-auto" /></span>
+            <span className="text-white/30 text-sm">© {new Date().getFullYear()}</span>
           </div>
           <Link href="/" className="text-white/40 hover:text-cyan-400 text-sm font-medium transition-colors">
             Back to Home

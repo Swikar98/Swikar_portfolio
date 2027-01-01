@@ -28,6 +28,8 @@ export default function ContactForm() {
   });
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const [confirmation, setConfirmation] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -39,24 +41,41 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
+    setError('');
+    setConfirmation('');
 
-    // Create mailto link with form data
-    const plainTextMessage = message.replace(/<[^>]*>/g, ''); // Strip HTML tags for mailto
-    const mailtoLink = `mailto:swikarsingh123@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${plainTextMessage}`
-    )}`;
+    const messageElement = document.createElement('div');
+    messageElement.innerHTML = message;
+    messageElement.querySelectorAll('br').forEach((element) => element.replaceWith('\n'));
+    messageElement.querySelectorAll('p, div, li').forEach((element) => element.append('\n'));
+    const plainTextMessage = messageElement.textContent
+      ?.replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim() ?? '';
 
-    // Open mail client
-    window.location.href = mailtoLink;
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, message: plainTextMessage }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to send your message');
+      }
 
-    setStatus('sent');
-
-    // Reset form after delay
-    setTimeout(() => {
+      setStatus('sent');
+      setConfirmation(
+        result.emailSent
+          ? 'Your message was saved and an email notification was sent.'
+          : result.emailWarning || 'Your message was saved, but email delivery could not be confirmed.'
+      );
       setFormData({ name: '', email: '', subject: '' });
       setMessage('');
-      setStatus('idle');
-    }, 3000);
+    } catch (submitError) {
+      setStatus('error');
+      setError(submitError instanceof Error ? submitError.message : 'Unable to send your message');
+    }
   };
 
   return (
@@ -136,19 +155,22 @@ export default function ContactForm() {
         className={`w-full py-4 px-8 rounded-xl font-bold text-sm uppercase tracking-wider transition-all ${
           status === 'sent'
             ? 'bg-green-500 text-white'
+            : status === 'error'
+            ? 'bg-red-500 text-white'
             : status === 'sending'
             ? 'bg-cyan-500/50 text-white cursor-wait'
             : 'bg-gradient-to-r from-cyan-400 to-cyan-500 text-black hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]'
         }`}
       >
-        {status === 'sent' ? 'Message Sent!' : status === 'sending' ? 'Opening Mail...' : 'Send Message'}
+        {status === 'sent' ? 'Message Sent!' : status === 'sending' ? 'Sending...' : 'Send Message'}
       </button>
 
       {status === 'sent' && (
-        <p className="text-center text-green-400 text-sm">
-          Your mail client should open with the message. Send it to complete!
+        <p className={`text-center text-sm ${confirmation.includes('could not') || confirmation.includes('not configured') ? 'text-amber-400' : 'text-green-400'}`}>
+          {confirmation}
         </p>
       )}
+      {error && <p role="alert" className="text-center text-red-400 text-sm">{error}</p>}
     </form>
   );
 }

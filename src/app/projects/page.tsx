@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<any[]>([]);
+  const [profile, setProfile] = useState<{ fullName: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
 
@@ -13,9 +14,19 @@ export default function ProjectsPage() {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch('/api/projects');
-      const data = await res.json();
-      setProjects(data.projects || []);
+      const [projectsResponse, profileResponse] = await Promise.all([
+        fetch('/api/projects'),
+        fetch('/api/profile'),
+      ]);
+      if (!projectsResponse.ok || !profileResponse.ok) {
+        throw new Error('Unable to load portfolio data');
+      }
+      const [projectsData, profileData] = await Promise.all([
+        projectsResponse.json(),
+        profileResponse.json(),
+      ]);
+      setProjects(projectsData.projects || []);
+      setProfile(profileData);
     } catch (error) {
     } finally {
       setLoading(false);
@@ -35,7 +46,7 @@ export default function ProjectsPage() {
       <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-2xl font-black tracking-tighter">
-            SWIKAR<span className="text-[#06b6d4]">.</span>
+            {profile?.fullName}<span className="text-[#06b6d4]">.</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors">Home</Link>
@@ -155,7 +166,7 @@ export default function ProjectsPage() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-white/40 text-sm font-bold uppercase tracking-widest">
-            © 2024 Swikar Singh
+            © {new Date().getFullYear()} {profile?.fullName}
           </p>
           <div className="flex gap-8">
             <a href="#" className="text-white/40 hover:text-[#06b6d4] text-sm font-bold uppercase tracking-widest transition-colors">GitHub</a>

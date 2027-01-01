@@ -103,7 +103,7 @@ export default function AdminSetup() {
                 value={formData.name}
                 onChange={handleChange}
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-cyan-500 transition-colors"
-                placeholder="Swikar Singh"
+                placeholder="Your name"
                 required
               />
             </div>

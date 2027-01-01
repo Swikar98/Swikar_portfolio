@@ -32,6 +32,11 @@ contact page, and CV generator read portfolio content from Neon at request time.
 Builds do not seed or overwrite content; the database is the source of truth.
 Run `npm run db:migrate` once per database to prepare the tables used by the admin
 API. This migration preserves existing rows and can be safely rerun.
+To email contact-form notifications to the profile email, configure
+`MAILTRAP_API_TOKEN` and `MAILTRAP_FROM_EMAIL` with a verified Mailtrap sender.
+In Admin → Skills, each version can store its own public HTTPS source URL and
+description. Fetching a description only loads an editable draft; it is not saved
+until you review and submit the skill form.
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
