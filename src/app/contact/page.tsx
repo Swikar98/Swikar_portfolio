@@ -1,8 +1,16 @@
 import Link from 'next/link';
-import { socialMediaLinks } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
+import { getPortfolioProfile, getSocialMediaLinks } from '@/lib/db';
 
-export default function ContactPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function ContactPage() {
+  const [socialMediaLinks, profile] = await Promise.all([
+    getSocialMediaLinks(),
+    getPortfolioProfile(),
+  ]);
+  const whatsappNumber = profile.phone.replace(/\D/g, '');
+
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden">
       {/* Noise Overlay */}
@@ -54,8 +62,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-white/40 text-sm">Email</p>
-                    <a href="mailto:swikarsingh123@gmail.com" className="text-white hover:text-cyan-400 transition-colors">
-                      swikarsingh123@gmail.com
+                    <a href={`mailto:${profile.email}`} className="text-white hover:text-cyan-400 transition-colors">
+                      {profile.email}
                     </a>
                   </div>
                 </div>
@@ -68,8 +76,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-white/40 text-sm">WhatsApp</p>
-                    <a href="https://api.whatsapp.com/send/?phone=9779815266383&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-white hover:text-green-400 transition-colors">
-                      +977 9815266383
+                    <a href={`https://api.whatsapp.com/send/?phone=${whatsappNumber}&text&type=phone_number&app_absent=0`} target="_blank" rel="noopener noreferrer" className="text-white hover:text-green-400 transition-colors">
+                      {profile.phone}
                     </a>
                   </div>
                 </div>
@@ -83,7 +91,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-white/40 text-sm">Location</p>
-                    <p className="text-white">Kathmandu, Nepal</p>
+                    <p className="text-white">{profile.address}</p>
                   </div>
                 </div>
               </div>

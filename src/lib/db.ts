@@ -49,7 +49,153 @@ export interface AdminUser {
   created_at?: string;
 }
 
+export interface PortfolioExperience {
+  id: string;
+  company: string;
+  position: string;
+  location: string;
+  startDate: string;
+  endDate: string | null;
+  current: boolean;
+  description: string;
+  technologies: string[];
+}
+
+export interface StackItem {
+  name: string;
+  icon: string;
+  details: string;
+  url: string;
+}
+
+export interface SocialMediaLink {
+  name: string;
+  url: string;
+}
+
+export interface PortfolioProfile {
+  title: string;
+  fullText: string;
+  contactInfo: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  linkedin: string;
+  website: string;
+  cvSummary: string;
+}
+
+export interface CvEducation {
+  institution: string;
+  degree: string;
+  year: string;
+}
+
 // Database functions
+
+export async function getPortfolioExperiences(): Promise<PortfolioExperience[]> {
+  const result = await sql`
+    SELECT
+      id,
+      company,
+      position,
+      location,
+      start_date AS "startDate",
+      end_date AS "endDate",
+      is_current AS current,
+      description,
+      technologies
+    FROM portfolio_experiences
+    ORDER BY start_date DESC, id ASC
+  `;
+  return result.map((row) => ({
+    id: row.id,
+    company: row.company,
+    position: row.position,
+    location: row.location,
+    startDate: row.startDate,
+    endDate: row.endDate,
+    current: row.current,
+    description: row.description,
+    technologies: row.technologies,
+  }));
+}
+
+export async function getStackItems(): Promise<StackItem[]> {
+  const result = await sql`
+    SELECT name, icon, details, url
+    FROM stack_items
+    ORDER BY sort_order ASC
+  `;
+  return result.map((row) => ({
+    name: row.name,
+    icon: row.icon,
+    details: row.details,
+    url: row.url,
+  }));
+}
+
+export async function getSocialMediaLinks(): Promise<SocialMediaLink[]> {
+  const result = await sql`
+    SELECT name, url
+    FROM social_media_links
+    ORDER BY sort_order ASC
+  `;
+  return result.map((row) => ({
+    name: row.name,
+    url: row.url,
+  }));
+}
+
+export async function getPortfolioProfile(): Promise<PortfolioProfile> {
+  const result = await sql`
+    SELECT
+      title,
+      full_text AS "fullText",
+      contact_info AS "contactInfo",
+      full_name AS "fullName",
+      email,
+      phone,
+      address,
+      linkedin,
+      website,
+      cv_summary AS "cvSummary"
+    FROM portfolio_profile
+    WHERE id = 'main'
+  `;
+
+  if (!result[0]) {
+    throw new Error('Portfolio profile is missing from the database');
+  }
+
+  const profile = result[0];
+  return {
+    title: profile.title,
+    fullText: profile.fullText,
+    contactInfo: profile.contactInfo,
+    fullName: profile.fullName,
+    email: profile.email,
+    phone: profile.phone,
+    address: profile.address,
+    linkedin: profile.linkedin,
+    website: profile.website,
+    cvSummary: profile.cvSummary,
+  };
+}
+
+export async function getCvEducation(): Promise<CvEducation[]> {
+  const result = await sql`
+    SELECT institution, degree, year
+    FROM cv_education
+    ORDER BY sort_order ASC
+  `;
+  return result.map((row) => ({
+    institution: row.institution,
+    degree: row.degree,
+    year: row.year,
+  }));
+}
 
 // Contact Messages
 export async function saveContactMessage(message: ContactMessage) {

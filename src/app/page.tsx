@@ -1,26 +1,32 @@
 import Link from 'next/link';
-import { stackItems, workExperiences, socialMediaLinks } from '@/lib/data';
 import ContactForm from '@/components/ContactForm';
 import MobileNav from '@/components/MobileNav';
-import { getProjects } from '@/lib/db';
+import {
+  getPortfolioExperiences,
+  getPortfolioProfile,
+  getProjects,
+  getSocialMediaLinks,
+  getStackItems,
+} from '@/lib/db';
 import { ChevronDown, FileText, ExternalLink, Mail, ArrowDown, MessageCircle } from 'lucide-react';
 
-// Skills from static data
-const skills = stackItems.slice(0, 8).map((item, index) => ({
-  id: String(index + 1),
-  name: item.name,
-  icon: item.icon,
-  level: 85 + (index * 2),
-}));
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  // Fetch projects from database
-  let projects: any[] = [];
-  try {
-    projects = await getProjects();
-  } catch (error) {
-    // Fallback to empty array if database not available
-  }
+  const [projects, workExperiences, stackItems, socialMediaLinks, profile] = await Promise.all([
+    getProjects(),
+    getPortfolioExperiences(),
+    getStackItems(),
+    getSocialMediaLinks(),
+    getPortfolioProfile(),
+  ]);
+  const skills = stackItems.slice(0, 8).map((item, index) => ({
+    id: item.name,
+    name: item.name,
+    icon: item.icon,
+    level: 85 + index * 2,
+  }));
+  const whatsappNumber = profile.phone.replace(/\D/g, '');
 
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden">
@@ -297,11 +303,8 @@ export default async function Home() {
                 <br />
                 <span className="text-gradient">Products</span>
               </h2>
-              <p className="text-base sm:text-xl text-white/50 leading-relaxed mb-4 sm:mb-6">
-                Full Stack Developer at Carrar Bridge Nepal, skilled in Vue.js, Nuxt.js, Next.js, Python, Django, PostgreSQL and MySQL.
-              </p>
-              <p className="text-sm sm:text-base text-white/30 leading-relaxed mb-8 sm:mb-10">
-                Self-taught with a BCA degree, I have hands-on experience building responsive web applications, browser extensions and data scrapers, including work at Merojob, Rojgari, and Himaberry Soil Energy.
+              <p className="text-base sm:text-xl text-white/50 leading-relaxed mb-8 sm:mb-10">
+                {profile.fullText}
               </p>
               <a href="#contact" className="btn-solid rounded-full inline-block">
                 <span>Get In Touch</span>
@@ -398,18 +401,18 @@ export default async function Home() {
 
               {/* Contact Info */}
               <div className="space-y-4 mb-8">
-                <a href="mailto:swikarsingh123@gmail.com" className="flex items-center gap-4 p-4 bento-card group">
+                <a href={`mailto:${profile.email}`} className="flex items-center gap-4 p-4 bento-card group">
                   <div className="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
                     <Mail className="w-5 h-5 text-cyan-400" />
                   </div>
-                  <span className="text-white/70 group-hover:text-cyan-400 transition-colors">swikarsingh123@gmail.com</span>
+                  <span className="text-white/70 group-hover:text-cyan-400 transition-colors">{profile.email}</span>
                 </a>
 
-                <a href="https://api.whatsapp.com/send/?phone=9779815266383&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 bento-card group">
+                <a href={`https://api.whatsapp.com/send/?phone=${whatsappNumber}&text&type=phone_number&app_absent=0`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 bento-card group">
                   <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
                     <MessageCircle className="w-5 h-5 text-green-400" />
                   </div>
-                  <span className="text-white/70 group-hover:text-green-400 transition-colors">+977 9815266383</span>
+                  <span className="text-white/70 group-hover:text-green-400 transition-colors">{profile.phone}</span>
                 </a>
               </div>
             </div>

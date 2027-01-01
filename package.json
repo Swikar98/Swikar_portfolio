@@ -9,8 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "seed:data": "node --experimental-strip-types scripts/seed-data.mjs"
+    "lint": "next lint"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
