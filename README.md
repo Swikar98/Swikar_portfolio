@@ -25,6 +25,19 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
+## Seed portfolio content
+
+Set `DATABASE_URL` in `.env.local` to your Neon PostgreSQL connection string, then run:
+
+```bash
+npm run seed:data
+```
+
+This creates the portfolio content tables and inserts or updates the data exported
+from `src/lib/data.ts`. It is safe to rerun; it does not delete rows removed from
+the source file. Portfolio pages continue to use their existing data sources until
+they are updated to read from these tables.
+
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
 ## Learn More
