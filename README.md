@@ -32,8 +32,10 @@ contact page, and CV generator read portfolio content from Neon at request time.
 Builds do not seed or overwrite content; the database is the source of truth.
 Run `npm run db:migrate` once per database to prepare the tables used by the admin
 API. This migration preserves existing rows and can be safely rerun.
-To email contact-form notifications to the profile email, configure
-`MAILTRAP_API_TOKEN` and `MAILTRAP_FROM_EMAIL` with a verified Mailtrap sender.
+Contact-form notifications use the Gmail API and go to the profile email. Configure
+`GMAIL_USER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN`
+in the deployment environment, with the Gmail API enabled and the `gmail.send` scope.
+Mailtrap remains reserved for password-reset OTP emails.
 In Admin → Skills, each version can store its own public HTTPS source URL and
 description. Fetching a description only loads an editable draft; it is not saved
 until you review and submit the skill form.

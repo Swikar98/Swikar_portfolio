@@ -23,8 +23,8 @@ interface SocialLink {
 
 interface EmailSettings {
   configured: boolean;
-  tokenConfigured: boolean;
-  senderConfigured: boolean;
+  missingSettings: string[];
+  sender: string | null;
   recipient: string;
 }
 
@@ -225,7 +225,8 @@ export default function ProfilePage() {
           <div>
             <h2 className="text-xl font-bold text-white">Contact email notifications</h2>
             <p className="text-sm text-white/60">
-              New contact messages are sent to the profile email: {emailSettings?.recipient || profile.email}
+              New contact messages are sent from {emailSettings?.sender || 'your Gmail account'} to{' '}
+              {emailSettings?.recipient || profile.email}
             </p>
           </div>
           <span className={`rounded-full px-3 py-1 text-sm ${
@@ -238,8 +239,9 @@ export default function ProfilePage() {
         </div>
         {!emailSettings?.configured && (
           <p className="text-sm text-amber-200/80">
-            Configure MAILTRAP_API_TOKEN and MAILTRAP_FROM_EMAIL in the deployment environment.
-            The sender must be verified with Mailtrap. Secrets are kept out of the Admin UI.
+            Configure GMAIL_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, and GMAIL_REFRESH_TOKEN
+            in the deployment environment. Enable the Gmail API and grant the gmail.send scope.
+            Credentials stay out of the Admin UI. Missing: {emailSettings?.missingSettings.join(', ')}
           </p>
         )}
       </section>

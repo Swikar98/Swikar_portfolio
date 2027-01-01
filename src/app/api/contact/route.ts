@@ -8,22 +8,19 @@ interface ContactNotification {
   warning?: string;
 }
 
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[character] ?? character);
+function encodeMimeHeader(value: string) {
+  const safeValue = value.replace(/[\r\n]+/g, ' ');
+  return `=?UTF-8?B?${Buffer.from(safeValue, 'utf8').toString('base64')}?=`;
 }
 
 async function notifyPortfolioOwner(
   message: { name: string; email: string; subject: string; message: string }
 ): Promise<ContactNotification> {
-  const token = process.env.MAILTRAP_API_TOKEN;
-  const fromEmail = process.env.MAILTRAP_FROM_EMAIL;
-  if (!token || !fromEmail) {
+  const clientId = process.env.GMAIL_CLIENT_ID;
+  const clientSecret = process.env.GMAIL_CLIENT_SECRET;
+  const refreshToken = process.env.GMAIL_REFRESH_TOKEN;
+  const senderEmail = process.env.GMAIL_USER;
+  if (!clientId || !clientSecret || !refreshToken || !senderEmail) {
     return {
       sent: false,
       warning: 'The message was saved, but email notifications are not configured.',
@@ -32,31 +29,63 @@ async function notifyPortfolioOwner(
 
   try {
     const profile = await getPortfolioProfile();
-    const subject = message.subject.replace(/[\r\n]+/g, ' ').trim() || 'New contact form message';
-    const escapedName = escapeHtml(message.name);
-    const escapedEmail = escapeHtml(message.email);
-    const escapedSubject = escapeHtml(subject);
-    const escapedMessage = escapeHtml(message.message).replace(/\r?\n/g, '<br>');
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
+    ) {
+      throw new Error('Gmail sender and recipient addresses must be valid');
+    }
 
-    const response = await fetch('https://send.api.mailtrap.io/api/send', {
+    const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        refresh_token: refreshToken,
+        grant_type: 'refresh_token',
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const tokenResult = await tokenResponse.json();
+    if (!tokenResponse.ok || typeof tokenResult.access_token !== 'string') {
+      console.error('Gmail OAuth token request failed:', tokenResponse.status);
+      return {
+        sent: false,
+        warning: 'The message was saved, but the Gmail notification could not be sent.',
+      };
+    }
+
+    const subject = message.subject.replace(/[\r\n]+/g, ' ').trim() || 'New contact form message';
+    const rawMessage = [
+      `From: ${encodeMimeHeader(profile.fullName)} <${senderEmail}>`,
+      `To: ${profile.email}`,
+      `Reply-To: ${encodeMimeHeader(message.name)} <${message.email}>`,
+      `Subject: ${encodeMimeHeader(`Contact form: ${subject}`)}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: base64',
+      '',
+      Buffer.from(
+        `Name: ${message.name}\nEmail: ${message.email}\nSubject: ${subject}\n\n${message.message}`,
+        'utf8'
+      ).toString('base64'),
+    ].join('\r\n');
+
+    const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${tokenResult.access_token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        from: { email: fromEmail, name: profile.fullName },
-        to: [{ email: profile.email }],
-        reply_to: { email: message.email, name: message.name },
-        subject: `Contact form: ${subject}`,
-        text: `Name: ${message.name}\nEmail: ${message.email}\n\n${message.message}`,
-        html: `<h2>New contact form message</h2><p><strong>Name:</strong> ${escapedName}</p><p><strong>Email:</strong> ${escapedEmail}</p><p><strong>Subject:</strong> ${escapedSubject}</p><p>${escapedMessage}</p>`,
-      }),
+      body: JSON.stringify({ raw: Buffer.from(rawMessage, 'utf8').toString('base64url') }),
       signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
-      console.error('Contact notification email was rejected by Mailtrap:', response.status);
+      console.error('Gmail rejected the contact notification:', response.status);
       return {
         sent: false,
         warning: 'The message was saved, but the notification email could not be sent.',
@@ -65,7 +94,7 @@ async function notifyPortfolioOwner(
 
     return { sent: true };
   } catch (error) {
-    console.error('Failed to send contact notification email:', error);
+    console.error('Failed to send Gmail contact notification:', error);
     return {
       sent: false,
       warning: 'The message was saved, but the notification email could not be sent.',

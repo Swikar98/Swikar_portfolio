@@ -7,13 +7,18 @@ export async function GET(request: NextRequest) {
 
   try {
     const profile = await getPortfolioProfile();
-    const tokenConfigured = Boolean(process.env.MAILTRAP_API_TOKEN);
-    const senderConfigured = Boolean(process.env.MAILTRAP_FROM_EMAIL);
+    const requiredSettings = [
+      'GMAIL_USER',
+      'GMAIL_CLIENT_ID',
+      'GMAIL_CLIENT_SECRET',
+      'GMAIL_REFRESH_TOKEN',
+    ] as const;
+    const missingSettings = requiredSettings.filter((key) => !process.env[key]);
 
     return NextResponse.json({
-      configured: tokenConfigured && senderConfigured,
-      tokenConfigured,
-      senderConfigured,
+      configured: missingSettings.length === 0,
+      missingSettings,
+      sender: process.env.GMAIL_USER || null,
       recipient: profile.email,
     });
   } catch (error) {
