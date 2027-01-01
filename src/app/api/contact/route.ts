@@ -19,8 +19,7 @@ async function notifyPortfolioOwner(
   const clientId = process.env.GMAIL_CLIENT_ID;
   const clientSecret = process.env.GMAIL_CLIENT_SECRET;
   const refreshToken = process.env.GMAIL_REFRESH_TOKEN;
-  const senderEmail = process.env.GMAIL_USER;
-  if (!clientId || !clientSecret || !refreshToken || !senderEmail) {
+  if (!clientId || !clientSecret || !refreshToken) {
     return {
       sent: false,
       warning: 'The message was saved, but email notifications are not configured.',
@@ -29,11 +28,8 @@ async function notifyPortfolioOwner(
 
   try {
     const profile = await getPortfolioProfile();
-    if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail) ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
-    ) {
-      throw new Error('Gmail sender and recipient addresses must be valid');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) {
+      throw new Error('The profile email address must be valid');
     }
 
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
@@ -58,9 +54,22 @@ async function notifyPortfolioOwner(
       };
     }
 
+    const accountResponse = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/profile', {
+      headers: { Authorization: `Bearer ${tokenResult.access_token}` },
+      signal: AbortSignal.timeout(10000),
+    });
+    const account = await accountResponse.json();
+    if (!accountResponse.ok || account.emailAddress?.toLowerCase() !== profile.email.toLowerCase()) {
+      console.error('Gmail OAuth account does not match the profile recipient');
+      return {
+        sent: false,
+        warning: 'The message was saved, but Gmail is not authorized for the profile email.',
+      };
+    }
+
     const subject = message.subject.replace(/[\r\n]+/g, ' ').trim() || 'New contact form message';
     const rawMessage = [
-      `From: ${encodeMimeHeader(profile.fullName)} <${senderEmail}>`,
+      `From: ${encodeMimeHeader(profile.fullName)} <${profile.email}>`,
       `To: ${profile.email}`,
       `Reply-To: ${encodeMimeHeader(message.name)} <${message.email}>`,
       `Subject: ${encodeMimeHeader(`Contact form: ${subject}`)}`,

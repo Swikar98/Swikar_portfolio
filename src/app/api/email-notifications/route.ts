@@ -8,7 +8,6 @@ export async function GET(request: NextRequest) {
   try {
     const profile = await getPortfolioProfile();
     const requiredSettings = [
-      'GMAIL_USER',
       'GMAIL_CLIENT_ID',
       'GMAIL_CLIENT_SECRET',
       'GMAIL_REFRESH_TOKEN',
@@ -18,7 +17,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       configured: missingSettings.length === 0,
       missingSettings,
-      sender: process.env.GMAIL_USER || null,
+      sender: profile.email,
       recipient: profile.email,
     });
   } catch (error) {

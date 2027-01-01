@@ -77,7 +77,7 @@ export default function AdminLayout({ children }) {
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#12122a]/95 backdrop-blur-xl border-r border-white/10 transform transition-transform duration-300 ${
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#12122a]/95 backdrop-blur-xl border-r border-white/10 transform transition-transform duration-300 ${
         mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}>
         <div className="flex flex-col h-full">
@@ -96,21 +96,27 @@ export default function AdminLayout({ children }) {
 
           {/* Navigation */}
           <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const isActive = pathname === item.path || pathname.startsWith(item.path + '/');
+              return (
               <Link
                 key={item.path}
                 href={item.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                  pathname === item.path || pathname.startsWith(item.path + '/')
-                    ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-white border border-purple-500/30'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-all duration-200 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-white border-purple-500/30'
+                    : 'border-transparent text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
               >
-                <span className="text-xl">{item.icon}</span>
+                <span className={`text-xl ${isActive ? 'text-white' : 'text-purple-300'}`}>
+                  {item.icon}
+                </span>
                 <span className="font-medium">{item.name}</span>
               </Link>
-            ))}
+              );
+            })}
           </nav>
 
           {/* User Section */}
@@ -150,7 +156,7 @@ export default function AdminLayout({ children }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-h-screen lg:ml-64">
         {/* Top Header */}
         <header className="sticky top-0 z-30 bg-[#0f0f23]/80 backdrop-blur-lg border-b border-white/10">
           <div className="flex items-center justify-between px-6 py-4">

@@ -33,8 +33,9 @@ Builds do not seed or overwrite content; the database is the source of truth.
 Run `npm run db:migrate` once per database to prepare the tables used by the admin
 API. This migration preserves existing rows and can be safely rerun.
 Contact-form notifications use the Gmail API and go to the profile email. Configure
-`GMAIL_USER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN`
-in the deployment environment, with the Gmail API enabled and the `gmail.send` scope.
+`GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN` in the deployment
+environment. The refresh token must authorize the profile Gmail account with the
+`gmail.send` scope and Gmail API enabled.
 Mailtrap remains reserved for password-reset OTP emails.
 In Admin → Skills, each version can store its own public HTTPS source URL and
 description. Fetching a description only loads an editable draft; it is not saved

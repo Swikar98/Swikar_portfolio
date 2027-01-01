@@ -220,7 +220,7 @@ export default function ProfilePage() {
         </button>
       </form>
 
-      <section className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-6">
+      <section className="space-y-3 rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-white">Contact email notifications</h2>
@@ -229,20 +229,27 @@ export default function ProfilePage() {
               {emailSettings?.recipient || profile.email}
             </p>
           </div>
-          <span className={`rounded-full px-3 py-1 text-sm ${
-            emailSettings?.configured
-              ? 'bg-green-500/20 text-green-300'
-              : 'bg-amber-500/20 text-amber-300'
-          }`}>
+          <span className="rounded-full border border-purple-400/30 bg-purple-500/20 px-3 py-1 text-sm text-purple-100">
             {emailSettings?.configured ? 'Configured' : 'Setup required'}
           </span>
         </div>
         {!emailSettings?.configured && (
-          <p className="text-sm text-amber-200/80">
-            Configure GMAIL_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, and GMAIL_REFRESH_TOKEN
-            in the deployment environment. Enable the Gmail API and grant the gmail.send scope.
-            Credentials stay out of the Admin UI. Missing: {emailSettings?.missingSettings.join(', ')}
-          </p>
+          <div className="space-y-2">
+            <p className="text-sm text-white/70">
+              Add the missing variables to the deployment environment. In Google Cloud, enable
+              the Gmail API and authorize the profile Gmail account with the gmail.send scope.
+              Credentials stay out of the Admin UI.
+            </p>
+            {emailSettings?.missingSettings.length ? (
+              <p className="text-sm text-pink-200">
+                Missing: {emailSettings.missingSettings.join(', ')}
+              </p>
+            ) : (
+              <p className="text-sm text-pink-200">
+                Make sure the refresh token belongs to {emailSettings?.recipient || profile.email}.
+              </p>
+            )}
+          </div>
         )}
       </section>
 
